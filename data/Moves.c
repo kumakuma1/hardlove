@@ -20420,7 +20420,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Octolock",
         },
         .data = {
-            .effect = MOVE_EFFECT_HIT,
+            .effect = MOVE_EFFECT_OCTOLOCK,
             .split = SPLIT_STATUS,
             .power = 0,
             .type = TYPE_FIGHTING,
@@ -24470,7 +24470,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Syrup Bomb",
         },
         .data = {
-            .effect = MOVE_EFFECT_HIT,
+            .effect = MOVE_EFFECT_SYRUP_BOMB,
             .split = SPLIT_SPECIAL,
             .power = 60,
             .type = TYPE_GRASS,
