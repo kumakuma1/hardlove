@@ -107,10 +107,15 @@ int LONG_CALL ScoreMovesAgainstAlly(struct BattleSystem *bsys, u32 attacker, u32
 
     int highestScoredMove = 0;
     u32 unusableMoves = StruggleCheck(bsys, ctx, attacker, 0, 0xFFFFFFFF);
+    BOOL allyBehindSubstitute = (ctx->battlemon[target].condition2 & STATUS2_SUBSTITUTE) && ai->attackerMon.ability != ABILITY_INFILTRATOR;
     for (int i = 0; i < GetBattlerLearnedMoveCount(bsys, ctx, attacker); i++) {
         int moveScore = 0;
         u32 attackerMove = ctx->battlemon[attacker].move[i];
         if (attackerMove != MOVE_NONE && !(unusableMoves & No2Bit(i))) {
+            if (allyBehindSubstitute
+                && (attackerMove == MOVE_ACUPRESSURE || attackerMove == MOVE_HEAL_PULSE || attackerMove == MOVE_DECORATE)) {
+                continue;
+            }
             switch (attackerMove) {
             case MOVE_HELPING_HAND:
             {
@@ -1321,11 +1326,8 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
         break;
     }
     case MOVE_EFFECT_TAUNT:
-        if (ctx->battlemon[ai->defender].moveeffect.tauntTurns > 0)
-        {
-            moveScore -= NEVER_USE_MOVE_20;
-        }
-        else if (ai->defenderMon.ability == ABILITY_OBLIVIOUS || ai->defenderMon.ability == ABILITY_AROMA_VEIL
+        if (ctx->battlemon[ai->defender].moveeffect.tauntTurns > 0 
+            || ai->defenderMon.ability == ABILITY_OBLIVIOUS || ai->defenderMon.ability == ABILITY_AROMA_VEIL
             || (ai->isDoubleBattle && ctx->battlemon[BATTLER_ALLY(ai->defender)].hp > 0 && ctx->battlemon[BATTLER_ALLY(ai->defender)].ability == ABILITY_AROMA_VEIL))
         {
             moveScore -= NEVER_USE_MOVE_20;
@@ -1339,8 +1341,10 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
             BOOL blocksUsefulMove = (playerSideHasHazards && BattlerKnowsMove(bsys, ai->defender, MOVE_DEFOG, ai))
                 || (!ctx->tailwindCount[ai->defenderSide] && BattlerKnowsMove(bsys, ai->defender, MOVE_TAILWIND, ai))
                 || (!(ctx->field_condition & FIELD_CONDITION_TRICK_ROOM) && BattlerKnowsMove(bsys, ai->defender, MOVE_TRICK_ROOM, ai));
+            BOOL isSpecialGolbatSetup = (ai->attackerMon.species == SPECIES_GOLBAT && ai->attackerMon.level == 25
+                && (BattlerKnowsMove(bsys, ai->defender, MOVE_TAIL_WHIP, ai) || BattlerKnowsMove(bsys, ai->defender, MOVE_LEER, ai)));
 
-            if (blocksUsefulMove && ai->aiMovesFirst) {
+            if (isSpecialGolbatSetup || (blocksUsefulMove && ai->aiMovesFirst)) {
                 moveScore += 9;
             } else if (ai->defenderHasAtleastOneStatusMove) {
                 moveScore += 6;
@@ -1791,6 +1795,12 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
                 moveScore += 6;
             }
         }
+        break;
+    case MOVE_EFFECT_CONVERSION:
+        if (HasType(ctx, ai->attacker, ai->defenderMon.type1) && HasType(ctx, ai->attacker, ai->defenderMon.type2)) {
+            break;
+        }
+        moveScore += 6;
         break;
     case MOVE_EFFECT_CHANGE_TO_WATER_TYPE:
     case MOVE_EFFECT_CHANGE_TO_PSYCHIC_TYPE:

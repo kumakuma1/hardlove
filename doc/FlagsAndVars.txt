@@ -129,7 +129,7 @@ Variables
 16562-16577 : Rocket HQ encounters.
 (16562/0x40B2 is used for encounter)
 (16563 is unused)
-(16564 is unused)
+(16564/0x40B4 is used)  : rocket event in violet
 (16565/0x40B5 is used)  : ethan/lyra in olivine after lighthouse. Set to 2 after getting task from Jasmine
 (16566/0x40B6 is used)  : roughneck in victory road
 (16567/0x40B7 is used)  : Mega Z trainer in victory road
