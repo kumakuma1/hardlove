@@ -5,27 +5,14 @@
 
 .create "build/move/move_anim/0_814", 0
 
+// Coaching
+// Bulk Up animation
+
 a010_814:
-    loadparticlefromspa 0, 486
-    waitparticle
-
-    addparticle 0, 2, 3
-    addparticle 0, 1, 3
-    addparticle 0, 1, 3
-    addparticle 0, 0, 3
-    wait 10
-
-    addparticle 0, 1, 3
-    addparticle 0, 1, 3
-    wait 10
-
-    addparticle 0, 2, 3
-    addparticle 0, 0, 3
-    waitparticle
-
-    unloadparticle 0
+    playsepan 2026, -117
+    waitse 2029, -117, 20
+    callfunction 6, 1, 0, "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN"
     waitstate
     end
-    
 
 .close

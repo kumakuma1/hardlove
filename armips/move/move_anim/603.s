@@ -5,23 +5,23 @@
 
 .create "build/move/move_anim/0_603", 0
 
+// Powder
+// Rage Powder animation
+
+red equ 239 / 8
+green equ 49 / 8
+blue equ 57 / 8
+
 a010_603:
-    loadparticlefromspa 0, 486
+    loadparticlefromspa 0, 493
     waitparticle
 
-    addparticle 0, 2, 3
-    addparticle 0, 1, 3
     addparticle 0, 1, 3
     addparticle 0, 0, 3
-    wait 10
-
-    addparticle 0, 1, 3
-    addparticle 0, 1, 3
-    wait 10
-
-    addparticle 0, 2, 3
-    addparticle 0, 0, 3
-    waitparticle
+    repeatse 1960, -117, 4, 10
+    wait 64
+    callfunction 34, 6, 2, 0, 1, red | green << 5 | blue << 10, 10, 10, "NaN", "NaN", "NaN", "NaN"
+    wait 48
 
     unloadparticle 0
     waitstate
