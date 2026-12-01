@@ -18530,7 +18530,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Speed Swap",
         },
         .data = {
-            .effect = MOVE_EFFECT_HIT,
+            .effect = MOVE_EFFECT_SPEED_SWAP,
             .split = SPLIT_STATUS,
             .power = 0,
             .type = TYPE_PSYCHIC,
