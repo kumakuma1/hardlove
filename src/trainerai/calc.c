@@ -608,7 +608,7 @@ BOOL LONG_CALL BattleAI_IsKnockOffPoweredUp(struct AI_sDamageCalc *defender)
 int LONG_CALL BattleAI_GetDynamicMoveType(struct BattleSystem *bsys, struct BattleStruct *ctx, struct AI_sDamageCalc *attacker, int moveNo)
 {
     int type = ctx->moveTbl[moveNo].type;
-    u32 weatherAttacker = BattleAI_GetWeather(bsys, ctx, attacker->ability);
+    u32 weatherAttacker = BattleAI_GetBattlerWeather(bsys, ctx, attacker->ability, attacker->item_held_effect);
 
     switch (moveNo) {
     case MOVE_NATURAL_GIFT:
@@ -1033,6 +1033,17 @@ u32 LONG_CALL BattleAI_GetWeather(struct BattleSystem *bsys, struct BattleStruct
     }
 
     return ctx->field_condition & FIELD_CONDITION_WEATHER;
+}
+
+u32 LONG_CALL BattleAI_GetBattlerWeather(struct BattleSystem *bsys, struct BattleStruct *ctx, int ability, int itemHeldEffect)
+{
+    u32 weather = BattleAI_GetWeather(bsys, ctx, ability);
+
+    if (ability != ABILITY_MEGA_SOL && itemHeldEffect == HOLD_EFFECT_UNAFFECTED_BY_RAIN_OR_SUN) {
+        weather &= ~(FIELD_CONDITION_SUN_ALL | FIELD_CONDITION_RAIN_ALL);
+    }
+
+    return weather;
 }
 
 

@@ -211,6 +211,7 @@ BOOL LONG_CALL IsMoveForceSwitching(u32 moveno);
 BOOL LONG_CALL IsMoveValidSwitchingMove(u32 moveno);
 
 u32 LONG_CALL BattleAI_GetWeather(struct BattleSystem *bsys, struct BattleStruct *ctx, int ability);
+u32 LONG_CALL BattleAI_GetBattlerWeather(struct BattleSystem *bsys, struct BattleStruct *ctx, int ability, int itemHeldEffect);
 BOOL LONG_CALL AI_MonHasType(struct AI_sDamageCalc *mon, int type);
 
 u8 LONG_CALL BattleAI_GetHighestParadoxStat(u8 atk, u8 def, u8 spatk, u8 spdef, u8 speed);

@@ -583,7 +583,8 @@ int LONG_CALL DamagingMoveScoring(struct BattleSystem *bsys, u32 attacker, int i
     if (ai->attackerMove == MOVE_METEOR_BEAM && ai->attackerMon.item == ITEM_POWER_HERB) {
         moveScore += 3;
     }
-    if (ai->attackerMove == MOVE_ELECTRO_SHOT && (ai->attackerMon.item == ITEM_POWER_HERB || ctx->field_condition & FIELD_CONDITION_RAIN_ALL)) {
+    if (ai->attackerMove == MOVE_ELECTRO_SHOT && (ai->attackerMon.item == ITEM_POWER_HERB
+        || BattleAI_GetBattlerWeather(bsys, ctx, ai->attackerMon.ability, ai->attackerMon.item_held_effect) & FIELD_CONDITION_RAIN_ALL)) {
         moveScore += 3;
     }
 
@@ -2002,15 +2003,21 @@ u32 LONG_CALL GetRecoverAmountPercent(struct BattleSystem *bsys, u32 attackerMov
     case MOVE_EFFECT_RECOVER_HEALTH_AND_SLEEP:
         recoverAmountPercent = 100;
         break;
-    case MOVE_EFFECT_HEAL_HALF_DIFFERENT_IN_WEATHER:
-        if ((attackerMove == MOVE_SHORE_UP && (ctx->field_condition & FIELD_CONDITION_SANDSTORM_ALL))
-            || (attackerMove != MOVE_SHORE_UP && ((ctx->field_condition & FIELD_CONDITION_SUN_ALL) || ai->attackerMon.ability == ABILITY_MEGA_SOL))) {
+    case MOVE_EFFECT_HEAL_HALF_DIFFERENT_IN_WEATHER: {
+        u32 weather = BattleAI_GetBattlerWeather(bsys, ctx, ai->attackerMon.ability, ai->attackerMon.item_held_effect);
+        if (!(weather & FIELD_CONDITION_WEATHER) || (weather & FIELD_CONDITION_STRONG_WINDS)) {
+            recoverAmountPercent = 50;
+        } else if (attackerMove == MOVE_SHORE_UP) {
+            if (weather & FIELD_CONDITION_SANDSTORM_ALL) {
+                recoverAmountPercent = 67;
+            }
+        } else if (weather & FIELD_CONDITION_SUN_ALL) {
             recoverAmountPercent = 67;
-        } else if (attackerMove != MOVE_SHORE_UP
-            && (ctx->field_condition & (FIELD_CONDITION_RAIN_ALL | FIELD_CONDITION_SANDSTORM_ALL | FIELD_CONDITION_HAIL_ALL | FIELD_CONDITION_SNOW_ALL))) {
+        } else if (ai->attackerMon.item_held_effect != HOLD_EFFECT_UNAFFECTED_BY_RAIN_OR_SUN) {
             recoverAmountPercent = 25;
         }
         break;
+    }
     default:
         break;
     }
@@ -2118,7 +2125,8 @@ int LONG_CALL RecoveryScoring(struct BattleSystem *bsys, u32 attacker, int i, st
                 || ai->attackerMon.ability == ABILITY_EARLY_BIRD || ai->attackerMon.ability == ABILITY_SHED_SKIN
                 || (ai->isDoubleBattle && ai->aimonAlly.ability == ABILITY_HEALER)
                 || BattlerKnowsMove(bsys, attacker, MOVE_SLEEP_TALK, ai) || BattlerKnowsMove(bsys, attacker, MOVE_SNORE, ai)
-                || (ai->attackerMon.ability == ABILITY_HYDRATION && (ctx->field_condition & FIELD_CONDITION_RAIN_ALL))) {
+                || (ai->attackerMon.ability == ABILITY_HYDRATION
+                    && (BattleAI_GetBattlerWeather(bsys, ctx, ai->attackerMon.ability, ai->attackerMon.item_held_effect) & FIELD_CONDITION_RAIN_ALL))) {
                 moveScore += 8;
             } else {
                 moveScore += 7;

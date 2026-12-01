@@ -143,14 +143,15 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
     }
 
     BOOL isDefenderImmuneToAnyStatus = FALSE;
+    u32 defenderWeather = BattleAI_GetBattlerWeather(bsys, ctx, ai->defenderMon.ability, ai->defenderMon.item_held_effect);
     if ((ai->defenderMon.condition & STATUS_ALL)
         || ai->defenderHasMagicBounce
         || (!ai->attackerMon.hasMoldBreaker
             && (ai->defenderMon.ability == ABILITY_GOOD_AS_GOLD
                 || ai->defenderMon.ability == ABILITY_PURIFYING_SALT
                 || (ai->defenderMon.ability == ABILITY_SHIELDS_DOWN && ai->defenderMon.percenthp > 50)
-                || (ai->defenderMon.ability == ABILITY_LEAF_GUARD && ctx->field_condition & FIELD_CONDITION_SUN_ALL)))
-        || (ai->defenderMon.ability == ABILITY_HYDRATION && ctx->field_condition & FIELD_CONDITION_RAIN_ALL)
+                || (ai->defenderMon.ability == ABILITY_LEAF_GUARD && (defenderWeather & FIELD_CONDITION_SUN_ALL))))
+        || (ai->defenderMon.ability == ABILITY_HYDRATION && (defenderWeather & FIELD_CONDITION_RAIN_ALL))
         || (ai->defenderMon.ability == ABILITY_COMATOSE)
         || ((ctx->side_condition[ai->defenderSide] & SIDE_STATUS_SAFEGUARD) && ai->attackerMon.ability != ABILITY_INFILTRATOR)) { // infiltrator bypasses safeguard
         isDefenderImmuneToAnyStatus = TRUE;

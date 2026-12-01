@@ -35,7 +35,8 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
     u32 baseDamage = 0;
     BOOL isDoubleBattle = (BattleTypeGet(bw) & (BATTLE_TYPE_MULTI | BATTLE_TYPE_DOUBLES | BATTLE_TYPE_TAG));
     BOOL attackerHasMoldBreaker = attacker->hasMoldBreaker || moveno == MOVE_SUNSTEEL_STRIKE;
-    u32 weatherAttacker = BattleAI_GetWeather(bw, sp, attacker->ability);
+    u32 weatherAttacker = BattleAI_GetBattlerWeather(bw, sp, attacker->ability, attacker->item_held_effect);
+    u32 weatherDefender = BattleAI_GetBattlerWeather(bw, sp, defender->ability, defender->item_held_effect);
 
     struct BattleMove move = sp->moveTbl[moveno];
     movepower = move.power;
@@ -802,13 +803,16 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
         if (attacker->ability == ABILITY_SOLAR_POWER && movesplit == SPLIT_SPECIAL) {
             attackModifier = QMul_RoundUp(attackModifier, UQ412__1_5);
         }
-        if ((attacker->ability == ABILITY_FLOWER_GIFT || (isDoubleBattle && sp->battlemon[BATTLER_ALLY(attackerSlot)].hp && GetBattlerAbility(sp, BATTLER_ALLY(attackerSlot)) == ABILITY_FLOWER_GIFT))
-            && (movesplit == SPLIT_PHYSICAL)) {
-            attackModifier = QMul_RoundUp(attackModifier, UQ412__1_5);
-        }
         if (attacker->ability == ABILITY_ORICHALCUM_PULSE && movesplit == SPLIT_PHYSICAL) {
             attackModifier = QMul_RoundUp(attackModifier, UQ412__1_3333);
         }
+    }
+
+    if (movesplit == SPLIT_PHYSICAL
+        && ((attacker->ability == ABILITY_FLOWER_GIFT && (weatherAttacker & FIELD_CONDITION_SUN_ALL))
+            || (isDoubleBattle && sp->battlemon[BATTLER_ALLY(attackerSlot)].hp && GetBattlerAbility(sp, BATTLER_ALLY(attackerSlot)) == ABILITY_FLOWER_GIFT
+                && (GetBattlerWeather(bw, sp, BATTLER_ALLY(attackerSlot)) & FIELD_CONDITION_SUN_ALL)))) {
+        attackModifier = QMul_RoundUp(attackModifier, UQ412__1_5);
     }
 
     // handle Guts
@@ -1088,9 +1092,10 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
 
     // Abilities
     // handle weather boosts
-    if ((weatherAttacker & FIELD_CONDITION_SUN_ALL) && defensiveSplit == SPLIT_SPECIAL) {
-        if ((!attackerHasMoldBreaker && defender->ability == ABILITY_FLOWER_GIFT)
-            || (isDoubleBattle && sp->battlemon[BATTLER_ALLY(defenderSlot)].hp && GetBattlerAbility(sp, BATTLER_ALLY(defenderSlot)) == ABILITY_FLOWER_GIFT)) {
+    if (defensiveSplit == SPLIT_SPECIAL) {
+        if ((!attackerHasMoldBreaker && defender->ability == ABILITY_FLOWER_GIFT && (weatherDefender & FIELD_CONDITION_SUN_ALL))
+            || (isDoubleBattle && sp->battlemon[BATTLER_ALLY(defenderSlot)].hp && GetBattlerAbility(sp, BATTLER_ALLY(defenderSlot)) == ABILITY_FLOWER_GIFT
+                && (GetBattlerWeather(bw, sp, BATTLER_ALLY(defenderSlot)) & FIELD_CONDITION_SUN_ALL))) {
             defenseModifier = QMul_RoundUp(defenseModifier, UQ412__1_5);
         }
     }

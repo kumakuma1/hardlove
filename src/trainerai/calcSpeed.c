@@ -74,14 +74,13 @@ int LONG_CALL BattleAI_CalcEffectiveSpeed(void *bw, struct BattleStruct *sp, str
 #endif
 
     // Step 1: 2x Abilities
-    if ((CheckSideAbility(bw, sp, CHECK_ABILITY_ALL_HP, 0, ABILITY_CLOUD_NINE) == 0)
-        && (CheckSideAbility(bw, sp, CHECK_ABILITY_ALL_HP, 0, ABILITY_AIR_LOCK) == 0)) {
-        if (((monStruct->ability == ABILITY_SWIFT_SWIM) && (sp->field_condition & FIELD_CONDITION_RAIN_ALL))
-            || ((monStruct->ability == ABILITY_CHLOROPHYLL) && (sp->field_condition & FIELD_CONDITION_SUN_ALL))
-            || ((monStruct->ability == ABILITY_SAND_RUSH) && (sp->field_condition & FIELD_CONDITION_SANDSTORM_ALL))
-            || ((monStruct->ability == ABILITY_SLUSH_RUSH) && (sp->field_condition & (FIELD_CONDITION_SNOW_ALL | FIELD_CONDITION_HAIL_ALL)))) {
-            speedModifier = QMul_RoundUp(speedModifier, UQ412__2_0);
-        }
+
+    u32 weather = BattleAI_GetBattlerWeather(bw, sp, monStruct->ability, monStruct->item_held_effect);
+    if (((monStruct->ability == ABILITY_SWIFT_SWIM) && (weather & FIELD_CONDITION_RAIN_ALL))
+        || ((monStruct->ability == ABILITY_CHLOROPHYLL) && (weather & FIELD_CONDITION_SUN_ALL))
+        || ((monStruct->ability == ABILITY_SAND_RUSH) && (weather & FIELD_CONDITION_SANDSTORM_ALL))
+        || ((monStruct->ability == ABILITY_SLUSH_RUSH) && (weather & (FIELD_CONDITION_SNOW_ALL | FIELD_CONDITION_HAIL_ALL)))) {
+        speedModifier = QMul_RoundUp(speedModifier, UQ412__2_0);
     }
 
     if (sp->terrainOverlay.type == ELECTRIC_TERRAIN && sp->terrainOverlay.numberOfTurnsLeft > 0) {

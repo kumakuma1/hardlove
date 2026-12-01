@@ -172,6 +172,8 @@ BOOL LONG_CALL MonDiesFromResidualDamage(struct BattleStruct *ctx, u32 attacker,
                 damageReceived += maxHp / 16;
             }
         }
+    } else if (item == ITEM_UTILITY_UMBRELLA) {
+        ;
     } else if (ctx->field_condition & FIELD_CONDITION_SUN_ALL) {
         if (ability == ABILITY_DRY_SKIN || ability == ABILITY_SOLAR_POWER) {
             damageReceived += maxHp / 8;
