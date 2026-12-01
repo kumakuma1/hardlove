@@ -113,7 +113,7 @@ int LONG_CALL ScoreMovesAgainstAlly(struct BattleSystem *bsys, u32 attacker, u32
         u32 attackerMove = ctx->battlemon[attacker].move[i];
         if (attackerMove != MOVE_NONE && !(unusableMoves & No2Bit(i))) {
             if (allyBehindSubstitute
-                && (attackerMove == MOVE_ACUPRESSURE || attackerMove == MOVE_HEAL_PULSE || attackerMove == MOVE_DECORATE)) {
+                && (attackerMove == MOVE_ACUPRESSURE || attackerMove == MOVE_HEAL_PULSE || attackerMove == MOVE_DECORATE || attackerMove == MOVE_OCTOLOCK)) {
                 continue;
             }
             switch (attackerMove) {
@@ -166,6 +166,20 @@ int LONG_CALL ScoreMovesAgainstAlly(struct BattleSystem *bsys, u32 attacker, u32
                 }
                 break;
             }
+            case MOVE_OCTOLOCK:
+                if (HasType(ctx, target, TYPE_GHOST)
+                    || (ctx->battlemon[target].condition2 & STATUS2_MEAN_LOOK)
+                    || ctx->moveConditionsFlags[target].octolockFlags.isActive
+                    || ai->partnerMoveNo == MOVE_SUBSTITUTE) {
+                    break;
+                }
+                if (ai->aimonAlly.ability == ABILITY_CONTRARY && !ai->playerCanOneShotMonWithAnyMove) {
+                    moveScore += 6;
+                    if (BattleRand(bsys) % 2 == 0) {
+                        moveScore += 3;
+                    }
+                }
+                break;
             case MOVE_COACHING:
             {
                 moveScore += 6;
@@ -606,6 +620,12 @@ int LONG_CALL DamagingMoveScoring(struct BattleSystem *bsys, u32 attacker, int i
     }
     if (!isMoveHighestDamage) {
         switch (ai->attackerMoveEffect) {
+        case MOVE_EFFECT_SYRUP_BOMB:
+            if (ctx->moveConditionsFlags[ai->defender].syrupBombFlags.turns != 0
+                || (!ai->attackerMon.hasMoldBreaker && ai->defenderMon.ability == ABILITY_SHIELD_DUST)) {
+                break;
+            }
+            FALLTHROUGH;
         case MOVE_EFFECT_LOWER_SPEED_HIT:
             if (ctx->moveTbl[ai->attackerMove].secondaryEffectChance == 100 && !ai->defenderImmuneToStatDrop)
             {
@@ -1954,6 +1974,19 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
                 }
             }
         }
+        break;
+    case MOVE_EFFECT_OCTOLOCK:
+        if (HasType(ctx, ai->defender, TYPE_GHOST)
+            || (ctx->battlemon[ai->defender].condition2 & STATUS2_MEAN_LOOK)
+            || ctx->moveConditionsFlags[ai->defender].octolockFlags.isActive) {
+            break;
+        }
+        if (2 * ai->maxDamageReceived < ai->attackerMon.hp && 2 * ai->attackerRolledMaxDamage < ai->defenderMon.hp) {
+            if (!ai->defenderImmuneToStatDrop) {
+                moveScore += 7;
+            }
+        }
+        break;
     default:
         break;
     }

@@ -428,6 +428,7 @@ BOOL IsMoveBoostedBySheerForce(u32 moveno, u32 moveeffect)
     case MOVE_EFFECT_RAISE_DEF_2_HIT: // diamond storm
     case MOVE_EFFECT_RAISE_EVA_HIT: // zippy zap
     case MOVE_EFFECT_HIGH_CRITICAL_RAISE_SPEED_HIT: // esper wing
+    case MOVE_EFFECT_SYRUP_BOMB:
         isBoosted = TRUE;
         break;
     default:
@@ -443,7 +444,6 @@ BOOL IsMoveBoostedBySheerForce(u32 moveno, u32 moveeffect)
     case MOVE_GENESIS_SUPERNOVA:
     case MOVE_EERIE_SPELL:
     case MOVE_SALT_CURE:
-    case MOVE_SYRUP_BOMB:
     case MOVE_SHELL_SIDE_ARM:
     case MOVE_ORDER_UP:
 #if SHEER_FORCE_GENERATION < GEN_CHAMPIONS

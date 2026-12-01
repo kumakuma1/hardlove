@@ -1448,7 +1448,8 @@ scr_seq_0141_200:
 	goto scr_seq_0141_255
 
 scr_seq_0141_201:
-	setvar VAR_SPECIAL_x8008, 23
+	//route 9, 1302, full restore -> moved to route 42 
+	setvar VAR_SPECIAL_x8008, ITEM_UTILITY_UMBRELLA
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 

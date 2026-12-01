@@ -645,6 +645,7 @@ These "setup" moves are a little unique and do not have the checks that normal s
   - Defog (and the Player's side has hazards)
   - Tailwind (and the Player has no Tailwind up)
   - Trick Room (and Trick Room is not up)
+- Petrel's Golbat also gets **+9** if the Player Mon knows Tail Whip or Leer.
 - Else, if the Player Mon has a status move it can use: **+6**
 - Else: **+5**
 - Never used if the target is already Taunted, has Oblivious or Aroma Veil, or its partner has Aroma Veil.
@@ -716,6 +717,10 @@ Only used if the target is poisoned and has an attacking move that isn't already
 ### Trick-or-Treat, Forest's Curse
 
 - **+6**, never used if the target already has the Ghost type (Trick-or-Treat) or the Grass type (Forest's Curse)
+
+### Conversion
+
+- **+6**, never used if the AI mon already has both of the Player Mon's types
 
 ---
 

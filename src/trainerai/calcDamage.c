@@ -522,7 +522,7 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
     }
 
     // handle Tough Claws
-    if ((attacker->ability == ABILITY_TOUGH_CLAWS) && (IsContactBeingMade(attacker->ability, attacker->item_held_effect, defender->item_held_effect, moveno, move.flag))) {
+    if ((attacker->ability == ABILITY_TOUGH_CLAWS) && (IsMoveMakingContact(attacker->ability, attacker->item_held_effect, moveno, move.flag))) {
         basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_3);
     }
 
@@ -704,6 +704,7 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
     // Step 3.1. handle Unaware
     if (!attackerHasMoldBreaker && defender->ability == ABILITY_UNAWARE) {
         attacker->states[STAT_ATTACK] = 0;
+        attacker->states[STAT_DEFENSE] = 0; //body press
         attacker->states[STAT_SPECIAL_ATTACK] = 0;
     }
 
@@ -1702,7 +1703,7 @@ int LONG_CALL BattleAI_CalcDamageInternal(void *bw, struct BattleStruct *sp, int
 
     if (!attackerHasMoldBreaker && defender->ability == ABILITY_FLUFFY) {
         // 6.9.6 Fluffy (contact moves)
-        if (IsContactBeingMade(attacker->ability, attacker->item_held_effect, defender->item_held_effect, moveno, move.flag)) {
+        if (IsMoveMakingContact(attacker->ability, attacker->item_held_effect, moveno, move.flag)) {
             finalModifier = QMul_RoundUp(finalModifier, UQ412__0_5);
         }
 
@@ -1713,7 +1714,7 @@ int LONG_CALL BattleAI_CalcDamageInternal(void *bw, struct BattleStruct *sp, int
     }
     if (!attackerHasMoldBreaker && defender->ability == ABILITY_AURA_GUARD) {
         // 6.9.6 Aura Guard (contact moves)
-        if (IsContactBeingMade(attacker->ability, attacker->item_held_effect, defender->item_held_effect, moveno, move.flag)) {
+        if (IsMoveMakingContact(attacker->ability, attacker->item_held_effect, moveno, move.flag)) {
             finalModifier = QMul_RoundUp(finalModifier, UQ412__0_5);
         }
     }
@@ -1741,7 +1742,7 @@ int LONG_CALL BattleAI_CalcDamageInternal(void *bw, struct BattleStruct *sp, int
     // items
     //  6.9.9 Metronome (item)
     if (attacker->item_held_effect == HOLD_EFFECT_BOOST_REPEATED) {
-        switch (attacker->metronomeTurns) {
+        switch ((sp->moveNumberMetronome[attackerSlot] == moveno) ? attacker->metronomeTurns : 0) {
         case 0:
             break;
         case 1:
