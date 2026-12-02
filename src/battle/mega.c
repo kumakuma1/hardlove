@@ -472,12 +472,12 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 3,
         .baseForm = 0,
     },
-    {
+    /* {
         .monindex = SPECIES_GRENINJA,
         .itemindex = ITEM_GRENINJITE,
         .targetForm = 3,
         .baseForm = 1, // TODO come back for form reversion
-    },
+    },*/
     {
         .monindex = SPECIES_PYROAR,
         .itemindex = ITEM_PYROARITE,

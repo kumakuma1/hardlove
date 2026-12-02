@@ -13366,9 +13366,9 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_APPLIN] = {
         .entries = {
-            { EVO_STONE, ITEM_TART_APPLE, SPECIES_FLAPPLE },
-            { EVO_STONE, ITEM_SWEET_APPLE, SPECIES_APPLETUN },
-            { EVO_STONE, ITEM_SYRUPY_APPLE, SPECIES_DIPPLIN },
+            { EVO_STONE, ITEM_LEAF_STONE, SPECIES_FLAPPLE },
+            { EVO_STONE, ITEM_SUN_STONE, SPECIES_APPLETUN },
+            { EVO_LEVEL, 36, SPECIES_DIPPLIN },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -15931,7 +15931,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_DIPPLIN] = {
         .entries = {
-            { EVO_HAS_MOVE, MOVE_DRAGON_CHEER, SPECIES_HYDRAPPLE },
+            { EVO_LEVEL, 51, SPECIES_HYDRAPPLE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

@@ -169,6 +169,9 @@ void LONG_CALL FillDamageStructFromBattleMon(struct BattleSystem *bw, struct Bat
         monStruct->sp_defense = BattlePokemonParamGet(sp, numSlot, BATTLE_MON_DATA_SPDEF, NULL);
         monStruct->speed = BattlePokemonParamGet(sp, numSlot, BATTLE_MON_DATA_SPE, NULL);
 
+        if (sp->moveConditionsFlags[numSlot].swappedSpeed) {
+            monStruct->speed = sp->moveConditionsFlags[numSlot].swappedSpeed;
+        }
         monStruct->type1 = sp->battlemon[numSlot].type1;
         monStruct->type2 = sp->battlemon[numSlot].type2;
         monStruct->type3 = sp->battlemon[numSlot].type3;
