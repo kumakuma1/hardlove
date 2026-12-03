@@ -27670,7 +27670,7 @@ const TrainerData sTrainerData[] = {
                 .nature = NATURE_TIMID,
                 .shinyLock = 0,
                 .additionalFlags = TRAINER_DATA_EXTRA_TYPE_NICKNAME,
-                .nicknameStr = "LakeGuy",
+                .nicknameStr = "Yoda",
                 .ballSeal = 0,
             },
             {
@@ -32250,7 +32250,7 @@ const TrainerData sTrainerData[] = {
                 .nature = NATURE_TIMID,
                 .shinyLock = 0,
                 .additionalFlags = TRAINER_DATA_EXTRA_TYPE_NICKNAME,
-                .nicknameStr = "LakeGuy",
+                .nicknameStr = "Smurf",
                 .ballSeal = 0,
             },
             {
@@ -32371,7 +32371,7 @@ const TrainerData sTrainerData[] = {
                 .nature = NATURE_TIMID,
                 .shinyLock = 0,
                 .additionalFlags = TRAINER_DATA_EXTRA_TYPE_NICKNAME,
-                .nicknameStr = "LakeGuy",
+                .nicknameStr = "Dobby",
                 .ballSeal = 0,
             },
             {
