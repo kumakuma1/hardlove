@@ -2003,6 +2003,9 @@ u32 LONG_CALL GetRecoverAmountPercent(struct BattleSystem *bsys, u32 attackerMov
     case MOVE_EFFECT_RECOVER_HEALTH_AND_SLEEP:
         recoverAmountPercent = 100;
         break;
+    case MOVE_EFFECT_LIFE_DEW:
+        recoverAmountPercent = 25;
+        break;
     case MOVE_EFFECT_HEAL_HALF_DIFFERENT_IN_WEATHER: {
         u32 weather = BattleAI_GetBattlerWeather(bsys, ctx, ai->attackerMon.ability, ai->attackerMon.item_held_effect);
         if (!(weather & FIELD_CONDITION_WEATHER) || (weather & FIELD_CONDITION_STRONG_WINDS)) {
@@ -2092,6 +2095,7 @@ int LONG_CALL RecoveryScoring(struct BattleSystem *bsys, u32 attacker, int i, st
         FALLTHROUGH;
     case MOVE_EFFECT_HEAL_HALF_REMOVE_FLYING_TYPE:
     case MOVE_EFFECT_RESTORE_HALF_HP:
+    case MOVE_EFFECT_LIFE_DEW:
         if (aiShouldRecover) {
             moveScore += 7;
         } else {

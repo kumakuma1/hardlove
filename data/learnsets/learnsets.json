@@ -15638,7 +15638,7 @@
         },
         {
             "Level": 1,
-            "Move": "MOVE_EARTQUAKE"
+            "Move": "MOVE_EARTHQUAKE"
         },
         {
             "Level": 1,
@@ -43314,7 +43314,7 @@
         },
         {
             "Level": 41,
-            "Move": "MOVE_EXTRASENORY"
+            "Move": "MOVE_EXTRASENSORY"
         },
         {
             "Level": 48,
@@ -66102,7 +66102,7 @@
         },
         {
             "Level": 55,
-            "Move": "MOVE_EARTHQUAEKE"
+            "Move": "MOVE_EARTHQUAKE"
         },
         {
             "Level": 60,
@@ -125956,7 +125956,7 @@
     "LevelMoves": [
         {
             "Level": 1,
-            "Move": "MOVE_EARTQUAKE"
+            "Move": "MOVE_EARTHQUAKE"
         },
         {
             "Level": 1,
@@ -130241,7 +130241,7 @@
         },
         {
             "Level": 40,
-            "Move": "MOVE_SUPER_PUNCH"
+            "Move": "MOVE_SUCKER_PUNCH"
         },
         {
             "Level": 48,

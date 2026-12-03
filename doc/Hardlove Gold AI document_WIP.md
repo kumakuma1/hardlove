@@ -741,6 +741,15 @@ Only used if the target is poisoned and has an attacking move that isn't already
 - In weather that weakens the move (rain, sand, hail, snow): **+5**
 - AI will not use Recovery moves if at full (**-20**), or at 85% or higher (**-6**)
 
+### Life Dew
+
+- Scored like the Recovery moves above, but it heals only 25%, so the [should-recover check](#should-ai-recover-function) uses 25%
+- If AI decides it should recover: **+7**
+- Else: **+5**
+- Only the AI's own HP counts; the heal on its partner is ignored
+- AI will not use it if at full (**-20**), or at 85% or higher (**-6**)
+- While the AI is under Heal Block, it never uses it (**-20**)
+
 ### Rest
 
 - If AI decides it should recover:
@@ -841,6 +850,7 @@ Recovery %:
 | Standard recovery moves (Recover, Slack Off, Heal Order, Roost, Strength Sap, Wish) | 50% |
 | Weather-based recovery moves (Morning Sun, Synthesis, Moonlight) | 67% in sun, 25% in rain, sand, hail or snow |
 | Shore Up | 67% in sand |
+| Life Dew | 25% |
 | Rest | 100% |
 
 - If AI mon is Toxic'd (not for Rest): returns **False**
