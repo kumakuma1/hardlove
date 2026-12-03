@@ -2180,7 +2180,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "Create a list with single celebrities\\nI could date.\\rHey! It’s rude to eavesdrop on\\nsomeone’s AI convo!\\r",
+                .text = "Create a list of single celebrities\\nI could date.\\rHey! It’s rude to eavesdrop on\\nsomeone’s AI convo!\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -6260,7 +6260,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "My dad installed a filter at home.\\rI am back at watching\\nSquat University Shorts.\\r",
+                .text = "My dad installed a filter at home.\\rI am back to watching\\nSquat University Shorts.\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -31211,7 +31211,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "I helped creating this game!\\r",
+                .text = "I helped create this game!\\r",
             },
             {
                 .type = TRMSG_DBL_LOSE_1,
