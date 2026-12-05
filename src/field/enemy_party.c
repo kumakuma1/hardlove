@@ -337,7 +337,7 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             }
         }
 
-        PokeParaSet(mons[i], species, level, pow, 1, rnd, 2, 0);
+        CreateMon(mons[i], species, level, pow, 1, rnd, 2, 0);
         SetMonData(mons[i], MON_DATA_FORM, &form_no);
 
         // set default abilities

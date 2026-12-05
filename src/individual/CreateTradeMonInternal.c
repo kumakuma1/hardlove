@@ -86,7 +86,7 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
     }
 #endif
     randomIV(trade_dat);
-    PokeParaSet(mon, trade_dat->give_species, level, 32, FALSE, gf_rand() /* trade_dat->pid */, OT_ID_PRESET, trade_dat->otId); // OT_ID_PRESET, trade_dat->otId);
+    CreateMon(mon, trade_dat->give_species, level, 32, FALSE, gf_rand() /* trade_dat->pid */, OT_ID_PRESET, trade_dat->otId); // OT_ID_PRESET, trade_dat->otId);
     if (trade_dat->give_species == SPECIES_ARCANINE 
         || trade_dat->give_species == SPECIES_ELECTRODE 
         || trade_dat->give_species == SPECIES_SLOWKING 
