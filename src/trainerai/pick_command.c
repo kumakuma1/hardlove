@@ -123,19 +123,25 @@ int TrainerAI_PickCommand(struct BattleSystem *bsys, int attacker)
     {
         aiAlly1->partnerClicksAttackingMove = TRUE;
         aiAlly2->partnerClicksAttackingMove = TRUE;
-        // only ignore a target if both player mons are up, otherwise the partner is left without any target and picks
-        // a random move slot (even an empty one) against a random battler
-        BOOL bothPlayerMonsUp = ctx->battlemon[defender].hp && ctx->battlemon[BATTLER_ACROSS(attacker)].hp;
-        if (bothPlayerMonsUp && ai1->monCanOneShotPlayerWithAnyMove && ai1->aiMovesFirst) {
+         BOOL bothPlayerMonsUp = ctx->battlemon[defender].hp && ctx->battlemon[BATTLER_ACROSS(attacker)].hp;
+        if (bothPlayerMonsUp) {
+            // only divert if killing move clicked
+            struct AIContext *aiKill = NULL;
+            struct AIContext *aiAllyIgnore = NULL;
+            if (target == ai1->defender) {
+                aiKill = ai1;
+                aiAllyIgnore = aiAlly2;
+            } else if (target == ai2->defender) {
+                aiKill = ai2;
+                aiAllyIgnore = aiAlly1;
+            }
+
+            if (aiKill != NULL && aiKill->monCanOneShotPlayerWithMove[result] && aiKill->aiMovesFirst) {
 #ifdef DEBUG_AI_SCORING
-            debug_printf("attacker(%d) goes for fast kill on defender %d. Partner ignores target.\n", attacker, ai1->defender);
+                debug_printf("attacker(%d) goes for fast kill on defender %d. Partner ignores target.\n", attacker, aiKill->defender);
 #endif // DEBUG_AI_SCORING
-            aiAlly2->ignoreTarget = TRUE;
-        } else if (bothPlayerMonsUp && ai2->monCanOneShotPlayerWithAnyMove && ai2->aiMovesFirst) {
-#ifdef DEBUG_AI_SCORING
-            debug_printf("attacker(%d) goes for fast kill on defender %d. Partner ignores target.\n", attacker, ai2->defender);
-#endif // DEBUG_AI_SCORING
-            aiAlly1->ignoreTarget = TRUE;
+                aiAllyIgnore->ignoreTarget = TRUE;
+            }
         }
     }
 

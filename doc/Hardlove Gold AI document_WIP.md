@@ -118,7 +118,7 @@ Mons that are KO'd on the switch, or slower and 2HKO'd, are effectively never pi
 
 ![Diverting targets in Doubles][diverting_targets]
 
-The AI will calculate the faster mon first (Mega speed included). If it sees a fast OHKO, the partner mon will completely ignore the Player's mon that will be a fast OHKO.
+The AI will calculate the faster mon first (Mega speed included). If it sees a fast OHKO and actually clicks a killing move, the partner mon will completely ignore the Player's mon that will be a fast OHKO.
 
 ---
 
