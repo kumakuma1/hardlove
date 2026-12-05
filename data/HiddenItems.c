@@ -14,7 +14,7 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_BIG_NUGGET, 1, 0, 0, 1 }, // Cherrygrove
     { ITEM_BIG_NUGGET, 1, 0, 0, 225 }, // Cherrygrove
     { ITEM_POTION, 1, 0, 0, 2 }, // R30
-    { ITEM_HEART_SCALE, 1, 0, 0, 14 }, // Dark Cave
+    { ITEM_POTION, 1, 0, 0, 14 }, // Dark Cave
     { ITEM_MAX_ETHER, 1, 0, 0, 15 }, // Dark Cave
     { ITEM_MAX_REVIVE, 1, 0, 0, 16 }, // Dark Cave
     { ITEM_HEART_SCALE, 1, 0, 0, 17 }, // Dark Cave

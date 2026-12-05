@@ -1261,8 +1261,8 @@ scr_seq_0141_167:
 	goto scr_seq_0141_255
 
 scr_seq_0141_168:
-	//Dark Cave R31 west, 1218
-	setvar VAR_SPECIAL_x8008, 17
+	//Dark Cave R31 west, 1218 // potion
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
