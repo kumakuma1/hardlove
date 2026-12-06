@@ -278,6 +278,10 @@ int LONG_CALL BattleAI_PostKOSwitchIn_Internal(struct BattleSystem *bsys, int at
                 if (IS_ITEM_MEGA_STONE(partyMon.item)) {
                     switchInScore[i] -= 10;
                 }
+                if (partyMon.hp == partyMon.maxhp && (partyMon.item == ITEM_FOCUS_SASH || partyMon.ability == ABILITY_STURDY)
+                    && ((calcOpp && monReceivesDamage[i] > 0) || (calcAcross && monReceivesDamageAcross[i] > 0))) {
+                    switchInScore[i] -= 10;
+                }
                 int highestDamageHitLocal = (partyMonPercentDamageReceived > partyMonPercentDamageReceivedAcross) ? partyMonPercentDamageReceived : partyMonPercentDamageReceivedAcross;
                 monReceivesHighestDamagePrct[i] = highestDamageHitLocal;
 

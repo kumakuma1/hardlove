@@ -256,13 +256,13 @@ u8 LONG_CALL ChooseMove(struct BattleSystem *bsys, int target, s16 moveScores[4]
 int getVarianceFromDamage(struct AIContext *ai)
 {
     if (ai->highestDamageHitPrct <= 0) {
-        return 25;
+        return 15;
     }
-    if (ai->highestDamageHitPrct >= 50) {
+    if (ai->highestDamageHitPrct >= 15) {
         return 0;
     }
 
-    return (50 - ai->highestDamageHitPrct) / 2;
+    return 15 - ai->highestDamageHitPrct;
 }
 
 BOOL LONG_CALL CalculateSwitch(struct BattleSystem *bsys, u32 attacker, u32 defender, struct AIContext *ai)
@@ -319,11 +319,8 @@ BOOL LONG_CALL CalculateSwitch(struct BattleSystem *bsys, u32 attacker, u32 defe
             switchScore = 30 * (ai->highestPostKoScoreFromParty - (102 + doublesAddon));
         }
     } else {
-        if (ai->highestPostKoScoreFromParty == (104 + doublesAddon)) {
-            switchScore = getVarianceFromDamage(ai)/2;
-        }
-        if (ai->highestPostKoScoreFromParty >= (104 + doublesAddon + 1)) {
-            switchScore = 5 + getVarianceFromDamage(ai);
+        if (ai->highestPostKoScoreFromParty >= (105 + doublesAddon)) {
+            switchScore = getVarianceFromDamage(ai);
         }
     }
 

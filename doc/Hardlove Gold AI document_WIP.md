@@ -70,19 +70,16 @@ If the best Switch-In Score is below +3, the AI never switches. Otherwise it che
 
 i.e. with a +4 Switch-In Score, the AI has a 60% chance to switch.
 
-**If Perish Song is not active** and the Switch-In Score is +4 or higher, the AI calculates the rate to switch according to the highest damage the Switch-In would receive:
+**If Perish Song is not active**, the AI only considers a switch with a Switch-In Score of +5 or higher. The rate to switch depends on the highest damage the Switch-In would receive:
 
 ```
-MAX(0, (50% - damageInPercent) / 2)
+MAX(0, 15% - damageInPercent)
 ```
-
-With a +4 Switch-In Score only half of this rate is used. With +5 or higher it adds a flat 5% to the rate:
 
 | Switch-In Score | Switch chance |
 |---|---|
-| +3 or lower | 0% |
-| +4 | 0-12% |
-| +5 or higher | 5-30% |
+| +4 or lower | 0% |
+| +5 or higher | 0-15% (15% if the Switch-In takes no damage, 0% at 15% damage or more) |
 
 If the AI has a pivot move it can use, it will use the pivot move instead of hard switching, unless it would be KO'd before it moves.
 
@@ -103,6 +100,7 @@ Hard switch only:
 
 - If the Switch-In is KO'd on the switch, or is slower and takes 50% or more: **-10**
 - If the Switch-In holds a Mega Stone (the AI saves its Mega): **-10**
+- If the Switch-In is at full HP with Focus Sash or Sturdy and would take any damage on the switch: **-10**
 
 After a KO only, once:
 

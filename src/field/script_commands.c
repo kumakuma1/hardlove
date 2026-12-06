@@ -512,12 +512,34 @@ void LONG_CALL SetOverworldRequestFlags(OVERWORLD_REQUEST_FLAGS *req, u16 trg)
  */
 void LONG_CALL CheckOverworldRequestFlags(OVERWORLD_REQUEST_FLAGS *req, FieldSystem *fsys)
 {
+    if (req->ToggleRepel || req->OpenPCCheck) {
+        /*
+        struct FieldSystem {
+        FieldProcessManager *processManager; // 0x0
+        FieldSystemUnkSub4 *unk4; // 0x4
+      
+
+        typedef struct FieldSystemUnkSub4 {
+        u32 unk0; // 0x0
+        Field3dObjectTaskManager *field3dObjectTaskManager; // 0x4
+        FieldDrawMapNameInfo *drawMapNameInfo; // 0x8
+
+        from src/field_system.c
+        FieldDrawMapName_Reset(fieldSystem->unk4->drawMapNameInfo); 
+        */
+        void **fieldSub4 = *(void ***)&fsys->unk0[4];
+        if (fieldSub4 != NULL && fieldSub4[2] != NULL) {
+            FieldDrawMapName_Reset(fieldSub4[2]);
+        }
+    }
+
     if (req->ToggleRepel) {
         EventSet_Script(fsys, 2094, NULL);
     }
 
-     if (req->OpenPCCheck) {
-         SetScriptFlag(0x18F); // some random flag that should be set by script 2010 (file 3 script 10)
-         EventSet_Script(fsys, 2010, NULL); // set up script 2010
-     }
+    if (req->OpenPCCheck) {
+        SetScriptFlag(0x18F); // some random flag that should be set by script 2010 (file 3 script 10)
+        EventSet_Script(fsys, 2010, NULL); // set up script 2010
+    }
 }
+
