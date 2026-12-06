@@ -840,7 +840,7 @@ _0A8C:
     case 1, _0C23
     case 2, _0DBA
     case 3, _healParty
-    case 3, _info
+    case 4, _info
     goto _0DF0
 
 _0AD1:

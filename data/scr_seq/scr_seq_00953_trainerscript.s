@@ -19,6 +19,7 @@
 #include "constants/moves.h"
 #include "constants/species.h"
 
+.equ FLAG_GYM_AUTO_HEAL, 591
 
 .data
 
@@ -808,6 +809,7 @@ _0C2F:
 	check_battle_won VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 0
 	goto_if_eq _0D99
+	call_if_set FLAG_GYM_AUTO_HEAL, _healPartyInGym
 	copyvar VAR_TEMP_x4012, VAR_SPECIAL_x8004
 	get_trainer_num VAR_SPECIAL_x8006
 	goto_if_defeated VAR_SPECIAL_x8006, _0C7F
@@ -894,6 +896,7 @@ _0D93:
 	end
 
 _0D99:
+	clearflag FLAG_GYM_AUTO_HEAL
 	white_out
 	releaseall
 	end
@@ -1025,6 +1028,7 @@ _0F0A:
 	check_battle_won VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 0
 	goto_if_eq _1176
+	call_if_set FLAG_GYM_AUTO_HEAL, _healPartyInGym
 	get_eye_trainer_num 0, VAR_SPECIAL_RESULT
 	copyvar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	settrainerflag VAR_SPECIAL_x8004
@@ -1068,6 +1072,7 @@ _0FC7:
 	check_battle_won VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 0
 	goto_if_eq _1176
+	call_if_set FLAG_GYM_AUTO_HEAL, _healPartyInGym
 	get_eye_trainer_num 0, VAR_SPECIAL_RESULT
 	copyvar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	settrainerflag VAR_SPECIAL_x8004
@@ -1120,6 +1125,7 @@ _10A8:
 	check_battle_won VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 0
 	goto_if_eq _1176
+	call_if_set FLAG_GYM_AUTO_HEAL, _healPartyInGym
 	get_eye_trainer_num 0, VAR_SPECIAL_RESULT
 	copyvar VAR_SPECIAL_x8004, VAR_SPECIAL_RESULT
 	settrainerflag VAR_SPECIAL_x8004
@@ -1145,8 +1151,13 @@ _1161:
 	return
 
 _1176:
+	clearflag FLAG_GYM_AUTO_HEAL
 	white_out
 	releaseall
 	end
+
+_healPartyInGym:
+	heal_party
+	return
 
 .balign 4
