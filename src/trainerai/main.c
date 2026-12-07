@@ -867,7 +867,10 @@ int LONG_CALL OffensiveSetup(struct BattleSystem *bsys UNUSED, u32 attacker UNUS
         }
 
         if (3 * ai->maxDamageReceived < ai->attackerMon.hp) {
-            moveScore += 3;
+            moveScore += 2;
+            if (BattleRand(bsys) % 5 == 0) { // 20%
+                moveScore += 1;
+            }
             if (ai->aiMovesFirst) {
                 moveScore += 1;
             }
@@ -900,7 +903,7 @@ int LONG_CALL DefensiveSetup(struct BattleSystem *bsys UNUSED, u32 attacker UNUS
         moveScore -= 5;
     }
     if (3 * ai->maxDamageReceived < ai->attackerMon.hp) {
-        moveScore += 3;
+        moveScore += 2;
         if (ai->aiMovesFirst) {
             moveScore += 1;
         }
@@ -925,7 +928,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     if (ai->anyPlayerMonCanOneShotMonWithAnyMove || ai->defenderCanForceSwitching || ai->defenderHasSturdyOrFocusSashActive) {
         return 0;
     }
-    if (ai->defenderMon.ability == ABILITY_UNAWARE && (BattleRand(bsys) % 4 > 0)) {
+    if (ai->defenderMon.ability == ABILITY_UNAWARE && (BattleRand(bsys) % 10 > 0)) {
         return 0;
     }
 
@@ -1177,7 +1180,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
             moveScore -= 3;
         }
         if (ctx->battlemon[attacker].states[STAT_DEFENSE] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 8) {
-            moveScore -= 1;
+            moveScore -= 3;
         }
         if (ai->attackerMoveEffect == MOVE_EFFECT_STUFF_CHEEKS && !IS_ITEM_BERRY(ai->attackerMon.item)) {
             moveScore -= IMPOSSIBLE_MOVE;
@@ -1205,7 +1208,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
             moveScore -= 2;
         }
         if (ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 8) {
-            moveScore -= 1;
+            moveScore -= 3;
         }
         if (ai->defenderHasAtleastOnePhysicalMove == FALSE && ai->defenderHasAtleastOneSpecialMove) {
             moveScore += DefensiveSetup(bsys, attacker, i, ai);
@@ -1227,10 +1230,10 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
             moveScore -= IMPOSSIBLE_MOVE;
         }
         if (ctx->battlemon[attacker].states[STAT_ATTACK] > 7 || ctx->battlemon[attacker].states[STAT_DEFENSE] > 7) {
-            moveScore -= 2;
+            moveScore -= 3;
         }
         if (ctx->battlemon[attacker].states[STAT_ATTACK] > 8 || ctx->battlemon[attacker].states[STAT_DEFENSE] > 8) {
-            moveScore -= 1;
+            moveScore -= 3;
         }
         if (ai->defenderHasAtleastOnePhysicalMove && ai->defenderHasAtleastOneSpecialMove == FALSE) {
             moveScore += DefensiveSetup(bsys, attacker, i, ai);
@@ -1954,7 +1957,10 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
     case MOVE_EFFECT_ENCORE:
         if (ai->defenderMon.firstTurnOut
             || ctx->battlemon[ai->defender].moveeffect.encoredTurns > 0
-            || ctx->battlemon[ai->defender].moveeffect.moveNoChoice != MOVE_NONE)
+            || ctx->battlemon[ai->defender].moveeffect.moveNoChoice != MOVE_NONE
+            // slower/no prankster
+            || (ai->attackerMon.species != SPECIES_WOBBUFFET && !ai->aiMovesFirst
+                && !HasMovePriority(bsys, ai->attacker, ai->attackerMove, ai->attackerMon.ability, ai->defender)))
         {
             moveScore -= NEVER_USE_MOVE_20;
         }
@@ -1964,7 +1970,11 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
             if (ai->attackerMon.species == SPECIES_WOBBUFFET && !isEncouraged) {
                 moveScore += 7;
             }
-            if (ai->attackerMon.species != SPECIES_WOBBUFFET) {
+
+            BOOL lastMoveIsDamaging = !isEncouraged
+                && ctx->moveTbl[ai->defenderLastUsedMove].split != SPLIT_STATUS
+                && ctx->moveTbl[ai->defenderLastUsedMove].power > 0;
+            if (ai->attackerMon.species != SPECIES_WOBBUFFET && !lastMoveIsDamaging) {
                 if (ai->aiMovesFirst && isEncouraged) {
                     moveScore += 7;
                 } else {

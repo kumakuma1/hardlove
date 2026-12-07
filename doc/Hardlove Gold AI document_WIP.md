@@ -503,7 +503,7 @@ AI will not use Memento if the AI is on its last mon.
 Dragon Dance, Calm Mind, etc.\*
 
 - If any Player Mon can KO AI, or the Player Mon can force a switch (Roar, Whirlwind, Dragon Tail, Circle Throw), the AI mon gets no bonus for setup moves at all.
-- If Player Mon has Unaware, the AI mon still has a 25% chance to score setup normally.
+- If Player Mon has Unaware, the AI mon still has a 10% chance to score setup normally.
 
 \*Full list of moves that fall into this category:
 
@@ -519,7 +519,7 @@ Swords Dance, Howl, Nasty Plot, Tail Glow, Growth, Work Up, Hone Claws, Dragon D
 - If Player Mon is incapacitated (frozen with no thawing move, asleep, recharging, loafing around due to Truant): additional **+3**
 - If the Player Mon has no active Focus Sash/Sturdy/Disguise:
   - If AI is faster, it is a single battle and no Player Mon can KO the AI: additional **+2**
-  - If AI takes less than 1/3 of its HP from the Player Mon: additional **+3**, and another **+1** if AI is faster
+  - If AI takes less than 1/3 of its HP from the Player Mon: additional **+2**, another **+1** (20%), and another **+1** if AI is faster
 - If AI is slower and is 2HKO'd by Player Mon: additional **-5**
 - If AI is 2HKO'd by Player Mon: additional **-2** (50%)
 
@@ -529,15 +529,17 @@ Iron Defense, Acid Armor, Barrier, Cotton Guard, Harden, Amnesia, Cosmic Power, 
 
 - Starts at **+6**
 - Defense boosting moves are only used if the Player Mon has a physical move, Sp. Def boosting moves only if it has a special move.
-- If AI is already at +2 or higher in Defense or Sp. Def: additional **-3**, and another **-1** at +3 or higher
+- If AI is already at +2 or higher in Defense or Sp. Def: additional **-3**, and another **-3** at +3 or higher
+  - Stockpile: **-3** at +2 or higher, never used at +3 or higher
 - If Player Mon is incapacitated: additional **+2**
 - If AI is slower and is 2HKO'd by Player Mon: additional **-5**
-- If AI takes less than 1/3 of its HP from the Player Mon: additional **+3**, and another **+1** if AI is faster
+- If AI takes less than 1/3 of its HP from the Player Mon: additional **+2**, and another **+1** if AI is faster
 
 ### Coil, Bulk Up, Curse, Calm Mind, Quiver Dance
 
 - Starts at **+6**
-- Additional **-2** if already at +2 or higher in one of the boosted stats, another **-1** at +3 or higher
+- Coil, Bulk Up, Curse: additional **-3** if already at +2 or higher in one of the boosted stats, another **-3** at +3 or higher
+- Calm Mind, Quiver Dance: additional **-2** if already at +2 or higher in one of the boosted stats, another **-3** at +3 or higher
 
 These moves are treated as "Defensive Setup" or "Offensive Setup" depending on the moves of the Player's mon on the field.
 
@@ -651,9 +653,11 @@ These "setup" moves are a little unique and do not have the checks that normal s
 ### Encore
 
 - If AI is faster and Encore is encouraged\*: **+7**
+- If the target's last used move was a damaging move: **+0** 
 - Else: **+6** (50%), **+5** (50%)
 - Wobbuffet instead gets **+7** if Encore is not encouraged.
 - AI will not Encore if target is already Encored, is locked by a Choice item, or if it is the target's first turn out (there is no move for the AI to Encore).
+- AI will not Encore if it is slower than the target, unless Encore gets priority (Prankster). Wobbuffet is excluded from this.
 
 \*The AI looks at the target's last used move and checks if it is one that should be Encored. The list of moves that should be Encored is very long and I will not be listing them all here, but it mostly boils down to non-damaging moves.
 

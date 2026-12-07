@@ -49,7 +49,7 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_HEART_SCALE, 1, 0, 0, 213 }, // Ilex Forest W Surf
     { ITEM_TINY_MUSHROOM, 1, 0, 0, 214 }, // Ilex Forest
     { ITEM_TINY_MUSHROOM, 1, 0, 0, 215 }, // Ilex Forest
-    { ITEM_HEART_SCALE, 1, 0, 0, 7 }, // R34 Centre
+    { ITEM_HEART_SCALE, 1, 0, 0, 7 }, // R34 Centre //switched
     { ITEM_SUPER_POTION, 1, 0, 0, 8 }, // R34 E
     { ITEM_SUPER_POTION, 1, 0, 0, 9 }, // Goldenrod
     { ITEM_PARALYZE_HEAL, 1, 0, 0, 52 }, // Goldenrod Dept Store Basement W
