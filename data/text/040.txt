@@ -188,7 +188,7 @@ Sleep
 And to which Pokémon should I apply\nthat status effect?\r
 Your {STRVAR_1 3, 0, 0} is now inflicted\nwith a status condition.\r
 Your {STRVAR_1 3, 0, 0} cannot be\ninflicted with that status.\r
-
+Bad Poison
 
 Change Nature
 It costs three Heart Scales to change\nthe nature of a Pokémon.\r

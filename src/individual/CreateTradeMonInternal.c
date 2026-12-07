@@ -25,7 +25,7 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
         if (gf_rand() % 2 == 0) {
             ability = ABILITY_POISON_POINT;
         }
-        trade_dat->heldItem = ITEM_NONE;
+        trade_dat->heldItem = getRandomBerry();
         trade_dat->gender = POKEMON_GENDER_FEMALE;
         // random ability
     } else if (tradeno == NPC_TRADE_MUSCLE_MACHOP) {
@@ -42,7 +42,7 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
             }
         }
 
-        trade_dat->heldItem = ITEM_SITRUS_BERRY;
+        trade_dat->heldItem = getRandomBerry();
 
         // random ability
 
@@ -73,7 +73,7 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
     } else if (tradeno == NPC_TRADE_MAGGIE_MAGNETON) {
         trade_dat->give_species = SPECIES_FLUTTER_MANE;
         trade_dat->gender = POKEMON_GENDER_FEMALE;
-        trade_dat->heldItem = ITEM_NONE;
+        trade_dat->heldItem = getRandomBerry();
     }
     else if (tradeno == NPC_TRADE_HORNLETTE_RHYHORN)
     {

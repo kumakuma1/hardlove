@@ -108,6 +108,7 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 #define SET_STATUS_PARALYSIS 13
 #define SET_STATUS_POISON    14
 #define SET_STATUS_SLEEP     15
+#define SET_STATUS_BAD_POISON 16
 
 #define SET_BATTLE_BOND 19
 #define SET_NATURE_MIN  20
@@ -139,7 +140,9 @@ BOOL Script_RunNewUtility(SCRIPTCONTEXT *ctx)
     int frozen = STATUS_FREEZE;
     int paralysis = STATUS_PARALYSIS;
     int poison = STATUS_POISON;
-    int sleep = STATUS_SLEEP;
+    // sleep counter 2-4: the battle decrements it before each move and the mon acts once it hits 0 -> asleep for 1-3 turns
+    int sleep = (gf_rand() % 3) + 2;
+    int badPoison = STATUS_BAD_POISON; // counter bits stay 0, so it starts at 1/16 again in battle
 
     if (property <= SET_SPDEF_IV_MAX) {
         SetBoxMonData(boxmon, (MON_DATA_HP_IV + property), &maxIV);
@@ -167,13 +170,13 @@ BOOL Script_RunNewUtility(SCRIPTCONTEXT *ctx)
         }
 
         SetMonData(pp, MON_DATA_STATUS, &paralysis);
-    } else if (property == SET_STATUS_POISON) {
+    } else if (property == SET_STATUS_POISON || property == SET_STATUS_BAD_POISON) {
         if (type1 == TYPE_POISON || type1 == TYPE_STEEL || type2 == TYPE_POISON || type2 == TYPE_STEEL || currentAbility == ABILITY_IMMUNITY || currentAbility == ABILITY_PASTEL_VEIL) {
             SetScriptVar(0x800C, 0);
             return FALSE;
         }
 
-        SetMonData(pp, MON_DATA_STATUS, &poison);
+        SetMonData(pp, MON_DATA_STATUS, property == SET_STATUS_BAD_POISON ? &badPoison : &poison);
     } else if (property == SET_STATUS_SLEEP) {
         if (currentAbility == ABILITY_INSOMNIA || currentAbility == ABILITY_VITAL_SPIRIT || currentAbility == ABILITY_SWEET_VEIL) {
             SetScriptVar(0x800C, 0);

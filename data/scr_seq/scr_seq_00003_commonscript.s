@@ -2270,6 +2270,7 @@ _apply:
 	AddListOption 184, 255, 13
     AddListOption 185, 255, 14
 	AddListOption 186, 255, 15
+    AddListOption 190, 255, 16 // Bad Poison
     AddListOption 144, 255, 0
     ShowList
     switch VAR_SPECIAL_RESULT
@@ -2278,6 +2279,7 @@ _apply:
     case 13, _status
     case 14, _status
     case 15, _status
+    case 16, _status
     //case 5, _exit
     goto _exit
 
@@ -2394,13 +2396,13 @@ _maxSpeed:
 
 _maxSpAtk:
     TextPartyPokemon 0, VAR_SPECIAL_x8005
-    npc_msg 179 //sure?
+    npc_msg 173 //sure?
     yesno VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 1
     goto_if_eq _exit
     SetMonProperty
     TextPartyPokemon 0, VAR_SPECIAL_x8005
-    npc_msg 175 //done spatt
+    npc_msg 179 //done spatt
     goto _takescale
 
 _maxSpDef:
