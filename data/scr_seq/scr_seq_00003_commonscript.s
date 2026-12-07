@@ -2437,6 +2437,7 @@ _remember:
     CheckItem ITEM_STARTER_CARD, 1, VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 1
     goto_if_eq _hasstartercard
+_checkheartscale:
     CheckItem ITEM_HEART_SCALE, 1, VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq _needmoreheartsclaes
@@ -2445,7 +2446,7 @@ _remember:
 _hasstartercard:
     compare VAR_SPECIAL_x8004, SPECIES_GRENINJA
     goto_if_eq _greninja
-    goto _remindmove
+    goto _checkheartscale // everyone else
 
 _greninja:
     npc_msg 157
