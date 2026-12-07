@@ -720,9 +720,14 @@ Only used if the target is poisoned and has an attacking move that isn't already
 
 - **+6**, never used if the target already has the Ghost type (Trick-or-Treat) or the Grass type (Forest's Curse)
 
-### Conversion
+### Conversion 2
 
-- **+6**, never used if the AI mon already has both of the Player Mon's types
+The AI looks at the type of the target's last used move:
+
+- Never used if it is the target's first turn out, the target has not used a move yet, its last move was Struggle or a status move
+- Never used if the AI already resists or is immune to that type
+- If that type is super effective on the AI: **+7**
+- If that type is neutral on the AI: **+6** (50%), **+5** (50%)
 
 ---
 

@@ -1820,12 +1820,29 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
             }
         }
         break;
-    case MOVE_EFFECT_CONVERSION:
-        if (HasType(ctx, ai->attacker, ai->defenderMon.type1) && HasType(ctx, ai->attacker, ai->defenderMon.type2)) {
+    case MOVE_EFFECT_CONVERSION2:
+    {
+        u32 lastMove = ai->defenderLastUsedMove;
+        u8 lastType = ctx->lastClientMoveType[ai->defender];
+        if (ai->defenderMon.firstTurnOut || lastMove == MOVE_NONE || lastMove == MOVE_STRUGGLE
+            || lastType == TYPE_TYPELESS || ctx->moveTbl[lastMove].split == SPLIT_STATUS) {
+            moveScore -= NEVER_USE_MOVE_20;
             break;
         }
-        moveScore += 6;
+
+        int eff = CalculateTypeEffectiveness(lastType, ai->attackerMon.type1, ai->attackerMon.type2);
+        if (eff < 40) {
+            moveScore -= NEVER_USE_MOVE_20;
+        } else if (eff > 40) {
+            moveScore += 7; 
+        } else {
+            moveScore += 5;
+            if (BattleRand(bsys) % 2 == 0) {
+                moveScore += 1;
+            }
+        }
         break;
+    }
     case MOVE_EFFECT_CHANGE_TO_WATER_TYPE:
     case MOVE_EFFECT_CHANGE_TO_PSYCHIC_TYPE:
         if (IsPureType(ctx, ai->defender, ai->attackerMoveEffect == MOVE_EFFECT_CHANGE_TO_WATER_TYPE ? TYPE_WATER : TYPE_PSYCHIC)) {
