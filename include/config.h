@@ -228,7 +228,7 @@
 
 // CHAMPIONS_FREEZE_BEHAVIOUR uses the new Chmapions mechanics fro freeze.Guaranteed 2 turns of freeze and a 25% chance on later turns.
 // Gen 9 is a flat 20% chance to thaw every turn
-#define CHAMPIONS_FREEZE_BEHAVIOUR
+// #define CHAMPIONS_FREEZE_BEHAVIOUR
 
 // BLOCK_LEARNING_UNIMPLEMENTED_MOVES prevents learning moves that are not implemented
 // based on the move having FLAG_UNUSABLE_UNIMPLEMENTED

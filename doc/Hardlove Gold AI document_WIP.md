@@ -165,6 +165,21 @@ If multiple moves kill, then they are all considered the highest damaging move a
 
 - If AI is dead to Player Mon and slower, all attacking moves with priority get an additional **+11**
 
+### Multi-hit moves
+
+The AI rolls one damage roll for a single hit and multiplies it by the expected number of hits:
+
+| Moves | Hits counted |
+|---|---|
+| 2-5 hit moves (Bullet Seed, Rock Blast, Icicle Spear, Scale Shot, Water Shuriken etc.) | **3**, **4** with Loaded Dice, **5** with Skill Link |
+| Population Bomb | **3**, **4** with Loaded Dice, **10** with Skill Link |
+| Always 2 hits (Double Hit, Dual Wingbeat, Twineedle, Double Iron Bash etc.) | **2** |
+| Always 3 hits (Triple Dive, Surging Strikes) | **3** |
+| Triple Kick, Triple Axel | Each hit is calculated separately with its rising power (10/20/30 and 20/40/60) and added together; all three hits are assumed to land |
+| Dragon Darts | **2** in Singles. In Doubles only **1**, unless the target's partner is Fairy-type, then **2** |
+
+- Surging Strikes is always calculated as a critical hit.
+
 ### Explosion, Self Destruct, Misty Explosion
 
 - If AI mon is at less than 10% HP: **+10**

@@ -548,7 +548,7 @@ int LONG_CALL BattleAI_AdjustUnusualMoveDamage(struct AI_sDamageCalc *attacker, 
         if (attacker->ability == ABILITY_SKILL_LINK) {
             return damage * 10;
         } else if (attacker->item == ITEM_LOADED_DICE) {
-            return damage *= 5; // 4-10
+            return damage *= 4; // 4-10
         }
         return damage *= 3;
     case MOVE_EFFECT_HIT_THREE_TIMES_ALWAYS_CRITICAL: // surge Strikes

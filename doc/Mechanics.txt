@@ -16,6 +16,7 @@ HMs do not need to be taught, obtaining them plus the required badge for use is 
 Rock Climb does not require a specfic Badge.
 Fly works between Johto and Kanto.
 Safari Balls have 100% catch rate.
+Trade Pokémon hold random resist berries.
 
 Critical hit chance: 1/16.
 Critical hit damage multiplier: 1.5.
@@ -32,6 +33,7 @@ Lock On and No Guard ignore the hit chance and level check of OHKO moves.
 Weather abilities/moves: Will set Weather permanently.
 Terrain abilities/moves: Will set Terrain permanently. Cannot be removed by Defog.
 Sleep works as in Gen4. (2-5 turns of sleep.)
+Freeze works as in Gen9. 20% chance to thaw each turn.
 
 Held items: Items that get consumed or removed from your Pokémon in any way during battle will not be restored.
 
