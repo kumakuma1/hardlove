@@ -9105,10 +9105,10 @@ const EncounterData __data[] =
     },
 
     [ENCDATA_D47R0102_SAFARI_ZONE_PLACEHOLDER_UNUSED] = {
-        .rateWalk = 0,
-        .rateSurf = 0,
+        .rateWalk = 20,
+        .rateSurf = 15,
         .rateRockSmash = 0,
-        .rateOldRod = 0,
+        .rateOldRod = 100,
         .rateGoodRod = 0,
         .rateSuperRod = 0,
         .landSlots = {
@@ -9167,22 +9167,22 @@ const EncounterData __data[] =
             SPECIES_NONE,
         },
         .surfSlots = {
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
         },
         .rockSmashSlots = {
             { 0, 0, SPECIES_NONE },
             { 0, 0, SPECIES_NONE },
         },
         .oldRodSlots = {
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
-            { 0, 0, SPECIES_NONE },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
+            { 10, 20, SPECIES_GOLDEEN },
         },
         .goodRodSlots = {
             { 0, 0, SPECIES_NONE },

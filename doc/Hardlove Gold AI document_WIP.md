@@ -83,6 +83,19 @@ MAX(0, 15% - damageInPercent)
 
 If the AI has a pivot move it can use, it will use the pivot move instead of hard switching, unless it would be KO'd before it moves.
 
+#### Example 1
+
+- Player has Donphan with Earthquake, Ice Shard
+- Enemy has a Mon that fullfills switch list above ( > 67% HP, outdamaged, etc)
+- Enemy has Tropius in the back with a +5 score (Faster than Donphan, 0HKO)
+- Donphan's Ice Shard deeals more than 15% to Tropius -> AI never switches
+
+#### Example 2
+
+- Same as above, but Donphan has Choice Band and is already locked into Earthquake
+- AI knows Earthquake and Ice Shard (can't be clicked) deal both 0% damage in that case. 
+- Tropius has 15% (15%-0%) chance to switch in
+
 ### Switch-In Score
 
 This score is also used to pick the next mon after a KO. It starts at +0, then **for each Player Mon on the field**:
