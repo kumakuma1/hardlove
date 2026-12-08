@@ -1446,16 +1446,7 @@ void LONG_CALL CreateBoxMonData(struct BoxPokemon *boxmon, int species, int leve
 bool8 LONG_CALL RevertFormChange(struct PartyPokemon *pp, u16 species, u8 form_no)
 {
     u32 ret = FALSE;
-    int work;
-
-    // use this chance to make bad poisoning normal poison at the end of battle
-    work = GetMonData(pp, MON_DATA_STATUS, NULL);
-    if (work & STATUS_BAD_POISON) {
-        work &= ~(STATUS_BAD_POISON);
-        work |= STATUS_POISON;
-        SetMonData(pp, MON_DATA_STATUS, &work);
-    }
-    work = 0; // reset work variable so that the form is fine
+    int work = 0;
 
     if (form_no != 0) {
         u16 newSpecies;
