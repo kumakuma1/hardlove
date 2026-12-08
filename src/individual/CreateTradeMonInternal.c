@@ -32,6 +32,10 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
         nature = gf_rand() % 3;
         if (nature == 0) {
             trade_dat->give_species = SPECIES_INFERNAPE;
+            ability = ABILITY_BLAZE;
+            if (gf_rand() % 2 == 0) {
+                ability = ABILITY_VITAL_SPIRIT;
+            }
         } else if (nature == 1) {
             trade_dat->give_species = SPECIES_HERACROSS;
         } else {

@@ -1932,11 +1932,10 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
         moveScore += 5;
         if (!ai->defenderImmuneToStatDrop) {
             if (ai->attackerMon.hasMoldBreaker || ai->defenderMon.ability != ABILITY_KEEN_EYE) {
-                moveScore += 1;
+                if (BattleRand(bsys) % 2 == 0) {
+                    moveScore += 1;
+                }
             }
-        }
-        if (ai->playerMovesFirst) {
-            moveScore -= 1;
         }
         break;
     case MOVE_EFFECT_VENOM_DRENCH:

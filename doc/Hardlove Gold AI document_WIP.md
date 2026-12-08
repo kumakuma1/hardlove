@@ -176,7 +176,7 @@ The AI rolls one damage roll for a single hit and multiplies it by the expected 
 | Always 2 hits (Double Hit, Dual Wingbeat, Twineedle, Double Iron Bash etc.) | **2** |
 | Always 3 hits (Triple Dive, Surging Strikes) | **3** |
 | Triple Kick, Triple Axel | Each hit is calculated separately with its rising power (10/20/30 and 20/40/60) and added together; all three hits are assumed to land |
-| Dragon Darts | **2** in Singles. In Doubles only **1**, unless the target's partner is Fairy-type, then **2** |
+| Dragon Darts | **2** in Singles. In Doubles only **1**, unless the target's partner is Fairy-type or fainted, then **2** |
 
 - Surging Strikes is always calculated as a critical hit.
 
@@ -727,8 +727,7 @@ Attack lowering moves are only used if the Player Mon has a physical move, Sp. A
 - Defense / Sp. Def lowering:
   - If neither mon 2HKOs the other and the target can have its stats lowered: **+7**
 - Accuracy / evasion lowering: **+5**
-  - Additional **+1** if the target can have its stats lowered
-  - Additional **-1** if the Player Mon is faster
+  - Additional **+1** (50%) if the target can have its stats lowered
 
 ### Venom Drench
 

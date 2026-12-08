@@ -1246,8 +1246,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_MAGNETON] = {
         .entries = {
-            { EVO_MAGNETIC_FIELD, 0, SPECIES_MAGNEZONE },
             { EVO_STONE, ITEM_METAL_COAT, SPECIES_MAGNEZONE },
+            { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
