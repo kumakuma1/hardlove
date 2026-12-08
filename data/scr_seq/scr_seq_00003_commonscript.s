@@ -1892,6 +1892,7 @@ scr_seq_0003_093_utility:
 	AddListOption 141, 255, 1
 	AddListOption 142, 255, 2
     AddListOption 143, 255, 3
+    AddListOption 252, 255, 6
 	AddListOption 192, 255, 4
     AddListOption 144, 255, 5
     ShowList
@@ -1900,6 +1901,7 @@ scr_seq_0003_093_utility:
     case 1, _remember
     case 2, _maximize
     case 3, _apply
+    case 6, _sethp
     case 4, _changenature
     //case 5, _exit
     goto _exit
@@ -2282,6 +2284,53 @@ _apply:
     case 16, _status
     //case 5, _exit
     goto _exit
+
+_sethp:
+    npc_msg 253
+    fade_screen 6, 1, 0, RGB_BLACK
+    wait_fade
+    closemsg
+    party_select_ui
+    GetSelectedPartySlot VAR_SPECIAL_x8005
+    ReturnScreen
+    fade_screen 6, 1, 1, RGB_BLACK
+    wait_fade
+    compare VAR_SPECIAL_x8005, 255
+    goto_if_eq _exit
+    GetPartyPokemonID VAR_SPECIAL_x8005, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _wontworkegg
+    setvar VAR_SPECIAL_x8008, 50
+    SetMonProperty
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _exit
+
+_sethploop:
+    TextPartyPokemon 2, VAR_SPECIAL_x8005
+    TextNumber 0, VAR_SPECIAL_x8006
+    TextNumber 1, VAR_SPECIAL_x8007
+    npc_msg 254
+    ListLocalText 1, 1, 0, 1, VAR_SPECIAL_RESULT
+    AddListOption 259, 255, 51
+    AddListOption 255, 255, 52
+    AddListOption 256, 255, 53
+    AddListOption 257, 255, 54
+    AddListOption 258, 255, 55
+    AddListOption 260, 255, 56
+    AddListOption 144, 255, 0
+    ShowList
+    switch VAR_SPECIAL_RESULT
+    case 51, _sethpstep
+    case 52, _sethpstep
+    case 53, _sethpstep
+    case 54, _sethpstep
+    case 55, _sethpstep
+    case 56, _sethpstep
+    goto _exit
+
+_sethpstep:
+    SetMonProperty
+    goto _sethploop
 
 _status:
     npc_msg 187 //status to which?

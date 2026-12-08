@@ -250,3 +250,12 @@ REPEL is enabled.\nDo you want to turn it off?
 {STRVAR_1 3, 0, 0} turned the REPEL off.\r
 REPEL is disabled.\nDo you want to turn it on?
 {STRVAR_1 3, 0, 0} turned the REPEL on.\r
+Set HP
+Which Pokémon’s HP do you want to\nadjust?\r
+{STRVAR_1 3, 2, 0}’s HP: {STRVAR_1 51, 0, 0}/{STRVAR_1 51, 1, 0}
+-10
+-1
++1
++10
+-50
++50

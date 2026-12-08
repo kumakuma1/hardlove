@@ -358,6 +358,7 @@ MapObject_GetParam = 0x0205F2F4 | 1;
 MapObject_SetXRange = 0x0205F318 | 1;
 MapObject_SetYRange = 0x0205F320 | 1;
 FieldSysGetAttrAddr = 0x020402F0 | 1;
+MoveTutorMenu_SetListItem = 0x021EDF9C | 1;
 MapObject_GfxDraw = 0x0205f484 | 1;
 ChangeMapObjSprite = 0x021FA930 | 1;
 

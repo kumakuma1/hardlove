@@ -225,7 +225,7 @@ int LONG_CALL BattleAI_CalcEffectiveSpeed(void *bw, struct BattleStruct *sp, str
     // Step 11: Paralysis
     if ((monStruct->ability != ABILITY_QUICK_FEET)
         && monStruct->condition & STATUS_PARALYSIS) {
-        speed = QMul_RoundUp(speed, UQ412__0_5); // gen 7 on only halves speed for paralysis
+        speed = QMul_RoundDown(speed, UQ412__0_5); // gen 7 on only halves speed for paralysis
     }
 
 #ifdef DEBUG_AI_SPEED_CALC

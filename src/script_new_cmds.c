@@ -114,6 +114,14 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 #define SET_NATURE_MIN  20
 #define SET_NATURE_MAX  44
 
+#define SET_HP_READ     50
+#define SET_HP_MINUS_50 51
+#define SET_HP_MINUS_10 52
+#define SET_HP_MINUS_1  53
+#define SET_HP_PLUS_1   54
+#define SET_HP_PLUS_10  55
+#define SET_HP_PLUS_50  56
+
 #define TOGGLE_REPEL 1000
 
 BOOL Script_RunNewUtility(SCRIPTCONTEXT *ctx)
@@ -198,6 +206,28 @@ BOOL Script_RunNewUtility(SCRIPTCONTEXT *ctx)
         RecalcPartyPokemonStats(pp);
     }
 
+    if (property >= SET_HP_READ && property <= SET_HP_PLUS_50) {
+        int hp = GetMonData(pp, MON_DATA_HP, NULL);
+        int maxHp = GetMonData(pp, MON_DATA_MAXHP, NULL);
+        int steps[] = { 0, -50, -10, -1, 1, 10, 50 };
+
+        if (hp == 0) {
+            SetScriptVar(0x800C, 0);
+            return FALSE;
+        }
+
+        hp += steps[property - SET_HP_READ];
+        if (hp < 1) {
+            hp = 1;
+        } else if (hp > maxHp) {
+            hp = maxHp;
+        }
+
+        SetMonData(pp, MON_DATA_HP, &hp);
+        SetScriptVar(0x8006, hp);
+        SetScriptVar(0x8007, maxHp);
+    }
+
     SetScriptVar(0x800C, 1);
     return TRUE;
 }
@@ -210,3 +240,13 @@ BOOL LONG_CALL ScrCmd_CreateRoamer(SCRIPTCONTEXT *ctx)
     return FALSE;
 }
 #endif // EXPAND_ROAMERS
+
+BOOL LONG_CALL ScrCmd_AddListOption(SCRIPTCONTEXT *ctx)
+{
+    void **menu = FieldSysGetAttrAddr(ctx->fsys, SCRIPTENV_MENU_WINDOW);
+    u16 msgId = ScriptGetVar(ctx);
+    u16 highlightMsgId = ScriptGetVar(ctx);
+    u16 value = ScriptGetVar(ctx);
+    MoveTutorMenu_SetListItem(*menu, msgId, highlightMsgId, value);
+    return FALSE;
+}

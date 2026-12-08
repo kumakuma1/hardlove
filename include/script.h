@@ -107,6 +107,7 @@ void LONG_CALL FieldDrawMapName_Reset(void *drawMapNameInfo); // overlay 1, hide
 void LONG_CALL ScriptJump(SCRIPTCONTEXT *ctx, const u8 *ptr); // this is important
 void *LONG_CALL FieldSysGetAttrAddr(FieldSystem *fsys, int field);
 u32 LONG_CALL Fsys_GetWeather_HandleDiamondDust(FieldSystem *fsys, u32 mapID);
+void LONG_CALL MoveTutorMenu_SetListItem(void *menu, int msgId, int highlightMsgId, int value);
 
 // there are actual functions for ScriptReadHalfword and ScriptReadWord, but it's whatever
 #define ScriptReadByte(ctx)     *(u8 *)(ctx->script_ptr++)
