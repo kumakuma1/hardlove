@@ -14131,7 +14131,7 @@
         {
             "Level": 61,
             "Move": "MOVE_REFLECT_TYPE"
-        }
+        },
         {
             "Level": 82,
             "Move": "MOVE_PERISH_SONG"
@@ -21788,7 +21788,7 @@
         {
             "Level": 61,
             "Move": "MOVE_REFLECT_TYPE"
-        }
+        },
         {
             "Level": 66,
             "Move": "MOVE_SPIKES"

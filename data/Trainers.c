@@ -1951,7 +1951,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "I will get a nice job after school.\\nI watch Fireship a lot.\\r",
+                .text = "Have you heard of Rust?\\rEven J.K. Rowling is rewriting\\nHarry Potter in Rust.\\r",
             },
             {
                 .type = TRMSG_LOSE,
@@ -1963,7 +1963,7 @@ const TrainerData sTrainerData[] = {
             },
             {
                 .type = TRMSG_PHONE_REMATCH_INTRO,
-                .text = "I’ve prepared perfectly, waiting\\nfor you!\\r",
+                .text = "I watch Fireship a lot.\\r",
             },
         },
     },
