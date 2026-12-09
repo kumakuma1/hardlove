@@ -536,8 +536,11 @@ AI will not use Memento if the AI is on its last mon.
 
 Dragon Dance, Calm Mind, etc.\*
 
-- If any Player Mon can KO AI, or the Player Mon can force a switch (Roar, Whirlwind, Dragon Tail, Circle Throw), the AI mon gets no bonus for setup moves at all.
+- If any Player Mon can KO AI, or the Player Mon can force a switch (Roar, Whirlwind, Dragon Tail, Circle Throw), or the AI mon is drowsy, the AI mon gets no bonus for setup moves at all.
 - If Player Mon has Unaware, the AI mon still has a 10% chance to score setup normally.
+- In double battles, all setup checks below use the worst case of both Player Mons: "damage taken" is the highest damage either Player Mon can deal, and the AI only counts as faster if it is faster than both.
+- Offensive setup, Defensive setup and Coil / Bulk Up / Curse / Calm Mind / Quiver Dance are never used if one of the boosted stats is already at +4 or higher.
+- In double battles, Offensive setup, Defensive setup, Stockpile and Coil / Bulk Up / Curse / Calm Mind / Quiver Dance get an additional **-1** (50%) if the AI is already at +1 or higher in one of the boosted stats.
 
 \*Full list of moves that fall into this category:
 

@@ -376,6 +376,13 @@ void LONG_CALL CalcTurnStateDamagesAndScores(struct BattleSystem *bsys, u32 atta
         aiOp2->anyPlayerMonCanOneShotMonWithAnyMove = TRUE;
     }
 
+    u32 setupMaxDamageReceived = aiOp1->maxDamageReceived > aiOp2->maxDamageReceived ? aiOp1->maxDamageReceived : aiOp2->maxDamageReceived;
+    BOOL anyPlayerMovesFirst = aiOp1->playerMovesFirst || aiOp2->playerMovesFirst;
+    aiOp1->setupMaxDamageReceived = setupMaxDamageReceived;
+    aiOp2->setupMaxDamageReceived = setupMaxDamageReceived;
+    aiOp1->anyPlayerMovesFirst = anyPlayerMovesFirst;
+    aiOp2->anyPlayerMovesFirst = anyPlayerMovesFirst;
+
     if (ctx->battlemon[defender].hp > 0 && !aiOp1->ignoreTarget) {
         turnState->highestScoredMove = ScoreMovesAgainstDefender(bsys, attacker, defender, turnState->moveScores, aiOp1);
     }

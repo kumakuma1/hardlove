@@ -847,7 +847,7 @@ int LONG_CALL DamagingMoveScoring(struct BattleSystem *bsys, u32 attacker, int i
 int LONG_CALL OffensiveSetup(struct BattleSystem *bsys UNUSED, u32 attacker UNUSED, int i UNUSED, struct AIContext *ai)
 {
 #ifdef DEBUG_AI_SCORING
-    debug_printf("Off: incap %d, movesFirst %d, is1H %d, maxRec %d, hp %d", ai->isDefenderIncapacitated, ai->aiMovesFirst, ai->anyPlayerMonCanOneShotMonWithAnyMove, ai->maxDamageReceived, ai->attackerMon.hp);
+    debug_printf("Off: incap %d, movesFirst %d, is1H %d, maxRec %d, hp %d", ai->isDefenderIncapacitated, !ai->anyPlayerMovesFirst, ai->anyPlayerMonCanOneShotMonWithAnyMove, ai->setupMaxDamageReceived, ai->attackerMon.hp);
 #endif
     int moveScore = 0;
     if (ai->isDefenderIncapacitated) {
@@ -860,27 +860,27 @@ int LONG_CALL OffensiveSetup(struct BattleSystem *bsys UNUSED, u32 attacker UNUS
     }
 
     if (shouldSetup) {
-        if (ai->aiMovesFirst) {
+        if (!ai->anyPlayerMovesFirst) {
             if (!ai->anyPlayerMonCanOneShotMonWithAnyMove && !ai->isDoubleBattle) {
                 moveScore += 2;
             }
         }
 
-        if (3 * ai->maxDamageReceived < ai->attackerMon.hp) {
+        if (3 * ai->setupMaxDamageReceived < ai->attackerMon.hp) {
             moveScore += 2;
             if (BattleRand(bsys) % 5 == 0) { // 20%
                 moveScore += 1;
             }
-            if (ai->aiMovesFirst) {
+            if (!ai->anyPlayerMovesFirst) {
                 moveScore += 1;
             }
         }
     }
 
-    if (!ai->aiMovesFirst && (2 * ai->maxDamageReceived >= ai->attackerMon.hp)) {
+    if (ai->anyPlayerMovesFirst && (2 * ai->setupMaxDamageReceived >= ai->attackerMon.hp)) {
         moveScore -= 5;
     }
-    if ((2 * ai->maxDamageReceived >= ai->attackerMon.hp) && (BattleRand(bsys) % 2 == 0))
+    if ((2 * ai->setupMaxDamageReceived >= ai->attackerMon.hp) && (BattleRand(bsys) % 2 == 0))
     {
         moveScore -= 2;
     }
@@ -893,18 +893,18 @@ int LONG_CALL OffensiveSetup(struct BattleSystem *bsys UNUSED, u32 attacker UNUS
 int LONG_CALL DefensiveSetup(struct BattleSystem *bsys UNUSED, u32 attacker UNUSED, int i UNUSED, struct AIContext *ai)
 {
 #ifdef DEBUG_AI_SCORING
-    debug_printf("Def: incap %d, movesFirst %d, is1H %d, maxRec %d, hp %d", ai->isDefenderIncapacitated, ai->aiMovesFirst, ai->anyPlayerMonCanOneShotMonWithAnyMove, ai->maxDamageReceived, ai->attackerMon.hp);
+    debug_printf("Def: incap %d, movesFirst %d, is1H %d, maxRec %d, hp %d", ai->isDefenderIncapacitated, !ai->anyPlayerMovesFirst, ai->anyPlayerMonCanOneShotMonWithAnyMove, ai->setupMaxDamageReceived, ai->attackerMon.hp);
 #endif
     int moveScore = 0;
     if (ai->isDefenderIncapacitated) {
         moveScore += 2;
     }
-    if (ai->playerMovesFirst && 2 * ai->maxDamageReceived >= ai->attackerMon.hp) {
+    if (ai->anyPlayerMovesFirst && 2 * ai->setupMaxDamageReceived >= ai->attackerMon.hp) {
         moveScore -= 5;
     }
-    if (3 * ai->maxDamageReceived < ai->attackerMon.hp) {
+    if (3 * ai->setupMaxDamageReceived < ai->attackerMon.hp) {
         moveScore += 2;
-        if (ai->aiMovesFirst) {
+        if (!ai->anyPlayerMovesFirst) {
             moveScore += 1;
         }
     }
@@ -919,13 +919,15 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     int moveScore = 0;
     struct BattleStruct *ctx = bsys->sp;
     BOOL hasSitrus = (ai->attackerMon.item == ITEM_SITRUS_BERRY);
-    BOOL shouldSetup = TRUE;
     BOOL isSetupMove = TRUE;
 
     ai->attackerMove = ctx->battlemon[attacker].move[i];
     ai->attackerMoveEffect = ctx->moveTbl[ai->attackerMove].effect;
 
-    if (ai->anyPlayerMonCanOneShotMonWithAnyMove || ai->defenderCanForceSwitching || ai->defenderHasSturdyOrFocusSashActive) {
+    if (ai->anyPlayerMonCanOneShotMonWithAnyMove
+        || ai->defenderCanForceSwitching
+        || ai->defenderHasSturdyOrFocusSashActive
+        || ctx->battlemon[attacker].effect_of_moves & MOVE_EFFECT_FLAG_YAWN) {
         return 0;
     }
     if (ai->defenderMon.ability == ABILITY_UNAWARE && (BattleRand(bsys) % 10 > 0)) {
@@ -1009,7 +1011,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
         }
         if (ctx->battlemon[attacker].states[STAT_EVASION] >= 7) {
             moveScore -= 1;
-        } else if (2 * ai->maxDamageReceived < ai->attackerMon.hp) {
+        } else if (2 * ai->setupMaxDamageReceived < ai->attackerMon.hp) {
             moveScore += 2;
         }
         if (ai->isDefenderIncapacitated) {
@@ -1026,7 +1028,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
         FALLTHROUGH;
     case MOVE_EFFECT_SPEED_UP_2: //agility, rock polish
     case MOVE_EFFECT_AUTOTOMIZE:
-        if (ai->playerMovesFirst) {
+        if (ai->anyPlayerMovesFirst) {
             moveScore += 7;
         } else {
             moveScore -= NEVER_USE_MOVE_20;
@@ -1067,10 +1069,10 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
             moveScore += 5;
         } else if (2 * ai->attackerMon.hp > ai->attackerMon.maxhp) {
             if (hasSitrus) {
-                if (2 * ai->maxDamageReceived < (u32)(25 * ai->attackerMon.hp / 10 - ai->attackerMon.maxhp)) { // D < 1.125*Hp - 0.5maxHp
+                if (2 * ai->setupMaxDamageReceived < (u32)(25 * ai->attackerMon.hp / 10 - ai->attackerMon.maxhp)) { // D < 1.125*Hp - 0.5maxHp
                     moveScore += 4;
                 }
-            } else if (2 * ai->maxDamageReceived < (u32)(2 * ai->attackerMon.hp - ai->attackerMon.maxhp)) { // D < Hp - 0.5maxHp
+            } else if (2 * ai->setupMaxDamageReceived < (u32)(2 * ai->attackerMon.hp - ai->attackerMon.maxhp)) { // D < Hp - 0.5maxHp
                 moveScore += 4;
             }
         }
@@ -1081,9 +1083,9 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
         if (ai->isDefenderIncapacitated) {
             moveScore += 3;
         }
-        if (ai->aiMovesFirst) // if ai is slower, no defense drop for hit
+        if (!ai->anyPlayerMovesFirst) // if ai is slower, no defense drop for hit
         {
-            if (ai->attackerMon.item == ITEM_WHITE_HERB || 2 * ai->maxDamageReceived < ai->attackerMon.hp) { // simple heuristic to not calc exact dmg.
+            if (ai->attackerMon.item == ITEM_WHITE_HERB || 2 * ai->setupMaxDamageReceived < ai->attackerMon.hp) { // simple heuristic to not calc exact dmg.
                 moveScore += 2;
             } else {
                 moveScore -= 2;
@@ -1109,13 +1111,16 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     case MOVE_EFFECT_ATK_UP: // howl
     case MOVE_EFFECT_ATK_UP_2: // swords dance
     case MOVE_EFFECT_ATK_UP_3:
-        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 11 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 11) {
+        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 9 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 9) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
         if (ctx->battlemon[attacker].states[STAT_ATTACK] > 7 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 7) {
             moveScore -= 2;
         }
         if (ctx->battlemon[attacker].states[STAT_ATTACK] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 8) {
+            moveScore -= 1;
+        }
+        if (ai->isDoubleBattle && (ctx->battlemon[attacker].states[STAT_ATTACK] > 6 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 6) && BattleRand(bsys) % 2 == 0) {
             moveScore -= 1;
         }
         moveScore += 6;
@@ -1126,13 +1131,16 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     case MOVE_EFFECT_TIDY_UP: // tidy up is basically ddance
     case MOVE_EFFECT_ATK_DEF_SPEED_UP: // victory dance
     case MOVE_EFFECT_RANDOM_STAT_UP_2: // accupressure
-        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 11 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 11) {
+        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 9 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 9) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
-        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 7 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 7 || ai->aiMovesFirst) {
+        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 7 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 7 || !ai->anyPlayerMovesFirst) {
             moveScore -= 2;
         }
-        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 8 || ai->aiMovesFirst) {
+        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 8 || !ai->anyPlayerMovesFirst) {
+            moveScore -= 1;
+        }
+        if (ai->isDoubleBattle && (ctx->battlemon[attacker].states[STAT_ATTACK] > 6 || ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 6) && BattleRand(bsys) % 2 == 0) {
             moveScore -= 1;
         }
         moveScore += 6;
@@ -1173,7 +1181,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     case MOVE_EFFECT_SP_DEF_UP_DOUBLE_ELECTRIC_POWER: // Charge
     case MOVE_EFFECT_DEF_SP_DEF_UP: // cosmic power
     case MOVE_EFFECT_STUFF_CHEEKS:
-        if (ctx->battlemon[attacker].states[STAT_DEFENSE] > 11 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 11) {
+        if (ctx->battlemon[attacker].states[STAT_DEFENSE] > 9 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 9) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
         if (ctx->battlemon[attacker].states[STAT_DEFENSE] > 7 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 7) {
@@ -1181,6 +1189,9 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
         }
         if (ctx->battlemon[attacker].states[STAT_DEFENSE] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 8) {
             moveScore -= 3;
+        }
+        if (ai->isDoubleBattle && (ctx->battlemon[attacker].states[STAT_DEFENSE] > 6 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 6) && BattleRand(bsys) % 2 == 0) {
+            moveScore -= 1;
         }
         if (ai->attackerMoveEffect == MOVE_EFFECT_STUFF_CHEEKS && !IS_ITEM_BERRY(ai->attackerMon.item)) {
             moveScore -= IMPOSSIBLE_MOVE;
@@ -1192,6 +1203,9 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
         if (ctx->battlemon[attacker].states[STAT_DEFENSE] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 8) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
+        if (ai->isDoubleBattle && (ctx->battlemon[attacker].states[STAT_DEFENSE] > 6 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 6) && BattleRand(bsys) % 2 == 0) {
+            moveScore -= 1;
+        }
         if (ctx->battlemon[attacker].states[STAT_DEFENSE] > 7 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 7) {
             moveScore -= 3;
         }
@@ -1201,7 +1215,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     case MOVE_EFFECT_SP_ATK_SP_DEF_SPEED_UP: // quiver dance
     case MOVE_EFFECT_SP_ATK_SP_DEF_UP: // Calm Mind
         moveScore += 6;
-        if (ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 11 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 11) {
+        if (ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 9 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 9) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
         if (ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 7 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 7) {
@@ -1209,6 +1223,9 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
         }
         if (ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 8 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 8) {
             moveScore -= 3;
+        }
+        if (ai->isDoubleBattle && (ctx->battlemon[attacker].states[STAT_SPECIAL_ATTACK] > 6 || ctx->battlemon[attacker].states[STAT_SPECIAL_DEFENSE] > 6) && BattleRand(bsys) % 2 == 0) {
+            moveScore -= 1;
         }
         if (ai->defenderHasAtleastOnePhysicalMove == FALSE && ai->defenderHasAtleastOneSpecialMove) {
             moveScore += DefensiveSetup(bsys, attacker, i, ai);
@@ -1226,7 +1243,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     case MOVE_EFFECT_ATK_DEF_ACC_UP: // coil
         // case MOVE_EFFECT_NO_RETREAT: // No Retreat
         moveScore += 6;
-        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 11 || ctx->battlemon[attacker].states[STAT_DEFENSE] > 11) {
+        if (ctx->battlemon[attacker].states[STAT_ATTACK] > 9 || ctx->battlemon[attacker].states[STAT_DEFENSE] > 9) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
         if (ctx->battlemon[attacker].states[STAT_ATTACK] > 7 || ctx->battlemon[attacker].states[STAT_DEFENSE] > 7) {
@@ -1234,6 +1251,9 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
         }
         if (ctx->battlemon[attacker].states[STAT_ATTACK] > 8 || ctx->battlemon[attacker].states[STAT_DEFENSE] > 8) {
             moveScore -= 3;
+        }
+        if (ai->isDoubleBattle && (ctx->battlemon[attacker].states[STAT_ATTACK] > 6 || ctx->battlemon[attacker].states[STAT_DEFENSE] > 6) && BattleRand(bsys) % 2 == 0) {
+            moveScore -= 1;
         }
         if (ai->defenderHasAtleastOnePhysicalMove && ai->defenderHasAtleastOneSpecialMove == FALSE) {
             moveScore += DefensiveSetup(bsys, attacker, i, ai);
@@ -1254,7 +1274,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
             && (ctx->battlemon[ai->defender].effect_of_moves & MOVE_EFFECT_FLAG_LOCK_ON) == 0) {
 
             moveScore += 6;
-            if (ai->aiMovesFirst) {
+            if (!ai->anyPlayerMovesFirst) {
                 if (!ai->anyPlayerMonCanOneShotMonWithAnyMove) {
                     moveScore += 3;
                 }
@@ -1268,9 +1288,6 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
     default:
         isSetupMove = FALSE;
         break;
-    }
-    if (shouldSetup == FALSE) {
-        moveScore = 0;
     }
     if (isSetupMove == FALSE) {
         moveScore = 0;

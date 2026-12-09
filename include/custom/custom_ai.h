@@ -90,7 +90,8 @@ struct PACKED AIContext {
     u8 aiMovesFirst : 1;
     u8 playerMovesFirst : 1;
     u8 isSpeedTie : 1;
-    u8 padding0 : 2;
+    u8 anyPlayerMovesFirst : 1;
+    u8 padding0 : 1;
 
 
     u8 defenderHasMagicBounce : 1;
@@ -141,6 +142,7 @@ struct PACKED AIContext {
     u8 padding2 : 1;
 
     u32 maxDamageReceived;
+    u32 setupMaxDamageReceived;
 
     u8 playerCanOneShotMonWithMove[4];
     u8 playerCanOneShotMonWithAnyMove : 1;
