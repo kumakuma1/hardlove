@@ -10527,10 +10527,14 @@
         "Level": 51,
         "Move": "MOVE_HYDRO_PUMP"
       },
-      {
-        "Level": 55,
-        "Move": "MOVE_GUNK_SHOT"
-      }
+        {
+            "Level": 55,
+            "Move": "MOVE_GUNK_SHOT"
+        },
+        {
+            "Level": 61,
+            "Move": "MOVE_REFLECT_TYPE"
+        }
     ],
     "MachineMoves": [
       "MOVE_ACID_SPRAY",
@@ -14124,6 +14128,10 @@
             "Level": 60,
             "Move": "MOVE_SLUDGE_BOMB"
         },
+        {
+            "Level": 61,
+            "Move": "MOVE_REFLECT_TYPE"
+        }
         {
             "Level": 82,
             "Move": "MOVE_PERISH_SONG"
@@ -21777,6 +21785,10 @@
             "Level": 55,
             "Move": "MOVE_HYDRO_PUMP"
         },
+        {
+            "Level": 61,
+            "Move": "MOVE_REFLECT_TYPE"
+        }
         {
             "Level": 66,
             "Move": "MOVE_SPIKES"
