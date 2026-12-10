@@ -21,34 +21,19 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
 #ifdef CUSTOM_TRADES
     if (tradeno == NPC_TRADE_DORIS_DODRIO) {
         trade_dat->give_species = SPECIES_CLODSIRE;
-        ability = ABILITY_UNAWARE;
-        if (gf_rand() % 2 == 0) {
-            ability = ABILITY_POISON_POINT;
-        }
         trade_dat->heldItem = getRandomBerry();
         trade_dat->gender = POKEMON_GENDER_FEMALE;
-        // random ability
     } else if (tradeno == NPC_TRADE_MUSCLE_MACHOP) {
         nature = gf_rand() % 3;
         if (nature == 0) {
             trade_dat->give_species = SPECIES_INFERNAPE;
-            ability = ABILITY_BLAZE;
-            if (gf_rand() % 2 == 0) {
-                ability = ABILITY_VITAL_SPIRIT;
-            }
         } else if (nature == 1) {
             trade_dat->give_species = SPECIES_HERACROSS;
         } else {
             trade_dat->give_species = SPECIES_ARCANINE;
-            ability = ABILITY_INTIMIDATE;
-            if (gf_rand() % 2 == 0) {
-                ability = ABILITY_ROCK_HEAD;
-            }
         }
 
         trade_dat->heldItem = getRandomBerry();
-
-        // random ability
 
         trade_dat->gender = POKEMON_GENDER_FEMALE;
         level = 36;
@@ -83,10 +68,6 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
     {
         trade_dat->heldItem = getRandomBerry();
         trade_dat->give_species = SPECIES_SLOWKING;
-        ability = ABILITY_CURIOUS_MEDICINE;
-        if (gf_rand() % 2 == 0) {
-            ability = ABILITY_REGENERATOR;
-        }
     }
 #endif
     randomIV(trade_dat);
@@ -133,7 +114,11 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
     MonSetTrainerMemo(mon, NULL, met_level_strat, mapsec, heapId);
 
     if (ability != -1) {
-        SetMonData(mon, MON_DATA_ABILITY, &ability);
+        u32 pid = GetMonData(mon, MON_DATA_PERSONALITY, NULL);
+        u32 ability1 = PokeFormNoPersonalParaGet(trade_dat->give_species, GetMonData(mon, MON_DATA_FORM, NULL), PERSONAL_ABILITY_1);
+        if ((ability == (int)ability1) == ((pid & 1) != 0)) {
+            SET_MON_SWAP_ABILITY_SLOT_BIT(mon)
+        }
     }
 
     RecalcPartyPokemonStats(mon); // CalcMonLevelAndStats(mon);
