@@ -310,7 +310,12 @@ int LONG_CALL BattleAI_PostKOSwitchIn_Internal(struct BattleSystem *bsys, int at
                         switchInScore[i] += 2;
                     }
                     if (partyMon.species == SPECIES_ZOROARK) {
-                        switchInScore[i] += (BattleRand(bsys) % 3);
+                        u32 roll = BattleRand(bsys) % 4;
+                        if (roll == 2) { // 25%
+                            switchInScore[i] += 1;
+                        } else if (roll == 3) { // 25%
+                            switchInScore[i] += 2;
+                        }
                     }
                 }
             }

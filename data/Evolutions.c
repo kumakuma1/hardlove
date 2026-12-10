@@ -706,7 +706,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_PARAS] = {
         .entries = {
-            { EVO_LEVEL, 22, SPECIES_PARASECT },
+            { EVO_LEVEL, 20, SPECIES_PARASECT },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -13261,7 +13261,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_CHEWTLE] = {
         .entries = {
-            { EVO_LEVEL, 22, SPECIES_DREDNAW },
+            { EVO_LEVEL, 26, SPECIES_DREDNAW },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

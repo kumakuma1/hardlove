@@ -285,6 +285,15 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
 
 #ifdef IMPLEMENT_LEVEL_CAP
         switch (bp->trainer_id[1]) {
+        case 178: // School Kid jack in Park
+        case 181: // Pokefan William in Park
+        {
+            u16 levelcap = GetScriptVar(LEVEL_CAP_VARIABLE);
+            if (levelcap < 35) {
+                break;
+            }
+        }
+            FALLTHROUGH;
         case 38: // Trainer Colette Route 15 -> Vermillion
         case 118: // Ace Trainer Irene Route 34
         case 120: // Ace Trainer Kate Route 34

@@ -5718,10 +5718,6 @@
             "Move": "MOVE_MEGA_DRAIN"
         },
         {
-            "Level": 21,
-            "Move": "MOVE_SPORE"
-        },
-        {
             "Level": 24,
             "Move": "MOVE_GIGA_DRAIN"
         },
@@ -5868,12 +5864,12 @@
             "Move": "MOVE_MEGA_DRAIN"
         },
         {
-            "Level": 21,
-            "Move": "MOVE_SPORE"
-        },
-        {
             "Level": 25,
             "Move": "MOVE_GIGA_DRAIN"
+        },
+        {
+            "Level": 26,
+            "Move": "MOVE_SPORE"
         },
         {
             "Level": 29,
@@ -35029,10 +35025,6 @@
         "Move": "MOVE_ANCIENT_POWER"
       },
       {
-        "Level": 25,
-        "Move": "MOVE_FLAME_BURST"
-      },
-      {
         "Level": 29,
         "Move": "MOVE_ROCK_SLIDE"
       },
@@ -35131,94 +35123,94 @@
   },
   "SPECIES_MAGCARGO": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_OVERHEAT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_EARTH_POWER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_YAWN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SMOG"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ROCK_THROW"
-      },
-      {
-        "Level": 6,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 8,
-        "Move": "MOVE_ROCK_THROW"
-      },
-      {
-        "Level": 15,
-        "Move": "MOVE_INCINERATE"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_CLEAR_SMOG"
-      },
-      {
-        "Level": 22,
-        "Move": "MOVE_ANCIENT_POWER"
-      },
-      {
-        "Level": 25,
-        "Move": "MOVE_FLAME_BURST"
-      },
-      {
-        "Level": 26,
-        "Move": "MOVE_RECOVER"
-      },
-      {
-        "Level": 29,
-        "Move": "MOVE_WILL_O_WISP"
-      },
-      {
-        "Level": 30,
-        "Move": "MOVE_LAVA_PLUME"
-      },
-      {
-        "Level": 40,
-        "Move": "MOVE_FLAMETHROWER"
-      },
-      {
-        "Level": 42,
-        "Move": "MOVE_POWER_SHIFT"
-      },
-      {
-        "Level": 42,
-        "Move": "MOVE_STONE_EDGE"
-      },
-      {
-        "Level": 46,
-        "Move": "MOVE_POWER_GEM"
-      },
-      {
-        "Level": 55,
-        "Move": "MOVE_EXPLOSION"
-      },
-      {
-        "Level": 60,
-        "Move": "MOVE_EARTH_POWER"
-      },
-      {
-        "Level": 64,
-        "Move": "MOVE_GUARD_SWAP"
-      }
+        {
+            "Level": 1,
+            "Move": "MOVE_OVERHEAT"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_EARTH_POWER"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_YAWN"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_SMOG"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_EMBER"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_ROCK_THROW"
+        },
+        {
+            "Level": 6,
+            "Move": "MOVE_EMBER"
+        },
+        {
+            "Level": 8,
+            "Move": "MOVE_ROCK_THROW"
+        },
+        {
+            "Level": 15,
+            "Move": "MOVE_INCINERATE"
+        },
+        {
+            "Level": 20,
+            "Move": "MOVE_CLEAR_SMOG"
+        },
+        {
+            "Level": 22,
+            "Move": "MOVE_ANCIENT_POWER"
+        },
+        {
+            "Level": 26,
+            "Move": "MOVE_FLAME_BURST"
+        },
+        {
+            "Level": 29,
+            "Move": "MOVE_WILL_O_WISP"
+        },
+        {
+            "Level": 30,
+            "Move": "MOVE_LAVA_PLUME"
+        },
+        {
+            "Level": 31,
+            "Move": "MOVE_RECOVER"
+        },
+        {
+            "Level": 40,
+            "Move": "MOVE_FLAMETHROWER"
+        },
+        {
+            "Level": 42,
+            "Move": "MOVE_POWER_SHIFT"
+        },
+        {
+            "Level": 42,
+            "Move": "MOVE_STONE_EDGE"
+        },
+        {
+            "Level": 46,
+            "Move": "MOVE_POWER_GEM"
+        },
+        {
+            "Level": 55,
+            "Move": "MOVE_EXPLOSION"
+        },
+        {
+            "Level": 60,
+            "Move": "MOVE_EARTH_POWER"
+        },
+        {
+            "Level": 64,
+            "Move": "MOVE_GUARD_SWAP"
+        }
     ],
     "MachineMoves": [
       "MOVE_AMNESIA",
@@ -102970,114 +102962,118 @@
   },
   "SPECIES_GRENINJA": {
     "LevelMoves": [
-      {
-        "Level": 0,
-        "Move": "MOVE_WATER_SHURIKEN"
-      },
-      {
-        "Level": 0,
-        "Move": "MOVE_NIGHT_SLASH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_RETALIATE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SMACK_DOWN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MUD_SHOT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MAT_BLOCK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ICE_BEAM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_GRASS_KNOT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SPIKES"
-      },
-      {
-        "Level": 5,
-        "Move": "MOVE_WATER_GUN"
-      },
-      {
-        "Level": 7,
-        "Move": "MOVE_GROWL"
-      },
-      {
-        "Level": 10,
-        "Move": "MOVE_SHADOW_SNEAK"
-      },
-      {
-        "Level": 10,
-        "Move": "MOVE_QUICK_ATTACK"
-      },
-      {
-        "Level": 14,
-        "Move": "MOVE_WATER_PULSE"
-      },
-      {
-        "Level": 16,
-        "Move": "MOVE_BOUNCE"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_THIEF"
-      },
-      {
-        "Level": 22,
-        "Move": "MOVE_ACROBATICS"
-      },
-      {
-        "Level": 25,
-        "Move": "MOVE_LOW_KICK"
-      },
-      {
-        "Level": 30,
-        "Move": "MOVE_WATERFALL"
-      },
-      {
-        "Level": 35,
-        "Move": "MOVE_FLING"
-      },
-      {
-        "Level": 37,
-        "Move": "MOVE_SCALD"
-      },
-      {
-        "Level": 40,
-        "Move": "MOVE_DARK_PULSE"
-      },
-      {
-        "Level": 43,
-        "Move": "MOVE_EXTRASENSORY"
-      },
-      {
-        "Level": 47,
-        "Move": "MOVE_SLUDGE_WAVE"
-      },
-      {
-        "Level": 51,
-        "Move": "MOVE_GUNK_SHOT"
-      },
-      {
-        "Level": 55,
-        "Move": "MOVE_HYDRO_PUMP"
-      },
-      {
-        "Level": 65,
-        "Move": "MOVE_HYDRO_CANNON"
-      }
+        {
+            "Level": 0,
+            "Move": "MOVE_WATER_SHURIKEN"
+        },
+        {
+            "Level": 0,
+            "Move": "MOVE_NIGHT_SLASH"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_RETALIATE"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_SMACK_DOWN"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_MUD_SHOT"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_MAT_BLOCK"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_EXTRASENSORY"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_GRASS_KNOT"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_SPIKES"
+        },
+        {
+            "Level": 5,
+            "Move": "MOVE_WATER_GUN"
+        },
+        {
+            "Level": 7,
+            "Move": "MOVE_GROWL"
+        },
+        {
+            "Level": 10,
+            "Move": "MOVE_SHADOW_SNEAK"
+        },
+        {
+            "Level": 10,
+            "Move": "MOVE_QUICK_ATTACK"
+        },
+        {
+            "Level": 14,
+            "Move": "MOVE_WATER_PULSE"
+        },
+        {
+            "Level": 16,
+            "Move": "MOVE_BOUNCE"
+        },
+        {
+            "Level": 20,
+            "Move": "MOVE_THIEF"
+        },
+        {
+            "Level": 22,
+            "Move": "MOVE_ACROBATICS"
+        },
+        {
+            "Level": 25,
+            "Move": "MOVE_LOW_KICK"
+        },
+        {
+            "Level": 30,
+            "Move": "MOVE_WATERFALL"
+        },
+        {
+            "Level": 37,
+            "Move": "MOVE_FLING"
+        },
+        {
+            "Level": 38,
+            "Move": "MOVE_SCALD"
+        },
+        {
+            "Level": 40,
+            "Move": "MOVE_DARK_PULSE"
+        },
+        {
+            "Level": 43,
+            "Move": "MOVE_ICE_BEAM"
+        },
+        {
+            "Level": 48,
+            "Move": "MOVE_SLUDGE_WAVE"
+        },
+        {
+            "Level": 51,
+            "Move": "MOVE_GUNK_SHOT"
+        },
+        {
+            "Level": 55,
+            "Move": "MOVE_HYDRO_PUMP"
+        },
+        {
+            "Level": 65,
+            "Move": "MOVE_HYDRO_CANNON"
+        },
+        {
+            "Level": 72,
+            "Move": "MOVE_LIQUIDATION"
+        }
     ],
     "MachineMoves": [
       "MOVE_ACROBATICS",
@@ -129581,7 +129577,7 @@
             "Move": "MOVE_ICE_FANG"
         },
         {
-            "Level": 21,
+            "Level": 20,
             "Move": "MOVE_HEADBUTT"
         },
         {

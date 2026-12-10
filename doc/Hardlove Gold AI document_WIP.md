@@ -73,13 +73,13 @@ i.e. with a +4 Switch-In Score, the AI has a 60% chance to switch.
 **If Perish Song is not active**, the AI only considers a switch with a Switch-In Score of +5 or higher. The rate to switch depends on the highest damage the Switch-In would receive:
 
 ```
-MAX(0, 15% - damageInPercent)
+MAX(0, 20% - damageInPercent)
 ```
 
 | Switch-In Score | Switch chance |
 |---|---|
 | +4 or lower | 0% |
-| +5 or higher | 0-15% (15% if the Switch-In takes no damage, 0% at 15% damage or more) |
+| +5 or higher | 0-20% (20% if the Switch-In takes no damage, 0% at 20% damage or more) |
 
 If the AI has a pivot move it can use, it will use the pivot move instead of hard switching, unless it would be KO'd before it moves.
 
@@ -88,19 +88,19 @@ If the AI has a pivot move it can use, it will use the pivot move instead of har
 - Player has Donphan with Earthquake, Ice Shard
 - Enemy has a Mon on the field that considers switching (list above: > 67% HP, outdamaged, etc)
 - Enemy has Tropius in the back with a +5 score (Faster than Donphan, 0HKO)
-- Donphan's Ice Shard deals more than 15% to Tropius -> AI never switches
+- Donphan's Ice Shard deals more than 20% to Tropius -> AI never switches
 
 #### Example 2
 
 - Same as above, but Donphan has Earthquake, Pound
 - Pound deals 14% to Tropius
-- Tropius has 1% (15%-14%) chance to switch in
+- Tropius has 6% (20%-14%) chance to switch in
 
 #### Example 3
 
 - Same as above, but Donphan has Choice Band and is already locked into Earthquake
 - AI knows Earthquake and Ice Shard (can't be clicked) deal both 0% damage in that case. 
-- Tropius has 15% (15%-0%) chance to switch in
+- Tropius has 20% (20%-0%) chance to switch in
 
 ### Switch-In Score
 
@@ -125,7 +125,7 @@ After a KO only, once:
 
 - Wobbuffet / Wynaut that is not OHKO'd: **+2**
 - Ditto that is faster: **+2**
-- Zoroark(-H) that is faster: **+0,+1,+2** (random)
+- Zoroark(-H) that is faster: **+0** (50%), **+1** (25%), **+2** (25%)
 
 Mons that are KO'd on the switch, or slower and 2HKO'd, are effectively never picked for a hard switch.
 

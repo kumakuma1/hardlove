@@ -256,13 +256,13 @@ u8 LONG_CALL ChooseMove(struct BattleSystem *bsys, int target, s16 moveScores[4]
 int getVarianceFromDamage(struct AIContext *ai)
 {
     if (ai->highestDamageHitPrct <= 0) {
-        return 15;
+        return 20;
     }
-    if (ai->highestDamageHitPrct >= 15) {
+    if (ai->highestDamageHitPrct >= 20) {
         return 0;
     }
 
-    return 15 - ai->highestDamageHitPrct;
+    return 20 - ai->highestDamageHitPrct;
 }
 
 BOOL LONG_CALL CalculateSwitch(struct BattleSystem *bsys, u32 attacker, u32 defender, struct AIContext *ai)
