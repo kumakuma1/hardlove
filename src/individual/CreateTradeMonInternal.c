@@ -27,10 +27,13 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
         nature = gf_rand() % 3;
         if (nature == 0) {
             trade_dat->give_species = SPECIES_INFERNAPE;
+            ability = ABILITY_BLAZE;
         } else if (nature == 1) {
             trade_dat->give_species = SPECIES_HERACROSS;
+            ability = ABILITY_GUTS;
         } else {
             trade_dat->give_species = SPECIES_ARCANINE;
+            ability = ABILITY_ROCK_HEAD;
         }
 
         trade_dat->heldItem = getRandomBerry();

@@ -89,6 +89,17 @@ void LONG_CALL drawRandomRoamer()
     int array[] = { SPECIES_IRON_BOULDER, SPECIES_IRON_CROWN, SPECIES_IRON_HANDS, SPECIES_IRON_BUNDLE, SPECIES_IRON_LEAVES, SPECIES_FLUTTER_MANE, SPECIES_GREAT_TUSK, SPECIES_RAGING_BOLT };
     arrayShuffle(array, 8);
 
+    // Turtwig players always get Flutter Mane
+    if (GetScriptVar(0x4030) == SPECIES_TURTWIG) {
+        for (int i = 0; i < 8; i++) {
+            if (array[i] == SPECIES_FLUTTER_MANE) {
+                array[i] = array[3];
+                array[3] = SPECIES_FLUTTER_MANE;
+                break;
+            }
+        }
+    }
+
     for (unsigned int i = 0; i < 4; i++) {
         SetScriptVar(0x40BB + i, array[i]); // 0x40BB, 0x40BC, 0x40BD, 0x40BE
     }
