@@ -704,7 +704,7 @@ int LONG_CALL DamagingMoveScoring(struct BattleSystem *bsys, u32 attacker, int i
     case MOVE_U_TURN:
     case MOVE_FLIP_TURN:
     case MOVE_VOLT_SWITCH:
-        if (ai->effectivenessOnPlayer[i] > TYPE_MUL_NO_EFFECT) {
+        if (ai->effectivenessOnPlayer[i] > TYPE_MUL_NO_EFFECT && !ai->attackerMon.noGoodPivotTarget) {
             if (!isMoveHighestDamage && ai->livingMembersAttacker > (1+ai->isDoubleBattle)) {
                 moveScore += 6;
             }
@@ -1353,7 +1353,7 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
             break;
         }
 
-        if (ai->effectivenessOnPlayer[i] > TYPE_MUL_NO_EFFECT) {
+        if (ai->effectivenessOnPlayer[i] > TYPE_MUL_NO_EFFECT && !ai->attackerMon.noGoodPivotTarget) {
             if (ai->livingMembersAttacker > (1 + ai->isDoubleBattle)) {
                 moveScore += 6;
             }

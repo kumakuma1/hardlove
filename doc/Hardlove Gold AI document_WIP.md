@@ -55,8 +55,8 @@ The AI in this game usually does not hard switch in battle, but it is possible i
 - AI has fast OHKO
 - AI has slow OHKO and Player does not have OHKO
 - AI has at least one boosted stat or is behind a Substitute
-- AI has no pivot move (U-Turn, Volt Switch, Flip Turn, Parting Shot) and is below 67% HP
-- AI has no pivot move and deals more damage than it receives (in % of current HP, both with the highest roll)
+- AI has no usable pivot move (U-Turn, Volt Switch, Flip Turn, Parting Shot) and is below 67% HP
+- AI has no usable pivot move and deals more damage than it receives (in % of current HP, both with the highest roll)
 
 ### Switch chance
 
@@ -82,6 +82,8 @@ MAX(0, 20% - damageInPercent)
 | +5 or higher | 0-20% (20% if the Switch-In takes no damage, 0% at 20% damage or more) |
 
 If the AI has a pivot move it can use, it will use the pivot move instead of hard switching, unless it would be KO'd before it moves.
+
+A pivot move only counts as usable if the best Switch-In Score is at least **+4** (**+7** in Double Battles), see [Damaging switching moves](#damaging-switching-moves).
 
 #### Example 1
 
@@ -227,6 +229,7 @@ Acid Spray:
 
 U-Turn, Flip Turn, Volt Switch:
 
+- Only used as a pivot if the best Switch-In Score in the back is at least **+4** (**+7** in Double Battles). Otherwise the AI calculates the move as dealing 0 damage and it gets none of the bonuses below.
 - If this is not the highest damaging move and the AI has another mon to switch to, it gets **+6**, unless there is an immunity (i.e. Ground).
   - If the AI wants to switch out (see [Switch AI](#switch-ai)): additional **+3**
   - If the AI has Regenerator and is below 67% HP: additional **+1**
@@ -700,6 +703,7 @@ These "setup" moves are a little unique and do not have the checks that normal s
 
 ### Parting Shot
 
+- Same Switch-In requirement as [Damaging switching moves](#damaging-switching-moves): without a mon in the back that scores at least **+4** (**+7** in Double Battles), it gets none of the bonuses below.
 - If the AI has another mon to switch to: **+6**
   - If the AI wants to switch out (see [Switch AI](#switch-ai)): additional **+3**
   - If the AI has Regenerator and is below 67% HP: additional **+1**

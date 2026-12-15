@@ -60,6 +60,7 @@ struct PACKED AI_sDamageCalc {
     u8 attackerHasMoveFailureLastTurn : 1;
     u8 canBelch : 1;
     u8 isSwitching : 1;
+    u8 noGoodPivotTarget : 1;
     u8 isGrounded : 1;
     u8 firstTurnOut : 1;
     u8 abilityActivated : 1;

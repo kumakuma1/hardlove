@@ -101,6 +101,10 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
         ai->highestPostKoScoreFromParty = score;
         ai->highestDamageHitPrct = highestDamageHitPrct;
     }
+
+    // pivot moves only make sense if a party mon is a good switch-in: +4 in singles, +7 in doubles
+    u8 pivotThreshold = ai->isDoubleBattle ? 107 : 104;
+    ai->attackerMon.noGoodPivotTarget = (ai->highestPostKoScoreFromParty < pivotThreshold);
 #ifdef DEBUG_AI_SCORING
     debug_printf("PostKo: position %d with score %d and highest damage hit percent %d\n", ai->postKoScoringPosition, ai->highestPostKoScoreFromParty, ai->highestDamageHitPrct);
 #endif // DEBUG_AI_SCORING
@@ -342,7 +346,7 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
                 ai->attackerHasValidDamagingMove = TRUE;
             }
         }
-        if (IsMoveValidSwitchingMove(attackerMoveno) && ai->effectivenessOnPlayer[j] > TYPE_MUL_NO_EFFECT) {
+        if (IsMoveValidSwitchingMove(attackerMoveno) && ai->effectivenessOnPlayer[j] > TYPE_MUL_NO_EFFECT && !ai->attackerMon.noGoodPivotTarget) {
             ai->attackerHasValidSwitchingMove = TRUE;
         }
     }
