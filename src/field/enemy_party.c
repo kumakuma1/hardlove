@@ -285,16 +285,30 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
 
 #ifdef IMPLEMENT_LEVEL_CAP
         switch (bp->trainer_id[1]) {
+        case 82: // Bird keeper Toby R38
+        case 397: // school kid chad R38
+        case 398: // beauty valerie R38
+        case 400: // Lass Dana R38
+        case 410: // Sailor Harry R38
+        {
+                u16 levelcap = GetScriptVar(LEVEL_CAP_VARIABLE);
+                if (levelcap < 47) {
+                    break;
+                }
+        }
+            FALLTHROUGH;
         case 178: // School Kid jack in Park
         case 181: // Pokefan William in Park
         {
-            u16 levelcap = GetScriptVar(LEVEL_CAP_VARIABLE);
-            if (levelcap < 35) {
-                break;
+            if (bp->trainer_id[1] == 178 || bp->trainer_id[1] == 181) {
+                u16 levelcap = GetScriptVar(LEVEL_CAP_VARIABLE);
+                if (levelcap < 35) {
+                    break;
+                }
             }
         }
             FALLTHROUGH;
-        case 38: // Trainer Colette Route 15 -> Vermillion
+        case 38:  // Trainer Colette Route 15 -> Vermillion
         case 118: // Ace Trainer Irene Route 34
         case 120: // Ace Trainer Kate Route 34
         case 417: // Ace Trainer Jenn Route 34
