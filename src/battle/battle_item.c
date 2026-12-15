@@ -191,6 +191,14 @@ static BOOL IsBerryRipened(struct BattleStruct *ctx, int battlerId, u16 item)
     return IS_ITEM_BERRY(item) && GetBattlerAbility(ctx, battlerId) == ABILITY_RIPEN;
 }
 
+//confuson berries
+s8 GetBattlerFlavorPreference(void *bw, struct BattleStruct *ctx, int battlerId, int flavor)
+{
+    struct PartyPokemon *pp = BattleWorkPokemonParamGet(bw, battlerId, ctx->sel_mons_no[battlerId]);
+    u32 nature = GetBoxMonNatureCountMints(&pp->box);
+    return GetFlavorPreferenceFromPID(nature, flavor);
+}
+
 BOOL LONG_CALL GetHeldItemUseSubscript(void *bw, struct BattleStruct *ctx, int battlerId, int *seq_no, u32 filter)
 {
     BOOL ret = FALSE;
@@ -259,7 +267,7 @@ BOOL LONG_CALL GetHeldItemUseSubscript(void *bw, struct BattleStruct *ctx, int b
             if (hpLowerThan50) {
                 ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battlerId].maxhp, boost);
                 ctx->msg_work = 0;
-                if (GetFlavorPreferenceFromPID(ctx->battlemon[battlerId].personal_rnd, FLAVOR_SPICY) == -1) {
+                if (GetBattlerFlavorPreference(bw, ctx, battlerId, FLAVOR_SPICY) == -1) {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
                 } else {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -271,7 +279,7 @@ BOOL LONG_CALL GetHeldItemUseSubscript(void *bw, struct BattleStruct *ctx, int b
             if (hpLowerThan50) {
                 ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battlerId].maxhp, boost);
                 ctx->msg_work = 1;
-                if (GetFlavorPreferenceFromPID(ctx->battlemon[battlerId].personal_rnd, FLAVOR_DRY) == -1) {
+                if (GetBattlerFlavorPreference(bw, ctx, battlerId, FLAVOR_DRY) == -1) {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
                 } else {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -283,7 +291,7 @@ BOOL LONG_CALL GetHeldItemUseSubscript(void *bw, struct BattleStruct *ctx, int b
             if (hpLowerThan50) {
                 ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battlerId].maxhp, boost);
                 ctx->msg_work = 2;
-                if (GetFlavorPreferenceFromPID(ctx->battlemon[battlerId].personal_rnd, FLAVOR_SWEET) == -1) {
+                if (GetBattlerFlavorPreference(bw, ctx, battlerId, FLAVOR_SWEET) == -1) {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
                 } else {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -295,7 +303,7 @@ BOOL LONG_CALL GetHeldItemUseSubscript(void *bw, struct BattleStruct *ctx, int b
             if (hpLowerThan50) {
                 ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battlerId].maxhp, boost);
                 ctx->msg_work = 3;
-                if (GetFlavorPreferenceFromPID(ctx->battlemon[battlerId].personal_rnd, FLAVOR_BITTER) == -1) {
+                if (GetBattlerFlavorPreference(bw, ctx, battlerId, FLAVOR_BITTER) == -1) {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
                 } else {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -307,7 +315,7 @@ BOOL LONG_CALL GetHeldItemUseSubscript(void *bw, struct BattleStruct *ctx, int b
             if (hpLowerThan50) {
                 ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battlerId].maxhp, boost);
                 ctx->msg_work = 4;
-                if (GetFlavorPreferenceFromPID(ctx->battlemon[battlerId].personal_rnd, FLAVOR_SOUR) == -1) {
+                if (GetBattlerFlavorPreference(bw, ctx, battlerId, FLAVOR_SOUR) == -1) {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
                 } else {
                     script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -582,7 +590,7 @@ void GetFlingOrPluckItemEffect(struct BattleSystem *bsys, struct BattleStruct *s
     case STEAL_EFFECT_RESTORE_SPICY: // Figy Berry
         sp->flingData = BattleDamageDivide(sp->battlemon[target].maxhp, mod);
         sp->msg_work = FLAVOR_SPICY;
-        if (GetFlavorPreferenceFromPID(sp->battlemon[target].personal_rnd, FLAVOR_SPICY) == -1) {
+        if (GetBattlerFlavorPreference(bsys, sp, target, FLAVOR_SPICY) == -1) {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -591,7 +599,7 @@ void GetFlingOrPluckItemEffect(struct BattleSystem *bsys, struct BattleStruct *s
     case STEAL_EFFECT_RESTORE_DRY: // Wiki Berry
         sp->flingData = BattleDamageDivide(sp->battlemon[target].maxhp, mod);
         sp->msg_work = FLAVOR_DRY;
-        if (GetFlavorPreferenceFromPID(sp->battlemon[target].personal_rnd, FLAVOR_DRY) == -1) {
+        if (GetBattlerFlavorPreference(bsys, sp, target, FLAVOR_DRY) == -1) {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -600,7 +608,7 @@ void GetFlingOrPluckItemEffect(struct BattleSystem *bsys, struct BattleStruct *s
     case STEAL_EFFECT_RESTORE_SWEET: // Mago Berry
         sp->flingData = BattleDamageDivide(sp->battlemon[target].maxhp, mod);
         sp->msg_work = FLAVOR_SWEET;
-        if (GetFlavorPreferenceFromPID(sp->battlemon[target].personal_rnd, FLAVOR_SWEET) == -1) {
+        if (GetBattlerFlavorPreference(bsys, sp, target, FLAVOR_SWEET) == -1) {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -609,7 +617,7 @@ void GetFlingOrPluckItemEffect(struct BattleSystem *bsys, struct BattleStruct *s
     case STEAL_EFFECT_RESTORE_BITTER: // Aguav Berry
         sp->flingData = BattleDamageDivide(sp->battlemon[target].maxhp, mod);
         sp->msg_work = FLAVOR_BITTER;
-        if (GetFlavorPreferenceFromPID(sp->battlemon[target].personal_rnd, FLAVOR_BITTER) == -1) {
+        if (GetBattlerFlavorPreference(bsys, sp, target, FLAVOR_BITTER) == -1) {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
@@ -618,7 +626,7 @@ void GetFlingOrPluckItemEffect(struct BattleSystem *bsys, struct BattleStruct *s
     case STEAL_EFFECT_RESTORE_SOUR: // Iapapa Berry
         sp->flingData = BattleDamageDivide(sp->battlemon[target].maxhp, mod);
         sp->msg_work = FLAVOR_SOUR;
-        if (GetFlavorPreferenceFromPID(sp->battlemon[target].personal_rnd, FLAVOR_SOUR) == -1) {
+        if (GetBattlerFlavorPreference(bsys, sp, target, FLAVOR_SOUR) == -1) {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             sp->flingScript = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;

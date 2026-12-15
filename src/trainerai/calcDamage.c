@@ -418,8 +418,17 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
         }
     }
 
+    // handle Mud Sport
+    if ((movetype == TYPE_ELECTRIC) && (sp->field_condition2 & FIELD_CONDITION_2_MUD_SPORT)) {
+        basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__0_33);
+    }
+
+    // handle Water Sport
+    if ((movetype == TYPE_FIRE) && (sp->field_condition2 & FIELD_CONDITION_2_WATER_SPORT)) {
+        basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__0_33);
+    }
+
     // All other abilities:
-    /* Not considered in AI:  Mud Sport, Water Sport  */
     BOOL fieldHasFairyAura = CheckSideAbility(bw, sp, CHECK_ABILITY_ALL_HP, 0, ABILITY_FAIRY_AURA);
     BOOL fieldHasDarkAura = CheckSideAbility(bw, sp, CHECK_ABILITY_ALL_HP, 0, ABILITY_DARK_AURA);
     BOOL fieldHasAuraBreak = CheckSideAbility(bw, sp, CHECK_ABILITY_ALL_HP, 0, ABILITY_AURA_BREAK);
@@ -1690,7 +1699,7 @@ int LONG_CALL BattleAI_CalcDamageInternal(void *bw, struct BattleStruct *sp, int
 
     if (moveEffectiveness == TYPE_MUL_TRIPLE_NOT_EFFECTIVE || moveEffectiveness == TYPE_MUL_DOUBLE_NOT_EFFECTIVE || moveEffectiveness == TYPE_MUL_NOT_EFFECTIVE) {
         if (attacker->ability == ABILITY_TINTED_LENS) {
-            finalModifier = QMul_RoundUp(finalModifier, UQ412__1_25);
+            finalModifier = QMul_RoundUp(finalModifier, UQ412__2_0);
         }
     }
 

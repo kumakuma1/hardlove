@@ -736,3 +736,5 @@ arm9 PhoneCallPersistentState_MomGiftQueue_IsFull 0202F240 2
 arm9 ShouldUseAlternateLakeOfRage 0203B114 2
 #remove random calls
 0002 ov02_02251FDC 02251FDC 1
+
+arm9 GetBoxMonNatureCountMints 0206FE04 1
