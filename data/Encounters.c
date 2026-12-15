@@ -626,7 +626,7 @@ const EncounterData __data[] =
                 MON_WITH_FORM(SPECIES_ZIGZAGOON, 1),
                 SPECIES_LILLIPUP,
                 SPECIES_TEDDIURSA,
-                SPECIES_MASCHIFF
+                SPECIES_MASCHIFF,
                 SPECIES_HOUNDOUR,
                 SPECIES_STUNKY,
                 SPECIES_MURKROW,
