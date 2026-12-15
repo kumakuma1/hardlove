@@ -9751,7 +9751,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_KLINK] = {
         .entries = {
-            { EVO_LEVEL, 38, SPECIES_KLANG },
+            { EVO_LEVEL, 26, SPECIES_KLANG },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9766,7 +9766,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_KLANG] = {
         .entries = {
-            { EVO_LEVEL, 49, SPECIES_KLINKLANG },
+            { EVO_LEVEL, 37, SPECIES_KLINKLANG },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -13486,8 +13486,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_TOXEL] = {
         .entries = {
-            { EVO_LEVEL_NATURE_AMPED, 30, SPECIES_TOXTRICITY },
-            { EVO_LEVEL_NATURE_LOW_KEY, 30, MON_WITH_FORM(SPECIES_TOXTRICITY, 1) },
+            { EVO_LEVEL_PID_LO, 30, SPECIES_TOXTRICITY },
+            { EVO_LEVEL_PID_HI, 30, MON_WITH_FORM(SPECIES_TOXTRICITY, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -14836,7 +14836,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_TADBULB] = {
         .entries = {
-            { EVO_STONE, ITEM_THUNDER_STONE, SPECIES_BELLIBOLT },
+            { EVO_LEVEL, 26, SPECIES_BELLIBOLT },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -15946,7 +15946,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_POLTCHAGEIST] = {
         .entries = {
-            { EVO_STONE, ITEM_CRACKED_POT, SPECIES_SINISTCHA },
+            { EVO_LEVEL, 36, SPECIES_SINISTCHA },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -17611,7 +17611,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_YAMASK_GALARIAN] = {
         .entries = {
-            { EVO_HURT_IN_BATTLE_AMOUNT, 49, SPECIES_RUNERIGUS },
+            { EVO_LEVEL, 36, SPECIES_RUNERIGUS },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

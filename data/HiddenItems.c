@@ -97,7 +97,7 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_STARDUST, 1, 0, 0, 173 }, // Whirl Islands
     { ITEM_ICE_GEM, 1, 0, 0, 73 }, // Whirl Islands
     { ITEM_DRAGON_GEM, 1, 0, 0, 74 }, // Whirl Islands
-    { ITEM_FAIRY_GEM, 1, 0, 0, 191 }, // Whirl Islands
+    { ITEM_FAIRY_GEM, 1, 0, 0, 191 }, // Whirl Islands moved away
     { ITEM_HEART_SCALE, 1, 0, 0, 192 }, // Whirl Islands
     { ITEM_HEART_SCALE, 1, 0, 0, 193 }, // Whirl Islands
     { ITEM_HEART_SCALE, 1, 0, 0, 75 }, // Whirl Islands

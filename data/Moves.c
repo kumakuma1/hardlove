@@ -22447,7 +22447,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_RAISE_DEF_HIT,
             .split = SPLIT_PHYSICAL,
-            .power = 90,
+            .power = 70,
             .type = TYPE_PSYCHIC,
             .accuracy = 90,
             .pp = 10,
@@ -24447,7 +24447,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .split = SPLIT_SPECIAL,
             .power = 80,
             .type = TYPE_GRASS,
-            .accuracy = 90,
+            .accuracy = 100,
             .pp = 15,
             .effectChance = 20,
         },

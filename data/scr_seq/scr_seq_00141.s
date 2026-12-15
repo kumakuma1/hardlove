@@ -668,8 +668,8 @@ scr_seq_0141_066:
 	goto scr_seq_0141_255
 
 scr_seq_0141_067:
-	//burned tower 1F north, 1291 //facade
-	setvar VAR_SPECIAL_x8008, ITEM_TM042
+	//burned tower 1F north, 1291 //weather ball
+	setvar VAR_SPECIAL_x8008, ITEM_TM016
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -825,7 +825,7 @@ scr_seq_0141_094:
 
 scr_seq_0141_095:
 	// Whirls Islands B1F, Southwest, 1164
-	setvar VAR_SPECIAL_x8008, ITEM_GYARADOSITE
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -872,8 +872,8 @@ scr_seq_0141_102:
 	goto scr_seq_0141_255
 
 scr_seq_0141_103:
-	//route 47 central south, 1267
-	setvar VAR_SPECIAL_x8008, ITEM_TM016
+	//route 47 central south, 1267 //facade
+	setvar VAR_SPECIAL_x8008, ITEM_TM042
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 

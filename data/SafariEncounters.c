@@ -328,7 +328,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_MEGANIUM, 50 },
                 { SPECIES_ELECTIVIRE, 50 },
                 { SPECIES_CENTISKORCH, 50 },
-                { SPECIES_MIGHTYENA, 50 },
+                { SPECIES_MABOSSTIFF, 50 },
                 { SPECIES_FLYGON, 50 },
             },
             .speciesDay = {
@@ -340,7 +340,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_MEGANIUM, 50 },
                 { SPECIES_ELECTIVIRE, 50 },
                 { SPECIES_CENTISKORCH, 50 },
-                { SPECIES_MIGHTYENA, 50 },
+                { SPECIES_MABOSSTIFF, 50 },
                 { SPECIES_FLYGON, 50 },
             },
             .speciesNight = {
@@ -352,7 +352,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_MEGANIUM, 50 },
                 { SPECIES_ELECTIVIRE, 50 },
                 { SPECIES_CENTISKORCH, 50 },
-                { SPECIES_MIGHTYENA, 50 },
+                { SPECIES_MABOSSTIFF, 50 },
                 { SPECIES_FLYGON, 50 },
             },
             .bonusSpeciesMorning = {
@@ -638,7 +638,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_XATU, 50 },
                 { SPECIES_LUCARIO, 50 },
                 { SPECIES_KOFFING, 50 },
-                { SPECIES_HAWLUCHA, 50 },
+                { SPECIES_BELLIBOLT, 50 },
                 { SPECIES_TYRANITAR, 50 },
             },
             .speciesDay = {
@@ -650,7 +650,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_XATU, 50 },
                 { SPECIES_LUCARIO, 50 },
                 { SPECIES_KOFFING, 50 },
-                { SPECIES_HAWLUCHA, 50 },
+                { SPECIES_BELLIBOLT, 50 },
                 { SPECIES_TYRANITAR, 50 },
             },
             .speciesNight = {
@@ -662,7 +662,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_XATU, 50 },
                 { SPECIES_LUCARIO, 50 },
                 { SPECIES_KOFFING, 50 },
-                { SPECIES_HAWLUCHA, 50 },
+                { SPECIES_BELLIBOLT, 50 },
                 { SPECIES_TYRANITAR, 50 },
             },
             .bonusSpeciesMorning = {
@@ -2186,7 +2186,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_EMBOAR, 50 },
                 { SPECIES_KANGASKHAN, 50 },
                 { SPECIES_KECLEON, 50 },
-                { SPECIES_GOSSIFLEUR, 50 },
+                { SPECIES_ELDEGOSS, 50 },
                 { SPECIES_TOGEKISS, 50 },
                 { SPECIES_TOGEDEMARU, 50 },
                 { SPECIES_CINDERACE, 50 },
@@ -2198,7 +2198,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_EMBOAR, 50 },
                 { SPECIES_KANGASKHAN, 50 },
                 { SPECIES_KECLEON, 50 },
-                { SPECIES_GOSSIFLEUR, 50 },
+                { SPECIES_ELDEGOSS, 50 },
                 { SPECIES_TOGEKISS, 50 },
                 { SPECIES_TOGEDEMARU, 50 },
                 { SPECIES_CINDERACE, 50 },
@@ -2210,7 +2210,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_EMBOAR, 50 },
                 { SPECIES_KANGASKHAN, 50 },
                 { SPECIES_KECLEON, 50 },
-                { SPECIES_GOSSIFLEUR, 50 },
+                { SPECIES_ELDEGOSS, 50 },
                 { SPECIES_TOGEKISS, 50 },
                 { SPECIES_TOGEDEMARU, 50 },
                 { SPECIES_CINDERACE, 50 },
@@ -2499,7 +2499,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_RILLABOOM, 50 },
                 { SPECIES_HONCHKROW, 50 },
                 { SPECIES_INFERNAPE, 50 },
-                { SPECIES_SABLEYE, 50 },
+                { SPECIES_RUNERIGUS, 50 },
             },
             .speciesDay = {
                 { SPECIES_STARAPTOR, 50 },
@@ -2511,7 +2511,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_RILLABOOM, 50 },
                 { SPECIES_HONCHKROW, 50 },
                 { SPECIES_INFERNAPE, 50 },
-                { SPECIES_SABLEYE, 50 },
+                { SPECIES_RUNERIGUS, 50 },
             },
             .speciesNight = {
                 { SPECIES_STARAPTOR, 50 },
@@ -2523,7 +2523,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_RILLABOOM, 50 },
                 { SPECIES_HONCHKROW, 50 },
                 { SPECIES_INFERNAPE, 50 },
-                { SPECIES_SABLEYE, 50 },
+                { SPECIES_RUNERIGUS, 50 },
             },
             .bonusSpeciesMorning = {
                 { SPECIES_NONE, 0 },
