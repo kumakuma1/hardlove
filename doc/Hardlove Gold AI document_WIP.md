@@ -229,7 +229,7 @@ Acid Spray:
 
 U-Turn, Flip Turn, Volt Switch:
 
-- Only used as a pivot if the best Switch-In Score in the back is at least **+4** (**+7** in Double Battles). Otherwise the AI calculates the move as dealing 0 damage and it gets none of the bonuses below.
+- Only used as a pivot if the best Switch-In Score in the back is at least **+4** (**+7** in Double Battles). Otherwise the AI calculates the move as dealing 0 damage (unless it kills the target) and it gets none of the bonuses below.
 - If this is not the highest damaging move and the AI has another mon to switch to, it gets **+6**, unless there is an immunity (i.e. Ground).
   - If the AI wants to switch out (see [Switch AI](#switch-ai)): additional **+3**
   - If the AI has Regenerator and is below 67% HP: additional **+1**

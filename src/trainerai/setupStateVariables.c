@@ -322,6 +322,14 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
 
             BOOL aiMonCanOneshotPlayer = CanAttackerOneShotDefender(damages.damageRoll, attackerMove.split, attackerMoveno, &ai->attackerMon, &ai->defenderMon);
 
+            // only if kill
+            if (ai->attackerMon.noGoodPivotTarget && IsMoveValidSwitchingMove(attackerMoveno) && !aiMonCanOneshotPlayer) {
+                damages.damageRoll = 0;
+                for (int u = 0; u < 16; u++) {
+                    damages.damageRange[u] = 0;
+                }
+            }
+
             ai->attackerRolledMoveDamages[j] = damages.damageRoll;
             if (aiMonCanOneshotPlayer) {
                 ai->monCanOneShotPlayerWithAnyMove = TRUE;

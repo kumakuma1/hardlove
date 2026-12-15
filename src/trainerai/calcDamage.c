@@ -1315,9 +1315,6 @@ int LONG_CALL BattleAI_CalcDamageInternal(void *bw, struct BattleStruct *sp, int
     if (moveno == MOVE_POLTERGEIST && defender->item == ITEM_NONE) {
         return 0;
     }
-    if (attacker->noGoodPivotTarget && IsMoveValidSwitchingMove(moveno)) {
-        return 0;
-    }
     if (move.effect == MOVE_EFFECT_ONE_HIT_KO && defender->ability == ABILITY_STURDY && !attackerHasMoldBreaker) {
         return 0;
     }
