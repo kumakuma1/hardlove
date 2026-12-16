@@ -4501,7 +4501,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_NOSEPASS] = {
         .entries = {
-            { EVO_MAGNETIC_FIELD, 0, SPECIES_PROBOPASS },
+            { EVO_LEVEL, 40, SPECIES_PROBOPASS },
             { EVO_STONE, ITEM_METAL_COAT, SPECIES_PROBOPASS },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -4591,7 +4591,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_LAIRON] = {
         .entries = {
-            { EVO_LEVEL, 42, SPECIES_AGGRON },
+            { EVO_LEVEL, 40, SPECIES_AGGRON },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9436,7 +9436,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_DUOSION] = {
         .entries = {
-            { EVO_LEVEL, 41, SPECIES_REUNICLUS },
+            { EVO_LEVEL, 40, SPECIES_REUNICLUS },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
