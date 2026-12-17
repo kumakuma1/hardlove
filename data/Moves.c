@@ -6222,7 +6222,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .split = SPLIT_STATUS,
             .power = 0,
             .type = TYPE_NORMAL,
-            .accuracy = 100,
+            .accuracy = 0,
             .pp = 20,
             .effectChance = 0,
         },

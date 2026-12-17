@@ -1441,8 +1441,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_ONIX] = {
         .entries = {
-            { EVO_TRADE_ITEM, ITEM_METAL_COAT, SPECIES_STEELIX },
             { EVO_STONE, ITEM_METAL_COAT, SPECIES_STEELIX },
+            { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -4232,7 +4232,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
     [SPECIES_KIRLIA] = {
         .entries = {
             { EVO_LEVEL, 36, SPECIES_GARDEVOIR },
-            { EVO_STONE, ITEM_DAWN_STONE, SPECIES_GALLADE },
+            { EVO_STONE, ITEM_DUSK_STONE, SPECIES_GALLADE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -5432,7 +5432,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
     [SPECIES_SNORUNT] = {
         .entries = {
             { EVO_LEVEL, 26, SPECIES_GLALIE },
-            { EVO_STONE, ITEM_DAWN_STONE, SPECIES_FROSLASS },
+            { EVO_STONE, ITEM_DUSK_STONE, SPECIES_FROSLASS },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -9886,7 +9886,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_LAMPENT] = {
         .entries = {
-            { EVO_STONE, ITEM_DUSK_STONE, SPECIES_CHANDELURE },
+            { EVO_STONE, ITEM_DAWN_STONE, SPECIES_CHANDELURE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
