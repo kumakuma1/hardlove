@@ -91,7 +91,7 @@ void LONG_CALL FillDamageStructFromPartyMon(void *bw, struct BattleStruct *sp, s
     monStruct->slowStartCount = 0;
     monStruct->furyCutterCount = 0;
     monStruct->metronomeTurns = 0;
-    monStruct->lastResortCount = 0;
+    monStruct->lastResortCount = 3; // Last Resort usable for mons in the back
     monStruct->attackerHasMoveFailureLastTurn = 0;
     monStruct->canBelch = 0;
     monStruct->abilityActivated = 0;

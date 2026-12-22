@@ -206,7 +206,7 @@ BOOL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq_no)
             }
         }
 
-        // handle darmanitan zen mode
+        /*/ handle darmanitan zen mode
         if ((sp->battlemon[client].species == SPECIES_DARMANITAN)
             && (GetBattlerAbility(sp, client) == ABILITY_ZEN_MODE)
             && (sp->battlemon[client].hp)
@@ -228,7 +228,7 @@ BOOL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq_no)
             *seq_no = BATTLE_SUBSCRIPT_FORM_CHANGE;
             ret = TRUE;
             break;
-        }
+        }*/
 
         // handle meloetta - change to/from pirouette form when using relic song
         if ((sp->battlemon[client].species == SPECIES_MELOETTA)

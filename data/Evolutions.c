@@ -887,7 +887,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
     [SPECIES_GROWLITHE] = {
         .entries = {
             { EVO_STONE, ITEM_FIRE_STONE, SPECIES_ARCANINE },
-            { EVO_LEVEL, 48, MON_WITH_FORM(SPECIES_ARCANINE, 1) },
+            { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

@@ -1294,6 +1294,11 @@ int LONG_CALL BattleAI_CalcDamageInternal(void *bw, struct BattleStruct *sp, int
         return 0;
     }
 
+    if (move.effect == MOVE_EFFECT_FAIL_IF_NOT_USED_ALL_OTHER_MOVES
+        && attacker->lastResortCount < GetBattlerLearnedMoveCount(bw, sp, attackerSlot) - 1) {
+        return 0;
+    }
+
     if (moveno == MOVE_GIGATON_HAMMER && !attacker->firstTurnOut && sp->waza_no_old[attackerSlot] == MOVE_GIGATON_HAMMER) {
         return 0;
     }

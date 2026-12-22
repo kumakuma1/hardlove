@@ -112755,10 +112755,6 @@
             "Move": "MOVE_INCINERATE"
         },
         {
-            "Level": 20,
-            "Move": "MOVE_DRAGON_RAGE"
-        },
-        {
             "Level": 24,
             "Move": "MOVE_TOXIC"
         },
