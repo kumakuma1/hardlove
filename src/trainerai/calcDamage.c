@@ -548,7 +548,7 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
 
     // handle Toxic Boost
     if ((attacker->ability == ABILITY_TOXIC_BOOST) && (attacker->condition & (STATUS_BAD_POISON | STATUS_POISON)) && (movesplit == SPLIT_PHYSICAL)) {
-        basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_5);
+        basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__2_0);
     }
 
     // handle Strong Jaw
@@ -571,7 +571,7 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
         basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_3);
     }
 
-    // handle Steely Spirit for the attacker--can stack //TODO
+    // handle Steely Spirit for the attacker
     if (movetype == TYPE_STEEL && attacker->ability == ABILITY_STEELY_SPIRIT) {
         basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_5);
     }

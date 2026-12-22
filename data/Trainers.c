@@ -4209,15 +4209,15 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "You’re a Pokémon Trainer, right?\\nThen you have to battle!\\r",
+                .text = "Sentret is the Early Game goat!\\r",
             },
             {
                 .type = TRMSG_LOSE,
-                .text = "That’s strange.\\nI won before.\\n",
+                .text = "Damn. Even Sentret lost...\\n",
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "Becoming a good Trainer is really tough.\\nI’m going to battle other people to\\fget better.\\n",
+                .text = "There are other goats.\\n",
             },
         },
     },
@@ -20482,15 +20482,15 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "Instead of a bug Pokémon, I found\\na Trainer!\\r",
+                .text = "DJ Oetzi was Germany's greatest\\nentertainer ever.\\r",
             },
             {
                 .type = TRMSG_LOSE,
-                .text = "Argh! You’re too strong!\\n",
+                .text = "People forget...\\n",
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "I ran out of Poké Balls while I was\\ncatching Pokémon.\\rI should’ve bought some more...\\n",
+                .text = "People forget...\\n",
             },
         },
     },
@@ -25791,7 +25791,7 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "Ever looked at your old code and\nthought, “What a dummy I was?”\\r",
+                .text = "Ever looked at your old code and\\nthought, “What a dummy I was?”\\r",
             },
             {
                 .type = TRMSG_LOSE,
