@@ -32,6 +32,8 @@ The rest of this document will list out the possible scores for the relevant mov
 
 Lastly, the AI has a basic function to check if a move is useless. For example, if Stealth Rocks are already set, the AI will not try to click SR again. If you are paralyzed, it will not try to paralyze you again. It also never clicks moves that would fail or do nothing: moves without PP, disabled or Taunted moves, moves you are immune to (Type, Ability, Air Balloon, Grass/Overcoat/Safety Goggles against Powder moves), Priority moves into Psychic Terrain, Prankster status moves into Dark types, Nightmare on an awake target and so on.
 
+Last Resort counts as 0 damage for a mon on the field until it has used all its other moves. For mons in the back (Switch-In Score), the AI always sees it with full damage.
+
 ### Common scores to be aware of
 
 | Situation | Score |
@@ -83,7 +85,7 @@ MAX(0, 20% - damageInPercent)
 
 If the AI has a pivot move it can use, it will use the pivot move instead of hard switching, unless it would be KO'd before it moves.
 
-A pivot move only counts as usable if the best Switch-In Score is at least **+4** (**+7** in Double Battles), see [Damaging switching moves](#damaging-switching-moves).
+A pivot move only counts as usable if the best Switch-In Score is at least **+4** (**+7** if two Player Mons are on the field), see [Damaging switching moves](#damaging-switching-moves).
 
 #### Example 1
 
@@ -138,6 +140,8 @@ Mons that are KO'd on the switch, or slower and 2HKO'd, are effectively never pi
 ![Diverting targets in Doubles][diverting_targets]
 
 The AI will calculate the faster mon first (Mega speed included). If it sees a fast OHKO and actually clicks a killing move, the partner mon will completely ignore the Player's mon that will be a fast OHKO.
+
+The partner does not ignore that mon if the other Player Mon is immune to every move the partner can click, e.g. if it is locked into High Horsepower by a Choice item and the other Player Mon is a Flying type.
 
 ---
 
@@ -229,7 +233,7 @@ Acid Spray:
 
 U-Turn, Flip Turn, Volt Switch:
 
-- Only used as a pivot if the best Switch-In Score in the back is at least **+4** (**+7** in Double Battles). Otherwise the AI calculates the move as dealing 0 damage (unless it kills the target) and it gets none of the bonuses below.
+- Only used as a pivot if the best Switch-In Score in the back is at least **+4** (**+7** if two Player Mons are on the field). Otherwise the AI calculates the move as dealing 0 damage (unless it kills the target) and it gets none of the bonuses below. If the AI has no mon left in the back, the move is treated like any other attack.
 - If this is not the highest damaging move and the AI has another mon to switch to, it gets **+6**, unless there is an immunity (i.e. Ground).
   - If the AI wants to switch out (see [Switch AI](#switch-ai)): additional **+3**
   - If the AI has Regenerator and is below 67% HP: additional **+1**
@@ -703,7 +707,7 @@ These "setup" moves are a little unique and do not have the checks that normal s
 
 ### Parting Shot
 
-- Same Switch-In requirement as [Damaging switching moves](#damaging-switching-moves): without a mon in the back that scores at least **+4** (**+7** in Double Battles), it gets none of the bonuses below.
+- Same Switch-In requirement as [Damaging switching moves](#damaging-switching-moves): without a mon in the back that scores at least **+4** (**+7** if two Player Mons are on the field), it gets none of the bonuses below.
 - If the AI has another mon to switch to: **+6**
   - If the AI wants to switch out (see [Switch AI](#switch-ai)): additional **+3**
   - If the AI has Regenerator and is below 67% HP: additional **+1**

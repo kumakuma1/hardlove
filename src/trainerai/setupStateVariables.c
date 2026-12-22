@@ -102,8 +102,9 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
         ai->highestDamageHitPrct = highestDamageHitPrct;
     }
 
-    // pivot moves only make sense if a party mon is a good switch-in: +4 in singles, +7 in doubles
-    u8 pivotThreshold = ai->isDoubleBattle ? 107 : 104;
+    // pivot moves only make sense if a party mon is a good switch-in: +4 against one player mon, +7 against two
+    BOOL bothPlayerMonsUp = ai->isDoubleBattle && ctx->battlemon[defender].hp && ctx->battlemon[BATTLER_ALLY(defender)].hp;
+    u8 pivotThreshold = bothPlayerMonsUp ? 107 : 104;
     ai->attackerMon.noGoodPivotTarget = (ai->highestPostKoScoreFromParty < pivotThreshold);
 #ifdef DEBUG_AI_SCORING
     debug_printf("PostKo: position %d with score %d and highest damage hit percent %d\n", ai->postKoScoringPosition, ai->highestPostKoScoreFromParty, ai->highestDamageHitPrct);
@@ -299,12 +300,14 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
 #endif // DEBUG_AI_SCORING
 
     ai->attackerHasAttackingMoves = FALSE;
+    ai->canAffectTarget = FALSE;
     ai->monCanOneShotPlayerWithAnyMove = FALSE;
     for (int j = 0; j < ai->attackerMovesKnown; j++) {
         struct AI_damage damages = { 0 };
         u32 attackerMoveno = ctx->battlemon[attacker].move[j];
         struct BattleMove attackerMove = ctx->moveTbl[attackerMoveno];
         if (attackerMove.split == SPLIT_STATUS && IsMoveUsable(ctx, attacker, attackerMoveno, ai->attackerLastUsedMove, attackerMove.split, j)) {
+            ai->canAffectTarget = TRUE;
             u8 movetype = BattleAI_GetDynamicMoveType(bsys, ctx, &ai->attackerMon, attackerMoveno);
             ai->effectivenessOnPlayer[j] = BattleAI_GetTypeEffectiveness(bsys, ctx, attackerMoveno, movetype, attacker, defender, &ai->attackerMon, &ai->defenderMon);
 #ifdef DEBUG_AI_SCORING
@@ -314,6 +317,9 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
             ai->attackerHasAttackingMoves = TRUE;
             damages.damageRoll = BattleAI_CalcDamage(bsys, ctx, attackerMoveno, attackerMove.power, attacker, defender, &damages, &ai->attackerMon, &ai->defenderMon);
             ai->effectivenessOnPlayer[j] = damages.moveEffectiveness;
+            if (ai->effectivenessOnPlayer[j] != TYPE_MUL_NO_EFFECT) {
+                ai->canAffectTarget = TRUE;
+            }
 
             damages.damageRoll = BattleAI_AdjustUnusualMoveDamage(&ai->attackerMon, &ai->defenderMon, damages.damageRoll, attackerMove.effect, attackerMoveno, ai->effectivenessOnPlayer[j]);
             for (int u = 0; u < 16; u++) {
@@ -322,8 +328,8 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
 
             BOOL aiMonCanOneshotPlayer = CanAttackerOneShotDefender(damages.damageRoll, attackerMove.split, attackerMoveno, &ai->attackerMon, &ai->defenderMon);
 
-            // only if kill
-            if (ai->attackerMon.noGoodPivotTarget && IsMoveValidSwitchingMove(attackerMoveno) && !aiMonCanOneshotPlayer) {
+            // only if kill, or no mon left
+            if (ai->attackerMon.noGoodPivotTarget && ai->highestPostKoScoreFromParty != 0 && IsMoveValidSwitchingMove(attackerMoveno) && !aiMonCanOneshotPlayer) {
                 damages.damageRoll = 0;
                 for (int u = 0; u < 16; u++) {
                     damages.damageRange[u] = 0;

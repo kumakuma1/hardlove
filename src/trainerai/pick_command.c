@@ -335,17 +335,22 @@ BOOL LONG_CALL CalculateSwitch(struct BattleSystem *bsys, u32 attacker, u32 defe
     return FALSE;
 }
 
+static void SetupTarget(struct BattleSystem *bsys, u32 attacker, u32 defender, struct AIContext *ai, struct AI_turnState *turnState, struct AI_sDamageCalc battlerMons[4])
+{
+    SetupStateVariables(bsys, attacker, defender, ai, battlerMons);
+    for (u8 i = 0; i < 4; i++) {
+        turnState->damages[defender][i] = ai->attackerRolledMoveDamages[i];
+    }
+    ai->shouldSwitch = CalculateSwitch(bsys, attacker, defender, ai);
+}
+
 void LONG_CALL CalcTurnStateDamagesAndScores(struct BattleSystem *bsys, u32 attacker, u32 defender, struct AIContext *aiOp1, struct AIContext *aiOp2, struct AI_turnState *turnState, struct AI_sDamageCalc battlerMons[4])
 {
     struct BattleStruct *ctx = bsys->sp;
     u32 ally = BATTLER_ALLY(attacker);
     u32 defenderAcross = BATTLER_ACROSS(attacker);
     if (ctx->battlemon[defender].hp > 0 && !aiOp1->ignoreTarget) {
-        SetupStateVariables(bsys, attacker, defender, aiOp1, battlerMons);
-        for (u8 i = 0; i < 4; i++) {
-            turnState->damages[defender][i] = aiOp1->attackerRolledMoveDamages[i];
-        }
-        aiOp1->shouldSwitch = CalculateSwitch(bsys, attacker, defender, aiOp1);
+        SetupTarget(bsys, attacker, defender, aiOp1, turnState, battlerMons);
         aiOp2->highestPostKoScoreFromParty = aiOp1->highestPostKoScoreFromParty;
         aiOp2->postKoScoringPosition = aiOp1->postKoScoringPosition;
         aiOp2->highestDamageHitPrct = aiOp1->highestDamageHitPrct; // SetupStateVariables skips the post-KO calc for aiOp2 in thsi case
@@ -358,16 +363,25 @@ void LONG_CALL CalcTurnStateDamagesAndScores(struct BattleSystem *bsys, u32 atta
 
     if (BattleTypeGet(bsys) & (BATTLE_TYPE_MULTI | BATTLE_TYPE_DOUBLES | BATTLE_TYPE_TAG)) {
         if (ctx->battlemon[defenderAcross].hp > 0 && !aiOp2->ignoreTarget) {
-            SetupStateVariables(bsys, attacker, defenderAcross, aiOp2, battlerMons);
-            for (u8 i = 0; i < 4; i++) {
-                turnState->damages[defenderAcross][i] = aiOp2->attackerRolledMoveDamages[i];
-            }
-            aiOp2->shouldSwitch = CalculateSwitch(bsys, attacker, defenderAcross, aiOp2);
+            SetupTarget(bsys, attacker, defenderAcross, aiOp2, turnState, battlerMons);
         }
     } else {
 #ifdef DEBUG_AI_SCORING
         debug_printf("attacker(%d) ignores target %d.\n", attacker, defenderAcross);
 #endif // DEBUG_AI_SCORING
+    }
+
+    // overrule the diverting vs only immunity
+    if (aiOp1->ignoreTarget && !aiOp2->canAffectTarget) {
+        aiOp1->ignoreTarget = FALSE;
+        aiOp1->highestPostKoScoreFromParty = aiOp2->highestPostKoScoreFromParty;
+        aiOp1->postKoScoringPosition = aiOp2->postKoScoringPosition;
+        aiOp1->highestDamageHitPrct = aiOp2->highestDamageHitPrct;
+        SetupTarget(bsys, attacker, defender, aiOp1, turnState, battlerMons);
+        aiOp2->defenderAllySpeed = aiOp1->defenderMon.speed;
+    } else if (aiOp2->ignoreTarget && !aiOp1->canAffectTarget) {
+        aiOp2->ignoreTarget = FALSE;
+        SetupTarget(bsys, attacker, defenderAcross, aiOp2, turnState, battlerMons);
     }
     aiOp1->defenderAllySpeed = aiOp2->defenderMon.speed;
 

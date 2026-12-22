@@ -320,31 +320,11 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
         }
         break;
     case MOVE_RETALIATE: {
-        BOOL teammateFaintedLastTurn = FALSE;
-        switch (attackerSlot) {
-        case BATTLER_PLAYER:
-            if (sp->playerSideHasFaintedTeammateLastTurn == TRAINER_1 || sp->playerSideHasFaintedTeammateLastTurn == TRAINER_BOTH) {
-                teammateFaintedLastTurn = TRUE;
-            }
-            break;
-        case BATTLER_ENEMY:
-            if (sp->enemySideHasFaintedTeammateLastTurn == TRAINER_1 || sp->enemySideHasFaintedTeammateLastTurn == TRAINER_BOTH) {
-                teammateFaintedLastTurn = TRUE;
-            }
-            break;
-        case BATTLER_PLAYER2:
-            if (sp->playerSideHasFaintedTeammateLastTurn == TRAINER_2 || sp->playerSideHasFaintedTeammateLastTurn == TRAINER_BOTH) {
-                teammateFaintedLastTurn = TRUE;
-            }
-            break;
-        case BATTLER_ENEMY2:
-            if (sp->enemySideHasFaintedTeammateLastTurn == TRAINER_2 || sp->enemySideHasFaintedTeammateLastTurn == TRAINER_BOTH) {
-                teammateFaintedLastTurn = TRUE;
-            }
-            break;
-        }
+        u8 faintedSide = BATTLER_IS_ENEMY(attackerSlot)
+            ? (sp->enemySideHasFaintedTeammateThisTurn | sp->enemySideHasFaintedTeammateLastTurn)
+            : (sp->playerSideHasFaintedTeammateThisTurn | sp->playerSideHasFaintedTeammateLastTurn);
 
-        if (teammateFaintedLastTurn) {
+        if (faintedSide & (attackerSlot < BATTLER_PLAYER2 ? TRAINER_1 : TRAINER_2)) {
             basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__2_0);
         }
     }

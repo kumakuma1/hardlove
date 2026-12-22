@@ -63,10 +63,12 @@ struct PACKED AI_sDamageCalc {
     u8 noGoodPivotTarget : 1;
     u8 isGrounded : 1;
     u8 firstTurnOut : 1;
-    u8 abilityActivated : 1;
 
+    u8 abilityActivated : 1;
     u8 knockOffFlag : 1;
-    u8 hiddenPowerType : 7;
+    u8 padding0 : 6;
+
+    u8 hiddenPowerType;
 
     u8 paradoxBoostedStat :4;
     u8 metronomeTurns : 4;
@@ -124,7 +126,8 @@ struct PACKED AIContext {
     u8 partnerClicksAttackingMove : 1;
     u8 partnerCanAttack : 1;
     u8 ignoreTarget : 1;
-    u8 padding1 : 4;
+    u8 canAffectTarget : 1; // has a usable status move or a usable attack the target is not immune to
+    u8 padding1 : 3;
 
     u16 attackerLastUsedMove;
     u16 defenderLastUsedMove;
