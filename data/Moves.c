@@ -14940,7 +14940,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .data = {
             .effect = MOVE_EFFECT_PARALYZE_HIT,
-            .split = SPLIT_SPECIAL,
+            .split = SPLIT_PHYSICAL,
             .power = 130,
             .type = TYPE_ELECTRIC,
             .accuracy = 90,

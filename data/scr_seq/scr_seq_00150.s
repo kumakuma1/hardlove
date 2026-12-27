@@ -59,9 +59,9 @@ scr_seq_0150_000:
 	closemsg
 	goto_if_set 2570, _noberries
 	call _harvest
-	GetRandom 0x800C, 50
+	GetRandom 0x800C, 30
 	setvar VAR_SPECIAL_x8004, ITEM_ORAN_BERRY
-	setvar VAR_SPECIAL_x8005, 100
+	setvar VAR_SPECIAL_x8005, 120
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -77,9 +77,9 @@ scr_seq_0150_001:
 	closemsg
 	goto_if_set 2571, _noberries
 	call _harvest
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_PECHA_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	setflag 2571
@@ -93,9 +93,9 @@ scr_seq_0150_002:
 	closemsg
 	goto_if_set 2572, _noberries
 	call _harvest
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_CHERI_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	setflag 2572
@@ -109,9 +109,9 @@ scr_seq_0150_003:
 	closemsg
 	goto_if_set 2573, _noberries
 	call _harvest
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_PERSIM_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	setflag 2573
@@ -125,9 +125,9 @@ scr_seq_0150_004:
 	closemsg
 	goto_if_set 2574, _noberries
 	call _harvest
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_CHESTO_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	setflag 2574
@@ -142,9 +142,9 @@ scr_seq_0150_005:
 	closemsg
 	goto_if_set 2575, _noberries
 	call _harvest
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_ASPEAR_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	setflag 2575
@@ -158,9 +158,9 @@ scr_seq_0150_006:
 	closemsg
 	goto_if_set 2576, _noberries
 	call _harvest
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_RAWST_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	setflag 2576
@@ -175,9 +175,9 @@ scr_seq_0150_007:
 	goto_if_set 2577, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 50
+	GetRandom 0x800C, 30
 	setvar VAR_SPECIAL_x8004, ITEM_ORAN_BERRY
-	setvar VAR_SPECIAL_x8005, 100
+	setvar VAR_SPECIAL_x8005, 120
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -194,9 +194,9 @@ scr_seq_0150_008:
 	goto_if_set 2578, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_SITRUS_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -215,7 +215,7 @@ scr_seq_0150_009:
 	anim_apricorn_tree VAR_SPECIAL_RESULT
 	//GetRandom 0x800C, 50
 	setvar VAR_SPECIAL_x8004, ITEM_ROWAP_BERRY
-	setvar VAR_SPECIAL_x8005, 2
+	setvar VAR_SPECIAL_x8005, 3
 	//IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -234,7 +234,7 @@ scr_seq_0150_010:
 	anim_apricorn_tree VAR_SPECIAL_RESULT
 	//GetRandom 0x800C, 50
 	setvar VAR_SPECIAL_x8004, ITEM_JABOCA_BERRY
-	setvar VAR_SPECIAL_x8005, 2
+	setvar VAR_SPECIAL_x8005, 3
 	//IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -270,9 +270,9 @@ scr_seq_0150_012:
 	goto_if_set 2582, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_LEPPA_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -289,9 +289,9 @@ scr_seq_0150_013:
 	goto_if_set 2583, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_LUM_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -308,9 +308,9 @@ scr_seq_0150_014:
 	goto_if_set 2584, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_SITRUS_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -330,7 +330,7 @@ scr_seq_0150_015:
 	anim_apricorn_tree VAR_SPECIAL_RESULT
 	//GetRandom 0x800C, 50
 	setvar VAR_SPECIAL_x8004, ITEM_JABOCA_BERRY
-	setvar VAR_SPECIAL_x8005, 2
+	setvar VAR_SPECIAL_x8005, 3
 	//IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -350,7 +350,7 @@ scr_seq_0150_016:
 	anim_apricorn_tree VAR_SPECIAL_RESULT
 	//GetRandom 0x800C, 50
 	setvar VAR_SPECIAL_x8004, ITEM_ROWAP_BERRY
-	setvar VAR_SPECIAL_x8005, 2
+	setvar VAR_SPECIAL_x8005, 3
 	//IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -396,9 +396,9 @@ scr_seq_0150_018:
 	goto_if_set 2588, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_SITRUS_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -416,9 +416,9 @@ scr_seq_0150_019:
 	goto_if_set 2589, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_LUM_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -436,9 +436,9 @@ scr_seq_0150_020:
 	goto_if_set 2590, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_SITRUS_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -456,9 +456,9 @@ scr_seq_0150_021:
 	goto_if_set 2591, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_LUM_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM
@@ -476,9 +476,9 @@ scr_seq_0150_022:
 	goto_if_set 2592, _noberries
 	call _harvest
 	anim_apricorn_tree VAR_SPECIAL_RESULT
-	GetRandom 0x800C, 30
+	GetRandom 0x800C, 10
 	setvar VAR_SPECIAL_x8004, ITEM_LEPPA_BERRY
-	setvar VAR_SPECIAL_x8005, 50
+	setvar VAR_SPECIAL_x8005, 60
 	IncrementVar VAR_SPECIAL_x8005, 0x800C 
 	CommonScript 2008
 	//play_fanfare SEQ_ME_ITEM

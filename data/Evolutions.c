@@ -11821,8 +11821,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_CHARJABUG] = {
         .entries = {
-            { EVO_MAGNETIC_FIELD, 0, SPECIES_VIKAVOLT },
-            { EVO_STONE, ITEM_THUNDER_STONE, SPECIES_VIKAVOLT },
+            { EVO_LEVEL, 36, SPECIES_VIKAVOLT },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

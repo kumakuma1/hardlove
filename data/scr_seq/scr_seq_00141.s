@@ -545,7 +545,7 @@ scr_seq_0141_045:
 
 scr_seq_0141_046:
 	//ilex forest north east, 1086 //Ether
-	setvar VAR_SPECIAL_x8008, 38
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -686,62 +686,74 @@ scr_seq_0141_069:
 	goto scr_seq_0141_255
 
 scr_seq_0141_070:
-	setvar VAR_SPECIAL_x8008, 27
+	// bell tower 3, flag 1148, full heal  -> lake of rage
+	setvar VAR_SPECIAL_x8008, ITEM_FLYING_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_071:
-	setvar VAR_SPECIAL_x8008, 78
+	// bell tower 4, flag 1149, escape rope  -> lake of rage
+	setvar VAR_SPECIAL_x8008, ITEM_RARE_CANDY
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_072:
-	setvar VAR_SPECIAL_x8008, 2
+	// bell tower 4, flag 1150, ultra ball -> lake of rage
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_073:
-	setvar VAR_SPECIAL_x8008, 51
+	// bell tower 4, flag 1151, pp up -> route 35
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_074:
-	setvar VAR_SPECIAL_x8008, 50
+	// bell tower 5, flag 1152, candy
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_075:
-	setvar VAR_SPECIAL_x8008, 24
+	// bell tower 6, flag 1153, max potion -> route 27
+	setvar VAR_SPECIAL_x8008, ITEM_RARE_CANDY
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_076:
-	setvar VAR_SPECIAL_x8008, 27
+	// bell tower 6, flag 1154, full heal -> route 27
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_077:
-	setvar VAR_SPECIAL_x8008, 29
+	// bell tower 7, flag 1155, max revive -> route 26
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_078:
-	setvar VAR_SPECIAL_x8008, 23
+	// bell tower 8, flag 1156, full restore  -> route 28
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_079:
-	setvar VAR_SPECIAL_x8008, 41
+	// bell tower 8, flag 1157, max elixier -> silver entrance
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_080:
-	setvar VAR_SPECIAL_x8008, 92
+	// bell tower 8, flag 1158, nugget -> indigo entrance
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_081:
-	setvar VAR_SPECIAL_x8008, 45
+	// bell tower 9, flag 1159, hp up -> union cave 2bf
+	setvar VAR_SPECIAL_x8008, ITEM_ROCK_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -819,7 +831,7 @@ scr_seq_0141_093:
 
 scr_seq_0141_094:
 	// Whirls Islands B1F, South central, 1163
-	setvar VAR_SPECIAL_x8008, ITEM_ELIXIR
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -921,7 +933,7 @@ scr_seq_0141_110:
 
 scr_seq_0141_111:
 	// mortar 1F entrance, west, 1173 //ether
-	setvar VAR_SPECIAL_x8008, 38
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -945,7 +957,7 @@ scr_seq_0141_114:
 
 scr_seq_0141_115:
 	// mortar 1F back, north, waterfall, 1177 //iron ball
-	setvar VAR_SPECIAL_x8008, ITEM_ULTRA_BALL
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -956,14 +968,14 @@ scr_seq_0141_116:
 	goto scr_seq_0141_255
 
 scr_seq_0141_117:
-	// mortar 1F back, north, waterfall, 1179 //iron
-	setvar VAR_SPECIAL_x8008, ITEM_ULTRA_BALL
+	// mortar 1F back, north, waterfall, 1179 //iron -> moved to central area
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_118:
 	// mortar 1F back, north west, waterfall, 1180 //max revive
-	setvar VAR_SPECIAL_x8008, 29
+	setvar VAR_SPECIAL_x8008, ITEM_STEEL_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -992,32 +1004,32 @@ scr_seq_0141_122:
 	goto scr_seq_0141_255
 
 scr_seq_0141_123:
-	// mortar 2F, east, waterfall, 1183 //max potion
-	setvar VAR_SPECIAL_x8008, 24
+	// mortar 2F, east, waterfall, 1183 //max potion -> union cave
+	setvar VAR_SPECIAL_x8008, ITEM_GRASS_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_124:
-	// mortar 2F, west, waterfall, 1184 //TM40
-	setvar VAR_SPECIAL_x8008, ITEM_ULTRA_BALL
+	// mortar 2F, west, waterfall, 1184 //TM40 -> slowpoke well
+	setvar VAR_SPECIAL_x8008, ITEM_PSYCHIC_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_125:
-	// mortar 2F, north west, waterfall, 1185 //elixier
-	setvar VAR_SPECIAL_x8008, 40
+	// mortar 2F, north west, waterfall, 1185 //elixier -> burned twoer
+	setvar VAR_SPECIAL_x8008, ITEM_DARK_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_126:
-	// mortar 2F, north, waterfall, 1186 //dragon scale
-	setvar VAR_SPECIAL_x8008, ITEM_ULTRA_BALL
+	// mortar 2F, north, waterfall, 1186 //dragon scale -> burned twoer
+	setvar VAR_SPECIAL_x8008, ITEM_FIGHTING_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_127:
 	// mortar 2F, north east, waterfall, 1187 //escape rope
-	setvar VAR_SPECIAL_x8008, ITEM_ULTRA_BALL
+	setvar VAR_SPECIAL_x8008, ITEM_BUG_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1034,14 +1046,14 @@ scr_seq_0141_129:
 	goto scr_seq_0141_255
 
 scr_seq_0141_130:
-	// mortar 3F, east, surf, 1190 //full restore
-	setvar VAR_SPECIAL_x8008, 23
+	// mortar 3F, east, surf, 1190 //full restore -> hideout
+	setvar VAR_SPECIAL_x8008, ITEM_POISON_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_131:
-	// mortar 3F, north east, surf, 1191 //max ether
-	setvar VAR_SPECIAL_x8008, 39
+	// mortar 3F, north east, surf, 1191 //max ether -> hideout
+	setvar VAR_SPECIAL_x8008, ITEM_ELECTRIC_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1064,7 +1076,8 @@ scr_seq_0141_134:
 	goto scr_seq_0141_255
 
 scr_seq_0141_135:
-	setvar VAR_SPECIAL_x8008, 92
+	// TR HQ B1F, south, 1104 // nugget
+	setvar VAR_SPECIAL_x8008, ITEM_GHOST_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1141,8 +1154,8 @@ scr_seq_0141_147:
 	goto scr_seq_0141_255
 
 scr_seq_0141_148:
-	//route 44, north east, 1203
-	setvar VAR_SPECIAL_x8008, ITEM_MAX_REVIVE
+	//route 44, north east, 1203 max revive
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1166,13 +1179,13 @@ scr_seq_0141_151:
 
 scr_seq_0141_152:
 	//ice path B2f, central, 1206 full heal
-	setvar VAR_SPECIAL_x8008, 27
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_153:
-	//ice path B2f, west, 1207 full potion
-	setvar VAR_SPECIAL_x8008, 24
+	//ice path B2f, west, 1207 full potion -> whirl
+	setvar VAR_SPECIAL_x8008, ITE_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1202,7 +1215,7 @@ scr_seq_0141_157:
 
 scr_seq_0141_158:
 	//dragon den, north east, 1211 max exlixier
-	setvar VAR_SPECIAL_x8008, 41
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1226,7 +1239,7 @@ scr_seq_0141_161:
 
 scr_seq_0141_162:
 	//route 45 central west, 1214 full heal
-	setvar VAR_SPECIAL_x8008, ITEM_NUGGET
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1256,7 +1269,7 @@ scr_seq_0141_166:
 
 scr_seq_0141_167:
 	//dark cave 45side, east, 1114
-	setvar VAR_SPECIAL_x8008, 28
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1328,7 +1341,7 @@ scr_seq_0141_178:
 
 scr_seq_0141_179:
 	// Victory road 1F, central, 1120 //full heal
-	setvar VAR_SPECIAL_x8008, ITEM_FULL_HEAL
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1382,7 +1395,7 @@ scr_seq_0141_187:
 
 scr_seq_0141_188:
 	//Vermilion City, east, reachable from Route 11, 1295 // moved to SS aqua
-	setvar VAR_SPECIAL_x8008, ITEM_MISTY_SEED
+	setvar VAR_SPECIAL_x8008, ITEM_ELECTRIC_SEED
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1413,17 +1426,20 @@ scr_seq_0141_193:
 	goto scr_seq_0141_255
 
 scr_seq_0141_194:
-	setvar VAR_SPECIAL_x8008, 40
+	//rock tunnel, west, 1222, elixier -> hideout
+	setvar VAR_SPECIAL_x8008, ITEM_ICE_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_195:
-	setvar VAR_SPECIAL_x8008, 383
+	//rock tunnel, west, 1223, tm56 -> hideout
+	setvar VAR_SPECIAL_x8008, ITEM_DRAGON_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
 scr_seq_0141_196:
-	setvar VAR_SPECIAL_x8008, 47
+	//rock tunnel, west, 1224, tm56 -> hideout
+	setvar VAR_SPECIAL_x8008, ITEM_FAIRY_GEM
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
@@ -1493,7 +1509,7 @@ scr_seq_0141_208:
 
 scr_seq_0141_209:
 	//route 15, west, 1230 // moved to SS Aqua
-	setvar VAR_SPECIAL_x8008, ITEM_ELECTRIC_SEED
+	setvar VAR_SPECIAL_x8008, ITEM_MISTY_SEED
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
