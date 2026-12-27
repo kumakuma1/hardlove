@@ -530,6 +530,11 @@ BOOL LONG_CALL IsMoveForceSwitching(u32 moveno)
     }
 }
 
+BOOL LONG_CALL IsMoveResettingStats(u32 moveno)
+{
+    return moveno == MOVE_HAZE || moveno == MOVE_CLEAR_SMOG;
+}
+
 int LONG_CALL BattleAI_AdjustUnusualMoveDamage(struct AI_sDamageCalc *attacker, struct AI_sDamageCalc *defender, u32 damage, u32 moveEffect, u32 moveno UNUSED, u32 effectiveness)
 {
     if (effectiveness == TYPE_MUL_NO_EFFECT) {

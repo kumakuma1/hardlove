@@ -74,6 +74,7 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
 
     ai->defenderHasAtleastOneUsefulSoundMove = FALSE;
     ai->defenderCanForceSwitching = FALSE;
+    ai->defenderCanResetStats = FALSE;
 
     ai->defenderHasSturdyOrFocusSashActive = FALSE;
     if (ai->defenderMon.hp == ai->defenderMon.maxhp) {
@@ -255,6 +256,9 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
                 if (IsMoveForceSwitching(defenderMoveno)) { // roar, whirlwind
                     ai->defenderCanForceSwitching = TRUE;
                 }
+                if (IsMoveResettingStats(defenderMoveno)) { // haze
+                    ai->defenderCanResetStats = TRUE;
+                }
             }
         } else if (defenderMove.power && IsMoveUsable(ctx, defender, defenderMoveno, ai->defenderLastUsedMove, defenderMove.split, k)) {
             damages.damageRoll = BattleAI_CalcDamage(bsys, ctx, defenderMoveno, defenderMove.power, defender, attacker, &damages, &ai->defenderMon, &ai->attackerMon);
@@ -285,8 +289,11 @@ void LONG_CALL SetupStateVariables(struct BattleSystem *bsys, u32 attacker, u32 
             if (IsMoveUsefulSoundMove(defenderMoveno) && !playerIsThroatChopped && damages.moveEffectiveness >= TYPE_MUL_NORMAL) {
                 ai->defenderHasAtleastOneUsefulSoundMove = TRUE;
             }
-            if (IsMoveForceSwitching(defenderMoveno)) { // dragon tail, circle throw
+            if (IsMoveForceSwitching(defenderMoveno) && damages.moveEffectiveness != TYPE_MUL_NO_EFFECT) { // dragon tail, circle throw
                 ai->defenderCanForceSwitching = TRUE;
+            }
+            if (IsMoveResettingStats(defenderMoveno) && damages.moveEffectiveness != TYPE_MUL_NO_EFFECT) { // clear smog
+                ai->defenderCanResetStats = TRUE;
             }
 
 #ifdef DEBUG_AI_SCORING

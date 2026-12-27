@@ -914,6 +914,26 @@ int LONG_CALL DefensiveSetup(struct BattleSystem *bsys UNUSED, u32 attacker UNUS
     return moveScore;
 }
 
+// setup effects that Haze and Clear Smog do not remove
+static BOOL IsSetupKeptAfterStatReset(u32 moveEffect)
+{
+    switch (moveEffect) {
+    case MOVE_EFFECT_WEATHER_RAIN:
+    case MOVE_EFFECT_WEATHER_HAIL:
+    case MOVE_EFFECT_WEATHER_SNOW:
+    case MOVE_EFFECT_WEATHER_SUN:
+    case MOVE_EFFECT_WEATHER_SANDSTORM:
+    case MOVE_EFFECT_CRIT_UP_2: // focus energy
+    case MOVE_EFFECT_LASER_FOCUS:
+    case MOVE_EFFECT_GROUND_TRAP_USER_CONTINUOUS_HEAL: // ingrain
+    case MOVE_EFFECT_RESTORE_HP_EVERY_TURN: // aqua ring
+    case MOVE_EFFECT_NEXT_ATTACK_ALWAYS_HITS: // mind reader, lock on
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struct AIContext *ai)
 {
     int moveScore = 0;
@@ -926,6 +946,7 @@ int LONG_CALL SetupScoring(struct BattleSystem *bsys, u32 attacker, int i, struc
 
     if (ai->anyPlayerMonCanOneShotMonWithAnyMove
         || ai->defenderCanForceSwitching
+        || (ai->defenderCanResetStats && !IsSetupKeptAfterStatReset(ai->attackerMoveEffect))
         || ai->defenderHasSturdyOrFocusSashActive
         || ctx->battlemon[attacker].effect_of_moves & MOVE_EFFECT_FLAG_YAWN) {
         return 0;

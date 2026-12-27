@@ -143,7 +143,7 @@ struct PACKED AIContext {
     u8 defenderHasSturdyOrFocusSashActive : 1;
     u8 attackerHasSturdyOrFocusSashActive : 1;
     u8 anyPlayerMonCanOneShotMonWithAnyMove : 1;
-    u8 padding2 : 1;
+    u8 defenderCanResetStats : 1;
 
     u32 maxDamageReceived;
     u32 setupMaxDamageReceived;
@@ -214,6 +214,7 @@ BOOL LONG_CALL IsPartyPokemonGrounded(struct BattleStruct *sp, struct PartyPokem
 
 BOOL LONG_CALL IsMoveUsefulSoundMove(u32 moveno);
 BOOL LONG_CALL IsMoveForceSwitching(u32 moveno);
+BOOL LONG_CALL IsMoveResettingStats(u32 moveno);
 BOOL LONG_CALL IsMoveValidSwitchingMove(u32 moveno);
 
 u32 LONG_CALL BattleAI_GetWeather(struct BattleSystem *bsys, struct BattleStruct *ctx, int ability);

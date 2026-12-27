@@ -302,11 +302,13 @@ BOOL LONG_CALL CalculateSwitch(struct BattleSystem *bsys, u32 attacker, u32 defe
     if (ctx->battlemon[attacker].effect_of_moves & MOVE_EFFECT_FLAG_PERISH_SONG) {
         hasPerishSong = TRUE;
     }
-    int doublesAddon = 0;
+    int doublesAddon = 0; // Perish Song
+    int switchThreshold = 105;
     if ((BattleTypeGet(bsys) & (BATTLE_TYPE_MULTI | BATTLE_TYPE_DOUBLES | BATTLE_TYPE_TAG)) 
         && ctx->battlemon[defender].hp 
         && ctx->battlemon[BATTLER_ALLY(defender)].hp) {
         doublesAddon = 3;
+        switchThreshold = 107;
     }
 
     if (ai->highestPostKoScoreFromParty < 103) {
@@ -319,7 +321,7 @@ BOOL LONG_CALL CalculateSwitch(struct BattleSystem *bsys, u32 attacker, u32 defe
             switchScore = 30 * (ai->highestPostKoScoreFromParty - (102 + doublesAddon));
         }
     } else {
-        if (ai->highestPostKoScoreFromParty >= (105 + doublesAddon)) {
+        if (ai->highestPostKoScoreFromParty >= switchThreshold) {
             switchScore = getVarianceFromDamage(ai);
         }
     }
