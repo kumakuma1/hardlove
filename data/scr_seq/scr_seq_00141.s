@@ -304,7 +304,7 @@ scr_seq_0141_002:
 scr_seq_0141_003:
 	//Route 31 east, 1057
 	setvar VAR_SPECIAL_x8008, 17
-	setvar VAR_SPECIAL_x8009, 1
+	setvar VAR_SPECIAL_x8009, 50
 	goto scr_seq_0141_255
 
 scr_seq_0141_004:
@@ -346,7 +346,7 @@ scr_seq_0141_009:
 scr_seq_0141_010:
 	//sprout tower 3F north, 1064
 	setvar VAR_SPECIAL_x8008, ITEM_SUPER_POTION
-	setvar VAR_SPECIAL_x8009, 1
+	setvar VAR_SPECIAL_x8009, 50
 	goto scr_seq_0141_255
 
 scr_seq_0141_011:

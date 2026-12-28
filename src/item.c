@@ -258,9 +258,32 @@ s32 LONG_CALL GetItemAttr_PreloadedItemData(ITEMDATA *itemData, u16 attrno)
 
 #define HEAP_ID_BAG 6 // pokeheartgold enum HeapID, the bag app reads the sell price with this heap
 
+static BOOL IsItemWithoutSellPrice(u16 item)
+{
+    if (IS_ITEM_BERRY(item) || (IS_ITEM_MEGA_STONE(item))) {
+        return TRUE;
+    }
+
+    switch (item) {
+    case ITEM_POKE_BALL:
+    case ITEM_GREAT_BALL:
+    case ITEM_ULTRA_BALL:
+    case ITEM_QUICK_BALL:
+    case ITEM_RED_CARD:
+    case ITEM_EJECT_BUTTON:
+    case ITEM_EJECT_PACK:
+    case ITEM_WHITE_HERB:
+    case ITEM_POWER_HERB:
+    case ITEM_BOOSTER_ENERGY:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
 s32 LONG_CALL GetItemAttr(u16 item, u16 attrno, u32 heapId)
 {
-    if (attrno == ITEM_PARAM_PRICE && heapId == HEAP_ID_BAG && (IS_ITEM_BERRY(item) || (IS_ITEM_MEGA_STONE(item)))) {
+    if (attrno == ITEM_PARAM_PRICE && heapId == HEAP_ID_BAG && IsItemWithoutSellPrice(item)) {
         return 0;
     }
 
