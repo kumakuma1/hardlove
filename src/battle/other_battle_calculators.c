@@ -3135,7 +3135,7 @@ void LONG_CALL ov12_0224C678(struct BattleSystem *bsys, struct BattleStruct *ctx
         ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
         ctx->next_server_seq_no = CONTROLLER_COMMAND_HP_CALC;
         if (effect == MOVE_EFFECT_HIT_IN_3_TURNS && ctx->futureSightHitTurn == FALSE) {
-            ctx->next_server_seq_no = CONTROLLER_COMMAND_40;
+            ctx->next_server_seq_no = CONTROLLER_COMMAND_39;
         }
     }
 }
@@ -3704,6 +3704,7 @@ u32 LONG_CALL StruggleCheck(struct BattleSystem *bsys, struct BattleStruct *ctx,
             nonSelectableMoves |= No2Bit(movePos);
         }
 #endif
+        // TODO: Fake Out/First Impression for champions struggle
     }
     return nonSelectableMoves;
 }
