@@ -92104,6 +92104,10 @@
         },
         {
             "Level": 1,
+            "Move": "MOVE_HAPPY_HOUR"
+        },
+        {
+            "Level": 1,
             "Move": "MOVE_RETALIATE"
         },
         {

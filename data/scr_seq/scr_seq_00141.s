@@ -444,7 +444,7 @@ scr_seq_0141_028:
 scr_seq_0141_029:
 	// Route 32 north, 1065
 	setvar VAR_SPECIAL_x8008, ITEM_GREAT_BALL
-	setvar VAR_SPECIAL_x8009, 1
+	setvar VAR_SPECIAL_x8009, 50
 	goto scr_seq_0141_255
 
 scr_seq_0141_030:
@@ -1185,7 +1185,7 @@ scr_seq_0141_152:
 
 scr_seq_0141_153:
 	//ice path B2f, west, 1207 full potion -> whirl
-	setvar VAR_SPECIAL_x8008, ITE_HEART_SCALE
+	setvar VAR_SPECIAL_x8008, ITEM_HEART_SCALE
 	setvar VAR_SPECIAL_x8009, 1
 	goto scr_seq_0141_255
 
