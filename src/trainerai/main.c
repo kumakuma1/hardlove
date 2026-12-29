@@ -1322,6 +1322,7 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
     int moveScore = 0;
     BOOL sharesMoves = FALSE;
     struct BattleStruct *ctx = bsys->sp;
+    u32 partnerMoveEffect = ctx->moveTbl[ai->partnerMoveNo].effect; // for slower mon
 
     ai->attackerMove = ctx->battlemon[attacker].move[i];
     ai->attackerMoveEffect = ctx->moveTbl[ai->attackerMove].effect;
@@ -1464,7 +1465,7 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
     {
         BOOL monDiesEndTurnEndure = MonDiesFromResidualDamage(ctx, ai->attacker, ai->attackerMon.condition, (ctx->battlemon[ai->attacker].effect_of_moves & MOVE_EFFECT_FLAG_LEECH_SEED));
 
-        if (IsMonInflictedWithAnyNegativeStatus(ctx, attacker)) {
+        if (IsMonInflictedWithAnyNegativeStatus(ctx, attacker, TRUE)) {
             moveScore -= 1;
         }
         if (ai->playerMovesFirst && ai->anyPlayerMonCanOneShotMonWithAnyMove) {
@@ -1481,6 +1482,9 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
         if (ctx->protectSuccessTurns[ai->attacker] > 1 || monDiesEndTurnEndure) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
+        if (partnerMoveEffect == MOVE_EFFECT_MAKE_GLOBAL_TARGET) {
+            moveScore -= NEVER_USE_MOVE_20;
+        }
         break;
     }
     // case MOVE_EFFECT_KINGS_SHIELD:
@@ -1490,10 +1494,10 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
     {
         BOOL monDiesEndTurn = MonDiesFromResidualDamage(ctx, ai->attacker, ai->attackerMon.condition, (ctx->battlemon[ai->attacker].effect_of_moves & MOVE_EFFECT_FLAG_LEECH_SEED));
         moveScore += 6;
-        if (IsMonInflictedWithAnyNegativeStatus(ctx, attacker)) {
+        if (IsMonInflictedWithAnyNegativeStatus(ctx, attacker, TRUE)) {
             moveScore -= 1;
         }
-        if (IsMonInflictedWithAnyNegativeStatus(ctx, ai->defender)) {
+        if (IsMonInflictedWithAnyNegativeStatus(ctx, ai->defender, FALSE)) {
             moveScore += 1;
         }
         if (ai->attackerMon.firstTurnOut && ai->isDoubleBattle) {
@@ -1513,6 +1517,9 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
         if (monDiesEndTurn || ai->defenderMon.ability == ABILITY_UNSEEN_FIST || ai->defenderMon.ability == ABILITY_PIERCING_DRILL
             || ai->attackerMon.ability == ABILITY_TRUANT) {
             moveScore -= IMPOSSIBLE_MOVE;
+        }
+        if (partnerMoveEffect == MOVE_EFFECT_MAKE_GLOBAL_TARGET) {
+            moveScore -= NEVER_USE_MOVE_20;
         }
         break;
     }
@@ -1630,6 +1637,9 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
         break;
     case MOVE_EFFECT_MAKE_GLOBAL_TARGET:
         if (ai->defenderMon.ability == ABILITY_STALWART || ai->defenderMon.ability == ABILITY_PROPELLER_TAIL) {
+            moveScore -= NEVER_USE_MOVE_20;
+        } else if (partnerMoveEffect == MOVE_EFFECT_PROTECT || partnerMoveEffect == MOVE_EFFECT_SURVIVE_WITH_1_HP
+            || partnerMoveEffect == MOVE_EFFECT_MAKE_GLOBAL_TARGET) {
             moveScore -= NEVER_USE_MOVE_20;
         } else if (ai->isDoubleBattle && ai->isAllyAlive) {
             moveScore += 6;

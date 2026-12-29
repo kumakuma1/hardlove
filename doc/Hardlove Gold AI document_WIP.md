@@ -57,7 +57,7 @@ The AI in this game usually does not hard switch in battle, but it is possible i
 - AI has fast OHKO
 - AI has slow OHKO and Player does not have OHKO
 - AI has at least one boosted stat or is behind a Substitute
-- AI has no usable pivot move (U-Turn, Volt Switch, Flip Turn, Parting Shot) and is below 67% HP
+- AI has no usable [pivot move](#pivot-moves) and is below 67% HP
 - AI has no usable pivot move and deals more damage than it receives (in % of current HP, both with the highest roll)
 
 ### Switch chance
@@ -83,9 +83,7 @@ MAX(0, 20% - damageInPercent)
 | +4 or lower | 0% |
 | +5 or higher | 0-20% (20% if the Switch-In takes no damage, 0% at 20% damage or more) |
 
-If the AI has a pivot move it can use, it will use the pivot move instead of hard switching, unless it would be KO'd before it moves.
-
-A pivot move only counts as usable if the best Switch-In Score is at least **+4** (**+7** if two Player Mons are on the field), see [Damaging switching moves](#damaging-switching-moves).
+If the AI wants to switch but has a usable [pivot move](#pivot-moves), it does not hard switch. The pivot move gets a bonus instead. The only exception: if the AI is slower and would be KO'd before it can pivot, it hard switches.
 
 #### Example 1
 
@@ -119,7 +117,7 @@ This score is also used to pick the next mon after a KO. It starts at +0, then *
   - Else, deals more % than it receives: **+2**
   - Else, if it is OHKO'd: **-1**
 
-Hard switch only:
+Hard switch only or a [pivot move](#pivot-moves)
 
 - If the Switch-In is KO'd on the switch, or is slower and takes 50% or more: **-10**
 - If the Switch-In holds a Mega Stone (the AI saves its Mega): **-10**
@@ -132,6 +130,41 @@ After a KO only, once:
 - Zoroark(-H) that is faster: **+0** (50%), **+1** (25%), **+2** (25%)
 
 Mons that are KO'd on the switch, or slower and 2HKO'd, are effectively never picked for a hard switch.
+
+### Pivot moves
+
+Pivot moves are U-Turn, Volt Switch, Flip Turn and Parting Shot. The AI only wants to pivot if it has a good mon to bring in. It checks the best Switch-In Score in the back:
+
+| Player Mons on the field | Switch-In Score needed |
+|---|---|
+| One | **+4** or higher |
+| Two | **+7** or higher |
+
+What the AI does with the move:
+
+| Situation | U-Turn, Volt Switch, Flip Turn | Parting Shot |
+|---|---|---|
+| Good mon in the back | Normal damage, plus the pivot bonuses | Gets the pivot bonuses |
+| No good mon in the back | Counts as 0 damage, unless it KOs the target. No pivot bonuses | No pivot bonuses |
+| No mon left in the back | Normal attack. No pivot bonuses | No pivot bonuses |
+
+If the target is immune to the move (e.g. Volt Switch into a Ground type), it is not usable as a pivot move.
+
+The pivot bonuses are listed under [Damaging switching moves](#damaging-switching-moves) and [Parting Shot](#parting-shot).
+
+**Note:**
+
+- The AI always assumes that the new mon takes a hit when it comes in, even if the AI moves last and the new mon would come in safely.
+- After the pivot, the AI picks the new mon like after a KO, without the **-10** penalties. This can be a different mon than the one that made the AI pivot.
+- In Doubles the AI never hard switches, but it can still "want to switch out", which gives the pivot move its **+3** bonus. This needs a Switch-In Score of **+5** or higher against one Player Mon, or **+7** or higher against two. The chance is the same as in [Switch chance](#switch-chance).
+- Teleport, Baton Pass and Shed Tail do not use this check. They have their own rules.
+
+#### Example
+
+- Player has one mon on the field. The AI's mon has U-Turn and Earthquake, and Earthquake deals more damage
+- Best mon in the back has **+5**: U-Turn gets **+6**, Earthquake gets **+6** (75%) or **+8** (25%). The AI can click either one
+- Best mon in the back has **+3**: U-Turn counts as 0 damage and gets no bonus. The AI clicks Earthquake
+- Same **+3**, but U-Turn KOs the target: U-Turn is scored like any other killing move
 
 ---
 
@@ -233,10 +266,13 @@ Acid Spray:
 
 U-Turn, Flip Turn, Volt Switch:
 
-- Only used as a pivot if the best Switch-In Score in the back is at least **+4** (**+7** if two Player Mons are on the field). Otherwise the AI calculates the move as dealing 0 damage (unless it kills the target) and it gets none of the bonuses below. If the AI has no mon left in the back, the move is treated like any other attack.
-- If this is not the highest damaging move and the AI has another mon to switch to, it gets **+6**, unless there is an immunity (i.e. Ground).
-  - If the AI wants to switch out (see [Switch AI](#switch-ai)): additional **+3**
-  - If the AI has Regenerator and is below 67% HP: additional **+1**
+These moves are scored like any other attack. If the AI has a good mon in the back (see [Pivot moves](#pivot-moves)) and the target is not immune, they also get these bonuses:
+
+- If this is not the highest damaging move: **+6**
+- If the AI wants to switch out (see [Switch chance](#switch-chance)): additional **+3**
+- If the AI has Regenerator and is below 67% HP: additional **+1**
+
+If the mons in the back are not good enough, the move counts as 0 damage, unless it KOs the target.
 
 ### Future Sight, Doom Desire
 
@@ -334,6 +370,7 @@ Hazards are never set if they are already maxed, the Player has only one mon lef
 - Base: **+6**
 - If AI is inflicted with any of the following: Poison, Burn, Paralysis, Cursed, Infatuated, Perish Songed, Leech Seeded, Yawned: additional **-1**
 - If Player Mon is inflicted with any of the above: additional **+1**
+- A burned AI mon with Guts and a poisoned AI mon with Poison Heal do not count as inflicted. For the Player Mon they do count
 - If it's AI mon's first turn out and it is a double battle: additional **-1**
 - If it's AI mon's first turn out, it holds a Toxic Orb and has Poison Heal: additional **+1**
 
@@ -341,6 +378,7 @@ AI will not protect if they die of secondary damage afterwards (weather, status,
 
 - If AI used protect last turn, 50% chance to never use protect this turn (**-20**).
 - If AI used protect last 2 turns, it never uses protect this turn.
+- In doubles, if the faster partner already picked Follow Me or Rage Powder: never used (**-20**).
 
 Other Protect-like moves like King's Shield have no unique AI, and are equivalent to Protect.
 
@@ -349,7 +387,7 @@ Other Protect-like moves like King's Shield have no unique AI, and are equivalen
 - If Player Mon is faster and can KO the AI: **+6**
   - If AI holds a Berry: additional **+2**
   - If AI is inflicted with any of the statuses listed for Protect: additional **-1**
-- Same rules as Protect for using it multiple turns in a row and for dying to secondary damage.
+- Same rules as Protect for using it multiple turns in a row, for dying to secondary damage and for a partner that picked Follow Me or Rage Powder.
 
 ### Magnitude, Earthquake
 
@@ -392,6 +430,7 @@ Special case for doubles here.
 
 - In doubles, if the partner is alive: **+6** (~80%), **+8** (~20%)
 - Never used in singles, or against a target with Stalwart or Propeller Tail.
+- Never used if the faster partner already picked a Protect-like move, Endure, Follow Me or Rage Powder (**-20**).
 - Rage Powder is also never used against a target that is immune to powder moves (Grass type, Overcoat, Safety Goggles).
 
 ### Final Gambit
@@ -544,6 +583,8 @@ AI will not use Memento if the AI is on its last mon.
 Dragon Dance, Calm Mind, etc.\*
 
 - If any Player Mon can KO AI, or the Player Mon can force a switch (Roar, Whirlwind, Dragon Tail, Circle Throw), or the AI mon is drowsy, the AI mon gets no bonus for setup moves at all.
+- If the Player Mon can reset stat changes (Haze, Clear Smog), the AI mon gets no bonus for setup moves that change stats. Weather moves, Focus Energy, Laser Focus, Ingrain, Aqua Ring, Mind Reader and Lock-On still get their bonus, because Haze and Clear Smog do not remove them.
+- Dragon Tail, Circle Throw and Clear Smog do not count if the AI mon is immune to them.
 - If Player Mon has Unaware, the AI mon still has a 10% chance to score setup normally.
 - In double battles, all setup checks below use the worst case of both Player Mons: "damage taken" is the highest damage either Player Mon can deal, and the AI only counts as faster if it is faster than both.
 - Offensive setup, Defensive setup and Coil / Bulk Up / Curse / Calm Mind / Quiver Dance are never used if one of the boosted stats is already at +4 or higher.
@@ -707,11 +748,13 @@ These "setup" moves are a little unique and do not have the checks that normal s
 
 ### Parting Shot
 
-- Same Switch-In requirement as [Damaging switching moves](#damaging-switching-moves): without a mon in the back that scores at least **+4** (**+7** if two Player Mons are on the field), it gets none of the bonuses below.
-- If the AI has another mon to switch to: **+6**
-  - If the AI wants to switch out (see [Switch AI](#switch-ai)): additional **+3**
-  - If the AI has Regenerator and is below 67% HP: additional **+1**
-- Never used if the target can't have its stats lowered.
+If the AI has a good mon in the back (see [Pivot moves](#pivot-moves)):
+
+- **+6**
+- If the AI wants to switch out (see [Switch chance](#switch-chance)): additional **+3**
+- If the AI has Regenerator and is below 67% HP: additional **+1**
+
+Never used if the target can't have its stats lowered.
 
 ### Teleport
 

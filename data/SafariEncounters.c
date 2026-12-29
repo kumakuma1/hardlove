@@ -329,7 +329,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_ELECTIVIRE, 50 },
                 { SPECIES_CENTISKORCH, 50 },
                 { SPECIES_MABOSSTIFF, 50 },
-                { SPECIES_FLYGON, 50 },
+                { SPECIES_VIKAVOLT, 50 },
             },
             .speciesDay = {
                 { SPECIES_MAWILE, 50 },
@@ -341,7 +341,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_ELECTIVIRE, 50 },
                 { SPECIES_CENTISKORCH, 50 },
                 { SPECIES_MABOSSTIFF, 50 },
-                { SPECIES_FLYGON, 50 },
+                { SPECIES_VIKAVOLT, 50 },
             },
             .speciesNight = {
                 { SPECIES_MAWILE, 50 },
@@ -353,7 +353,7 @@ const SafariZoneAreaEncounterFile __data[] =
                 { SPECIES_ELECTIVIRE, 50 },
                 { SPECIES_CENTISKORCH, 50 },
                 { SPECIES_MABOSSTIFF, 50 },
-                { SPECIES_FLYGON, 50 },
+                { SPECIES_VIKAVOLT, 50 },
             },
             .bonusSpeciesMorning = {
                 { SPECIES_NONE, 0 },

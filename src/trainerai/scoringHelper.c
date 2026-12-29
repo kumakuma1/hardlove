@@ -225,9 +225,12 @@ BOOL LONG_CALL MonDiesFromResidualDamage(struct BattleStruct *ctx, u32 attacker,
     return diesFromResidual;
 }
 
-BOOL LONG_CALL IsMonInflictedWithAnyNegativeStatus(struct BattleStruct *ctx, u32 attacker)
+BOOL LONG_CALL IsMonInflictedWithAnyNegativeStatus(struct BattleStruct *ctx, u32 attacker, BOOL ignoreHelpfulStatus)
 {
-    if (ctx->battlemon[attacker].ability == ABILITY_POISON_HEAL && ctx->battlemon[attacker].condition & STATUS_POISON_ALL) {
+    if (ignoreHelpfulStatus && ctx->battlemon[attacker].ability == ABILITY_POISON_HEAL && (ctx->battlemon[attacker].condition & STATUS_POISON_ALL)) {
+        return FALSE;
+    }
+    if (ignoreHelpfulStatus && ctx->battlemon[attacker].ability == ABILITY_GUTS && (ctx->battlemon[attacker].condition & STATUS_BURN)) {
         return FALSE;
     }
     if (ctx->battlemon[attacker].condition & (STATUS_POISON_ALL | STATUS_BURN | STATUS_PARALYSIS)) {
