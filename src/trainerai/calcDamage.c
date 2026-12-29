@@ -1586,7 +1586,9 @@ int LONG_CALL BattleAI_CalcDamageInternal(void *bw, struct BattleStruct *sp, int
         GF_ASSERT_INTERNAL();
         break;
     }
+#ifdef DEBUG_AI_SCORING
     debug_printf("atk %d, species %d, moveno %d, movetype %d, effectiveness %d\n", attackerSlot, attacker->species, moveno, movetype, moveEffectiveness);
+#endif
 
 #ifdef DEBUG_DAMAGE_CALC_AI
     debug_printf("\n=================\n");

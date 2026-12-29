@@ -215,7 +215,9 @@ int LONG_CALL BattleAI_PostKOSwitchIn_Internal(struct BattleSystem *bsys, int at
 
             FillDamageStructFromPartyMon(bsys, ctx, &partyMon, mon, attacker, i);
             if (calcWithHighestDamageHit) {
+#ifdef DEBUG_AI_SCORING
                 debug_printf("Calcing with switch enabled\n");
+#endif
                 partyMon.isSwitching = TRUE;
             }
 
