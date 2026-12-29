@@ -5547,6 +5547,7 @@ BOOL btl_scr_cmd_124_GetMonByCottonDownOrder(void *bsys UNUSED, struct BattleStr
         ctx->clientLoopForAbility++;
         int leftSide = BATTLER_OPPONENT_SIDE_LEFT(ctx->defence_client);
         if (ctx->battlemon[leftSide].species
+            && ctx->battlemon[leftSide].hp != 0
             && (ctx->battlemon[leftSide].condition2 & STATUS2_SUBSTITUTE) == 0) {
             ctx->state_client = leftSide;
             ctx->battlerIdTemp = ctx->defence_client;
@@ -5557,6 +5558,7 @@ BOOL btl_scr_cmd_124_GetMonByCottonDownOrder(void *bsys UNUSED, struct BattleStr
         ctx->clientLoopForAbility++;
         int rightSide = BATTLER_OPPONENT_SIDE_RIGHT(ctx->defence_client);
         if (ctx->battlemon[rightSide].species
+            && ctx->battlemon[rightSide].hp != 0
             && (ctx->battlemon[rightSide].condition2 & STATUS2_SUBSTITUTE) == 0) {
             ctx->state_client = rightSide;
             ctx->battlerIdTemp = ctx->defence_client;
@@ -5567,6 +5569,7 @@ BOOL btl_scr_cmd_124_GetMonByCottonDownOrder(void *bsys UNUSED, struct BattleStr
         ctx->clientLoopForAbility++;
         int ally = BATTLER_ALLY(ctx->defence_client);
         if (ctx->battlemon[ally].species
+            && ctx->battlemon[ally].hp != 0
             && (ctx->battlemon[ally].condition2 & STATUS2_SUBSTITUTE) == 0) {
             ctx->state_client = ally;
             ctx->battlerIdTemp = ctx->defence_client;
