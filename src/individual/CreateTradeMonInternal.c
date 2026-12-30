@@ -81,6 +81,8 @@ void __attribute__((section(".init"))) CreateTradeMon_Internal(struct PartyPokem
         || trade_dat->give_species == SPECIES_LILLIGANT) {
         int form = 1;
         SetMonData(mon, MON_DATA_FORM, &form);
+        ClearMonMoves(mon);
+        InitBoxMonMoveset(&mon->box);
     }
 
     heapId_2 = (int)heapId;
