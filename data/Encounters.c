@@ -11526,7 +11526,7 @@ const EncounterData __data[] =
                 SPECIES_TSAREENA,
                 SPECIES_RAICHU,
                 MON_WITH_FORM(SPECIES_RAICHU, 1),
-                SPECIES_ELDEGOSS,
+                SPECIES_GOSSIFLEUR,
                 SPECIES_CRADILY,
             },
             .speciesDay = {
@@ -11540,7 +11540,7 @@ const EncounterData __data[] =
                 SPECIES_TSAREENA,
                 SPECIES_RAICHU,
                 MON_WITH_FORM(SPECIES_RAICHU, 1),
-                SPECIES_ELDEGOSS,
+                SPECIES_GOSSIFLEUR,
                 SPECIES_CRADILY,
             },
             .speciesNight = {
@@ -11554,7 +11554,7 @@ const EncounterData __data[] =
                 SPECIES_TSAREENA,
                 SPECIES_RAICHU,
                 MON_WITH_FORM(SPECIES_RAICHU, 1),
-                SPECIES_ELDEGOSS,
+                SPECIES_GOSSIFLEUR,
                 SPECIES_CRADILY,
             },
         },
