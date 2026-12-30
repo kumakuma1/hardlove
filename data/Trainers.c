@@ -11423,15 +11423,15 @@ const TrainerData sTrainerData[] = {
         .text = {
             {
                 .type = TRMSG_INTRO,
-                .text = "Hey! Do you have any rare Pokémon?\\r",
+                .text = "Hey! Mark my words!\\nRemember, to stop the Penguin!\\r",
             },
             {
                 .type = TRMSG_LOSE,
-                .text = "Oh, my poor Pokémon! Darlings!\\n",
+                .text = " Mark my words!\\n",
             },
             {
                 .type = TRMSG_AFTER,
-                .text = "I’d be happy just to own a single\\nrare Pokémon.\\n",
+                .text = "Remember, to stop the Penguin!\\n",
             },
             {
                 .type = TRMSG_PHONE_REMATCH_INTRO,
