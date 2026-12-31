@@ -319,15 +319,13 @@ int LONG_CALL BattleAI_CalcBaseDamage(void *bw, struct BattleStruct *sp, int mov
             basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__2_0);
         }
         break;
-    case MOVE_RETALIATE: {
-        u8 faintedSide = BATTLER_IS_ENEMY(attackerSlot)
-            ? (sp->enemySideHasFaintedTeammateThisTurn | sp->enemySideHasFaintedTeammateLastTurn)
-            : (sp->playerSideHasFaintedTeammateThisTurn | sp->playerSideHasFaintedTeammateLastTurn);
-
-        if (faintedSide & (attackerSlot < BATTLER_PLAYER2 ? TRAINER_1 : TRAINER_2)) {
+    case MOVE_RETALIATE:
+        // the flag only moves from this turn to last turn at the end of the turn, a replacement can be picked before or after that
+        // a mon that is switching in attacks one turn later, so last turn does not count for it anymore
+        if (sp->moveConditionsFlags[attackerSlot].allyFaintedThisTurn
+            || (sp->moveConditionsFlags[attackerSlot].allyFaintedLastTurn && !attacker->isSwitching)) {
             basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__2_0);
         }
-    }
         break;
         // case MOVE_FUSION_FLARE:
         // case MOVE_FUSION_BOLT:

@@ -34,6 +34,8 @@ Lastly, the AI has a basic function to check if a move is useless. For example, 
 
 Last Resort counts as 0 damage for a mon on the field until it has used all its other moves. For mons in the back (Switch-In Score), the AI always sees it with full damage.
 
+Retaliate counts with doubled power if a teammate fainted this turn or last turn, for mons on the field and for mons in the back (Switch-In Score). When the AI thinks about a hard switch or a pivot, a faint from last turn does not count for the mon in the back, because it can only attack one turn later.
+
 ### Common scores to be aware of
 
 | Situation | Score |

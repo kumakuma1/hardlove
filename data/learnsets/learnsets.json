@@ -7437,16 +7437,16 @@
             "Move": "MOVE_OUTRAGE"
         },
         {
-            "Level": 65,
+            "Level": 56,
             "Move": "MOVE_OVERHEAT"
+        },
+        {
+            "Level": 60,
+            "Move": "MOVE_SCORCHING_SANDS"
         },
         {
             "Level": 66,
             "Move": "MOVE_BURN_UP"
-        },
-        {
-            "Level": 70,
-            "Move": "MOVE_SCORCHING_SANDS"
         }
     ],
     "MachineMoves": [
@@ -126644,68 +126644,76 @@
   },
   "SPECIES_ARCANINE_HISUIAN": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_ROCK_THROW"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ROAR"
-      },
-      {
-        "Level": 6,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 10,
-        "Move": "MOVE_ODOR_SLEUTH"
-      },
-      {
-        "Level": 12,
-        "Move": "MOVE_FLAME_WHEEL"
-      },
-      {
-        "Level": 17,
-        "Move": "MOVE_SMACK_DOWN"
-      },
-      {
-        "Level": 23,
-        "Move": "MOVE_FIRE_FANG"
-      },
-      {
-        "Level": 28,
-        "Move": "MOVE_ROCK_SLIDE"
-      },
-      {
-        "Level": 35,
-        "Move": "MOVE_EXTREME_SPEED"
-      },
-      {
-        "Level": 38,
-        "Move": "MOVE_FLAMETHROWER"
-      },
-      {
-        "Level": 40,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 48,
-        "Move": "MOVE_STONE_EDGE"
-      },
-      {
-        "Level": 51,
-        "Move": "MOVE_CLOSE_COMBAT"
-      },
-      {
-        "Level": 55,
-        "Move": "MOVE_HEAT_WAVE"
-      },
-      {
-        "Level": 65,
-        "Move": "MOVE_FLARE_BLITZ"
-      },
         {
-            "Level": 67,
+            "Level": 1,
+            "Move": "MOVE_DOUBLE_EDGE"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_CLOSE_COMBAT"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_ROCK_THROW"
+        },
+        {
+            "Level": 1,
+            "Move": "MOVE_ROAR"
+        },
+        {
+            "Level": 6,
+            "Move": "MOVE_EMBER"
+        },
+        {
+            "Level": 10,
+            "Move": "MOVE_ODOR_SLEUTH"
+        },
+        {
+            "Level": 12,
+            "Move": "MOVE_FLAME_WHEEL"
+        },
+        {
+            "Level": 17,
+            "Move": "MOVE_SMACK_DOWN"
+        },
+        {
+            "Level": 23,
+            "Move": "MOVE_FIRE_FANG"
+        },
+        {
+            "Level": 28,
+            "Move": "MOVE_ROCK_SLIDE"
+        },
+        {
+            "Level": 35,
+            "Move": "MOVE_EXTREME_SPEED"
+        },
+        {
+            "Level": 38,
+            "Move": "MOVE_FLAMETHROWER"
+        },
+        {
+            "Level": 40,
+            "Move": "MOVE_CRUNCH"
+        },
+        {
+            "Level": 45,
+            "Move": "MOVE_STONE_EDGE"
+        },
+        {
+            "Level": 48,
+            "Move": "MOVE_CLOSE_COMBAT"
+        },
+        {
+            "Level": 51,
+            "Move": "MOVE_FLARE_BLITZ"
+        },
+        {
+            "Level": 55,
+            "Move": "MOVE_HEAT_WAVE"
+        },
+        {
+            "Level": 65,
             "Move": "MOVE_HEAD_SMASH"
         },
         {
