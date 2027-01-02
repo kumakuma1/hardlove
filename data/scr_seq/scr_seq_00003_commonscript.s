@@ -20,6 +20,8 @@
 #include "constants/species.h"
 
 
+#define VAR_PC_HELPER 0x416A
+
 // text archive to grab from: 040.txt
 
 .data
@@ -812,6 +814,7 @@ _0A23:
 
 _0A2E:
     buffer_players_name 0
+    TextNumber 1, 0x416F // pathc info
     npc_msg 34
     menu_init_std_gmm 1, 1, 0, 1, VAR_SPECIAL_x8006
     call_if_unset FLAG_SYS_MET_BILL, _0A78
@@ -829,10 +832,15 @@ _0A82:
     menu_item_add 62, 255, 0
     return
 
+_addHelper:
+    menu_item_add 58, 255, 4
+    return
+
 _0A8C:
     menu_item_add 64, 255, 2
     menu_item_add 60, 255, 3
-    menu_item_add 58, 255, 4
+    compare VAR_PC_HELPER, 0
+    call_if_eq _addHelper
     menu_item_add 66, 255, 5
     menu_exec
     switch VAR_SPECIAL_x8006
@@ -840,19 +848,20 @@ _0A8C:
     case 1, _0C23
     case 2, _0DBA
     case 3, _healParty
-    case 4, _info
+    case 4, _helper
     goto _0DF0
 
 _0AD1:
     menu_item_add 60, 255, 2
-    menu_item_add 58, 255, 3
-    menu_item_add 66, 255, 4
+    compare VAR_PC_HELPER, 0
+    call_if_eq _addHelper
+    menu_item_add 66, 255, 5
     menu_exec
     switch VAR_SPECIAL_x8006
     case 0, _0B01
     case 1, _0C23
     case 2, _healParty
-    case 3, _info
+    case 4, _helper
     goto _0DF0
 
 _0B01:
@@ -919,6 +928,7 @@ _0BEE:
 
 _0C01:
     buffer_players_name 0
+    TextNumber 1, 0x416F // pathc info
     non_npc_msg 34
     call _0B17
     call _0A18
@@ -982,6 +992,7 @@ _0D0F:
 
 _0D18:
     buffer_players_name 0
+    TextNumber 1, 0x416F // pathc info
     non_npc_msg 34
     call _0CA7
     call _0A18
@@ -1003,6 +1014,7 @@ _0D5B:
 
 _0D64:
     buffer_players_name 0
+    TextNumber 1, 0x416F // pathc info
     non_npc_msg 34
     call _0CA7
     call _0A18
@@ -1018,6 +1030,7 @@ _0D86:
 
 _0D98:
     buffer_players_name 0
+    TextNumber 1, 0x416F// pathc info
     non_npc_msg 34
     call _0CA7
     call _0A18
@@ -1045,11 +1058,14 @@ _healParty:
     HealPokemon
     goto _0A2E
 
-_info:
-    SetVarFromVariable VAR_SPECIAL_x8005, 0x416F
-    TextNumber 0, VAR_SPECIAL_x8005
-    npc_msg 24
-    goto _0A2E
+// turn off
+_helper:
+    play_se SEQ_SE_DP_PC_LOGOFF
+    goto_if_set 0x18F, _helperSkipPCOff
+    call _0A23
+_helperSkipPCOff:
+    clearflag 0x18F
+    goto _utilityMenu
 
 
 _0DF0:
@@ -1886,6 +1902,7 @@ scr_seq_0003_093_utility:
     lockall
     faceplayer
     touchscreen_menu_hide
+_utilityMenu:
     npc_msg 139 //hi
     ListLocalText 1, 1, 0, 1, VAR_SPECIAL_RESULT
     AddListOption 140, 255, 0

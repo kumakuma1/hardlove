@@ -290,9 +290,14 @@ If the mons in the back are not good enough, the move counts as 0 damage, unless
 
 > **Note:** Whether the Sucker failed or not last turn does not affect its score in any way.
 
-### Fake Out, First Impression
+### Fake Out
 
-- If it's the AI mon's first turn out (and the target is not immune to flinching for Fake Out): **+9**
+- If it's the AI mon's first turn out and the target is not immune to flinching: **+9**
+- Else: never used
+
+### First Impression
+
+- On the AI mon's first turn out: normal damaging move (including the bonus for damaging priority moves)
 - Else: never used
 
 ### Fling

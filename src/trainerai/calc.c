@@ -1086,7 +1086,7 @@ BOOL LONG_CALL IsMoveUsable(struct BattleStruct *ctx, u8 attacker, u32 move, u32
     if (ctx->battlemon[attacker].moveeffect.tauntTurns > 0 && split == SPLIT_STATUS) {
         return FALSE;
     }
-    if (ctx->battlemon[attacker].moveeffect.encoredTurns > 0 && move != ctx->battlemon[attacker].moveeffect.encoredMove) {
+    if (ctx->battlemon[attacker].moveeffect.encoredMove != MOVE_NONE && move != ctx->battlemon[attacker].moveeffect.encoredMove) {
         return FALSE;
     }
     if (ctx->battlemon[attacker].moveeffect.moveNoChoice != MOVE_NONE) {

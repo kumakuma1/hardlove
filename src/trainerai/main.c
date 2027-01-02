@@ -754,9 +754,7 @@ int LONG_CALL DamagingMoveScoring(struct BattleSystem *bsys, u32 attacker, int i
         break;
     }
     case MOVE_FIRST_IMPRESSION: {
-        if (ai->attackerMon.firstTurnOut) {
-            moveScore += 9;
-        } else {
+        if (!ai->attackerMon.firstTurnOut) {
             moveScore -= IMPOSSIBLE_MOVE;
         }
         break;
@@ -2020,7 +2018,7 @@ int LONG_CALL HarassmentScoring(struct BattleSystem *bsys, u32 attacker, int i, 
         break;
     case MOVE_EFFECT_ENCORE:
         if (ai->defenderMon.firstTurnOut
-            || ctx->battlemon[ai->defender].moveeffect.encoredTurns > 0
+            || ctx->battlemon[ai->defender].moveeffect.encoredMove != MOVE_NONE
             || ctx->battlemon[ai->defender].moveeffect.moveNoChoice != MOVE_NONE
             // slower/no prankster
             || (ai->attackerMon.species != SPECIES_WOBBUFFET && !ai->aiMovesFirst

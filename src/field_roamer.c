@@ -1,3 +1,4 @@
+#include "../include/battle.h"
 #include "../include/config.h"
 #include "../include/constants/file.h"
 #include "../include/constants/maps.h"
@@ -9,6 +10,7 @@
 #include "../include/roamer.h"
 #include "../include/save.h"
 #include "../include/script.h"
+#include "../include/system.h"
 #include "../include/types.h"
 #include "../include/pokemon.h"
 
@@ -87,6 +89,9 @@ void LONG_CALL RoamerLocationSetRandom(void *roamerSave, u8 roamer_idx, u32 last
 void LONG_CALL drawRandomRoamer()
 {
     int array[] = { SPECIES_IRON_BOULDER, SPECIES_IRON_CROWN, SPECIES_IRON_HANDS, SPECIES_IRON_BUNDLE, SPECIES_IRON_LEAVES, SPECIES_GREAT_TUSK, SPECIES_RAGING_BOLT };
+
+    // just reseed // TODO: fix the rng func?
+    gf_srand(gf_get_seed() ^ (gSystem.vblankCounter * 1103515245));
     arrayShuffle(array, 7);
 
     for (unsigned int i = 0; i < 4; i++) {
